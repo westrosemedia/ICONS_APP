@@ -51,7 +51,7 @@ const INCLUDED = [
   {
     icon: Inbox,
     title: "One unified inbox",
-    body: "Answer every DM from one inbox, across the accounts you run.",
+    body: "Answer WhatsApp, Messenger, Instagram, TikTok, Telegram, SMS, and the chat on your website from one inbox. Comments, mentions, and reviews come in with them.",
   },
   {
     icon: Workflow,
@@ -71,7 +71,30 @@ const INCLUDED = [
   {
     icon: Link2,
     title: "Full link in bio",
-    body: "A full link in bio that can replace Linktree or Stan Store.",
+    body: "Build the page, the short links, and the QR codes, and see which ones get used. It can replace Linktree or Stan Store.",
+  },
+];
+
+const WORKSPACE = [
+  {
+    title: "Publishing",
+    body: "Write a post once and schedule it to several accounts. Give an account its own version, then add a thread or a first comment. Plan it on the calendar, fill the queue, or use the best times to post. Keep files in the media library, start from a template, upload a batch, or turn an RSS feed into posts. AI can write the post, shorten it, or change the tone.",
+  },
+  {
+    title: "Approvals",
+    body: "Share a calendar by link. A client can approve, reject, or comment before a post goes out.",
+  },
+  {
+    title: "Sales",
+    body: "Contacts, tags, and a pipeline. Flows from a comment, a message, or an order. Broadcasts to a list, and follow-up sequences over days. AI can answer from your own files and pages, and qualify a lead before it reaches your team.",
+  },
+  {
+    title: "Bookings",
+    body: "Appointment types, a public booking page, reminders, and Google Calendar or Zoom on the meeting.",
+  },
+  {
+    title: "Connected tools",
+    body: "Canva, Dropbox, and Google Drive for media. Sheets, Slack, HubSpot, and Mailchimp from a flow. Shopify or WooCommerce for orders. Payment links in the chat. Claude, ChatGPT, and the other AI assistants can connect to the workspace.",
   },
 ];
 
@@ -418,6 +441,18 @@ export default function CadencePageClient() {
               </div>
             ))}
           </div>
+          <h3 className="mt-16 font-heading text-2xl font-semibold sm:text-3xl">The rest of the workspace</h3>
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            {WORKSPACE.map((area) => (
+              <div key={area.title}>
+                <h4 className="font-heading text-xl font-semibold">{area.title}</h4>
+                <p className="mt-3 leading-relaxed text-gray-700">{area.body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-sm text-gray-500">
+            The deeper sales, store, and broadcast tools depend on the plan.
+          </p>
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {SHOTS.map((shot) => (
               <figure key={shot.src} className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
