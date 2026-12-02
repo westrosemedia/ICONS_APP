@@ -14,6 +14,9 @@ import {
   CalendarDays,
   Users,
   Share2,
+  BarChart3,
+  Workflow,
+  Tag,
 } from "lucide-react";
 import { CadenceLogo } from "@/components/cadence/CadenceLogo";
 import { CADENCE_APP, CADENCE_STRIPE, CADENCE_IMAGES } from "@/lib/cadence";
@@ -34,6 +37,24 @@ const PLATFORMS: { slug: string; label: string }[] = [
   { slug: "bluesky", label: "Bluesky" },
   { slug: "tumblr", label: "Tumblr" },
   { slug: "mastodon", label: "Mastodon" },
+];
+
+const INCLUDED = [
+  {
+    icon: BarChart3,
+    title: "Track progress and growth",
+    body: "Followers, posting, and which account is moving, across every platform, in one view.",
+  },
+  {
+    icon: Workflow,
+    title: "Build full sequences",
+    body: "A keyword on a post or Reel can reply to the comment, send the DM, and carry the conversation.",
+  },
+  {
+    icon: Tag,
+    title: "Validate leads",
+    body: "Tag the people who respond so you can see who is actually a lead.",
+  },
 ];
 
 const FEATURES = [
@@ -150,7 +171,7 @@ const PRICING = [
 const FAQ_ITEMS = [
   {
     q: "Can Cadence replace ManyChat?",
-    a: "Yes. Cadence can completely replace ManyChat, and that is included in every plan.",
+    a: "Yes. Cadence can completely replace ManyChat, and that is included in every plan. You can track progress and growth across every platform, build full sequences from a comment through a DM, and tag the people who respond so you can validate leads.",
   },
   {
     q: "What platforms does Cadence support?",
@@ -319,6 +340,24 @@ export default function CadencePageClient() {
         </div>
       </section>
 
+      <section className="border-b border-gray-200 bg-white" aria-labelledby="included-heading">
+        <div className="container-elegant py-12 md:py-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">Included in every plan</p>
+          <h2 id="included-heading" className="mt-3 max-w-2xl font-heading text-3xl font-semibold leading-tight text-[#171717] sm:text-4xl">
+            Track growth, run sequences, and validate leads.
+          </h2>
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {INCLUDED.map((item) => (
+              <div key={item.title}>
+                <item.icon className="h-7 w-7 text-[#171717]" strokeWidth={1.5} aria-hidden />
+                <h3 className="mt-4 font-heading text-xl font-semibold">{item.title}</h3>
+                <p className="mt-3 leading-relaxed text-gray-700">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Problem */}
       <section className="section-padding bg-white" data-aos="fade-up">
         <div className="container-elegant mx-auto max-w-3xl">
@@ -483,7 +522,7 @@ export default function CadencePageClient() {
         <div className="container-elegant">
           <h2 className="font-heading text-center text-3xl font-semibold sm:text-4xl">Choose your plan.</h2>
           <p className="mx-auto mt-4 max-w-3xl text-center text-lg leading-relaxed text-gray-700">
-            All plans include a complete ManyChat replacement, access to all 13 platforms, Canva and Dropbox integration, native TikTok publishing, and the West Rose Media Telegram community. Save two months when you pay annually.
+            Every plan includes a complete ManyChat replacement: progress and growth across all platforms, full sequences, and lead validation, plus all 13 platforms, Canva and Dropbox integration, native TikTok publishing, and the West Rose Media Telegram community. Save two months when you pay annually.
           </p>
 
           <div className="mx-auto mt-10 flex justify-center">
