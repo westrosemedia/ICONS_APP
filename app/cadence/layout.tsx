@@ -6,6 +6,8 @@ import { Bodoni_Moda } from "next/font/google";
  */
 const cadenceDisplay = Bodoni_Moda({
   subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
   variable: "--font-cadence-display",
   display: "swap",
 });

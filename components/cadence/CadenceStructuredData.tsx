@@ -1,5 +1,9 @@
 const faqItems = [
   {
+    q: "Can Cadence replace ManyChat?",
+    a: "Yes. ManyChat is the automation tool creators already use for comments and DMs on Instagram, TikTok, WhatsApp, and Messenger. Cadence replaces it, and that is included in every plan. You can track progress and growth across every platform, answer every DM from one inbox, build full sequences from a comment through a DM, and tag the people who respond so you can validate leads. AI filters the spam and marks hate speech or unhappy comments. The full link in bio can replace Linktree or Stan Store.",
+  },
+  {
     q: "What platforms does Cadence support?",
     a: "Cadence connects to Facebook, Instagram, Threads, LinkedIn, TikTok, Pinterest, YouTube, Google My Business, Reddit, Telegram, Bluesky, Tumblr, and Mastodon.",
   },
