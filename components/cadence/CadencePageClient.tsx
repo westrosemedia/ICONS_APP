@@ -75,6 +75,51 @@ const INCLUDED = [
   },
 ];
 
+const SHOTS = [
+  {
+    src: "/cadence/growth.png",
+    width: 2704,
+    height: 1490,
+    alt: "Cadence growth across accounts, with total followers, follower growth, and posts published.",
+    caption: "Progress and growth across every platform",
+  },
+  {
+    src: "/cadence/accounts.png",
+    width: 2698,
+    height: 1110,
+    alt: "Cadence account leaderboard and follower distribution across Instagram, TikTok, Facebook, YouTube, Pinterest, and LinkedIn.",
+    caption: "Which account is moving",
+  },
+  {
+    src: "/cadence/account-growth.png",
+    width: 2700,
+    height: 1486,
+    alt: "Cadence audience chart for a connected Instagram account.",
+    caption: "Audience over time",
+  },
+  {
+    src: "/cadence/sequence.png",
+    width: 3284,
+    height: 1840,
+    alt: "A Cadence sequence that replies to a comment, sends a direct message, and tags the lead.",
+    caption: "A full sequence, from the comment to the lead",
+  },
+  {
+    src: "/cadence/sequence-leads.png",
+    width: 2676,
+    height: 1052,
+    alt: "A Cadence sequence that replies to a comment, sends a message, tags the person, and ends the flow.",
+    caption: "Reply, message, and tag",
+  },
+  {
+    src: "/cadence/calendar.png",
+    width: 3798,
+    height: 1968,
+    alt: "The Cadence content calendar with scheduled posts across the month.",
+    caption: "The content calendar",
+  },
+];
+
 const FEATURES = [
   {
     icon: Share2,
@@ -371,6 +416,21 @@ export default function CadencePageClient() {
                 <h3 className="mt-4 font-heading text-xl font-semibold">{item.title}</h3>
                 <p className="mt-3 leading-relaxed text-gray-700">{item.body}</p>
               </div>
+            ))}
+          </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            {SHOTS.map((shot) => (
+              <figure key={shot.src} className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  className="h-auto w-full"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <figcaption className="px-4 py-3 text-sm text-gray-700">{shot.caption}</figcaption>
+              </figure>
             ))}
           </div>
         </div>
