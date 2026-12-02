@@ -441,6 +441,17 @@ export default function CadencePageClient() {
               </div>
             ))}
           </div>
+          <div className="mt-16 max-w-3xl">
+            <h3 className="font-heading text-2xl font-semibold sm:text-3xl">How this compares with Later</h3>
+            <div className="mt-5 space-y-4 text-lg leading-relaxed text-gray-700">
+              <p>
+                Later&apos;s published Starter plan is a scheduler: a calendar, best times to post, AI captions, analytics, and a link in bio. The social inbox starts on their Growth plan, and that inbox is Instagram, Facebook, and TikTok comments.
+              </p>
+              <p>
+                Every Cadence plan includes the scheduler and the conversation. The inbox covers WhatsApp, Messenger, Instagram, TikTok, Telegram, SMS, and the chat on your website, including comments, mentions, and reviews. Comment-to-DM sequences, lead tags, and the AI comment filter are on every plan. The link in bio includes the page, short links, and QR codes.
+              </p>
+            </div>
+          </div>
           <h3 className="mt-16 font-heading text-2xl font-semibold sm:text-3xl">The rest of the workspace</h3>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             {WORKSPACE.map((area) => (
