@@ -1,5 +1,9 @@
 const faqItems = [
   {
+    q: "Can Cadence replace ManyChat?",
+    a: "Yes. Cadence can completely replace ManyChat, and that is included in every plan.",
+  },
+  {
     q: "What platforms does Cadence support?",
     a: "Cadence connects to Facebook, Instagram, Threads, LinkedIn, TikTok, Pinterest, YouTube, Google My Business, Reddit, Telegram, Bluesky, Tumblr, and Mastodon.",
   },

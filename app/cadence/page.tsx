@@ -5,7 +5,7 @@ import { CADENCE_IMAGES } from "@/lib/cadence";
 
 const title = "Cadence by West Rose Media | Social Media Scheduling for Serious Founders";
 const description =
-  "Schedule across 13 platforms from one dashboard. Cadence is a professional social media scheduling platform by West Rose Media. Canva and Dropbox integration, native TikTok publishing, and the WRM Telegram community. Plans from $29 USD/month.";
+  "Cadence can completely replace ManyChat, and that is included in every plan. Schedule across 13 platforms from one dashboard. Plans from $29 USD/month.";
 
 export const metadata: Metadata = {
   title,

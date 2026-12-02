@@ -96,6 +96,7 @@ const PRICING = [
     annualUrl: CADENCE_STRIPE.entrepreneur.annual,
     for: "Solo business owners and creators managing their own presence.",
     includes: [
+      "Complete ManyChat replacement",
       "1 user",
       "4 social profiles",
       "All 13 supported platforms",
@@ -115,6 +116,7 @@ const PRICING = [
     annualUrl: CADENCE_STRIPE.founder.annual,
     for: "Growing businesses managing multiple accounts or working with a small team.",
     includes: [
+      "Complete ManyChat replacement",
       "2 users",
       "10 social accounts",
       "All 13 supported platforms",
@@ -134,6 +136,7 @@ const PRICING = [
     annualUrl: CADENCE_STRIPE.promoter.annual,
     for: "Agencies and teams managing content across multiple brands at scale.",
     includes: [
+      "Complete ManyChat replacement",
       "5 users",
       "50 social accounts",
       "All 13 supported platforms",
@@ -145,6 +148,10 @@ const PRICING = [
 ];
 
 const FAQ_ITEMS = [
+  {
+    q: "Can Cadence replace ManyChat?",
+    a: "Yes. Cadence can completely replace ManyChat, and that is included in every plan.",
+  },
   {
     q: "What platforms does Cadence support?",
     a: "Cadence connects to Facebook, Instagram, Threads, LinkedIn, TikTok, Pinterest, YouTube, Google My Business, Reddit, Telegram, Bluesky, Tumblr, and Mastodon.",
@@ -283,6 +290,9 @@ export default function CadencePageClient() {
               <h1 className="font-heading text-3xl font-semibold leading-[1.1] text-[#f5f0e8] sm:text-4xl md:text-5xl lg:text-[3.25rem]">
                 Your content should be as consistent as your work ethic.
               </h1>
+              <p className="mt-5 max-w-2xl text-base font-semibold leading-snug text-[#f5f0e8] sm:mt-6 sm:text-lg">
+                Cadence can completely replace ManyChat. That is included in every plan.
+              </p>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#f5f0e8]/95 sm:mt-6 sm:text-lg">
                 Cadence is a professional social media scheduling platform built for business owners who are done letting inconsistency quietly undermine everything they have built. Schedule across 13 platforms. Stay visible. Show up with the same level of intention every single week.
               </p>
@@ -473,7 +483,7 @@ export default function CadencePageClient() {
         <div className="container-elegant">
           <h2 className="font-heading text-center text-3xl font-semibold sm:text-4xl">Choose your plan.</h2>
           <p className="mx-auto mt-4 max-w-3xl text-center text-lg leading-relaxed text-gray-700">
-            All plans include access to all 13 platforms, Canva and Dropbox integration, native TikTok publishing, and the West Rose Media Telegram community. Save two months when you pay annually.
+            All plans include a complete ManyChat replacement, access to all 13 platforms, Canva and Dropbox integration, native TikTok publishing, and the West Rose Media Telegram community. Save two months when you pay annually.
           </p>
 
           <div className="mx-auto mt-10 flex justify-center">
