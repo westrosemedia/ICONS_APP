@@ -5,7 +5,7 @@ import { CADENCE_IMAGES } from "@/lib/cadence";
 
 const title = "Cadence by West Rose Media | Social Media Scheduling for Serious Founders";
 const description =
-  "Cadence can completely replace ManyChat, and that is included in every plan. Schedule across 13 platforms from one dashboard. Plans from $29 USD/month.";
+  "Cadence replaces ManyChat, the automation tool creators already use, and that is included in every plan. Schedule across 13 platforms from one dashboard. Plans from $29 USD/month.";
 
 export const metadata: Metadata = {
   title,

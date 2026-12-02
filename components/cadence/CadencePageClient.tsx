@@ -262,7 +262,7 @@ const PRICING = [
 const FAQ_ITEMS = [
   {
     q: "Can Cadence replace ManyChat?",
-    a: "Yes. Cadence can completely replace ManyChat, and that is included in every plan. You can track progress and growth across every platform, answer every DM from one inbox, build full sequences from a comment through a DM, and tag the people who respond so you can validate leads. AI filters the spam and marks hate speech or unhappy comments. The full link in bio can replace Linktree or Stan Store.",
+    a: "Yes. ManyChat is the automation tool creators already use for comments and DMs on Instagram, TikTok, WhatsApp, and Messenger. Cadence replaces it, and that is included in every plan. You can track progress and growth across every platform, answer every DM from one inbox, build full sequences from a comment through a DM, and tag the people who respond so you can validate leads. AI filters the spam and marks hate speech or unhappy comments. The full link in bio can replace Linktree or Stan Store.",
   },
   {
     q: "What platforms does Cadence support?",
@@ -398,7 +398,7 @@ export default function CadencePageClient() {
               Your content should be as consistent as your <span className="italic">work ethic.</span>
             </h1>
             <p className="mt-6 max-w-md text-base leading-[1.6] text-[#141414]">
-              Cadence can completely replace ManyChat. That is included in every plan.
+              Cadence replaces ManyChat, the automation tool creators already use. That is included in every plan.
             </p>
             <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
               <Button
@@ -432,6 +432,31 @@ export default function CadencePageClient() {
               className="object-cover object-[center_20%]"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-black/10" aria-labelledby="manychat-heading">
+        <div className="container-elegant py-16 md:py-20">
+          <p className="text-[11px] uppercase tracking-[0.32em] text-black/45">The creator tool</p>
+          <h2 id="manychat-heading" className={`${DISPLAY} mt-4 max-w-3xl text-4xl leading-[0.98] sm:text-5xl`}>
+            ManyChat is the name creators already know.
+          </h2>
+          <div className="mt-10 grid border border-black/10 md:grid-cols-2">
+            <div className="bg-white p-8 md:p-12">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-black/45">ManyChat</p>
+              <h3 className={`${DISPLAY} mt-4 text-3xl leading-none sm:text-4xl`}>Comment to DM.</h3>
+              <p className="mt-5 text-base leading-[1.65] text-black/70">
+                ManyChat is the automation tool creators use to reply to comments and messages on Instagram, TikTok, WhatsApp, and Messenger, and to turn those conversations into leads.
+              </p>
+            </div>
+            <div className="bg-[#141414] p-8 text-[#f4f1eb] md:p-12">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-white/50">Cadence</p>
+              <h3 className={`${DISPLAY} mt-4 text-3xl leading-none sm:text-4xl`}>That conversation, on every plan.</h3>
+              <p className="mt-5 text-base leading-[1.65] text-white/75">
+                Cadence replaces ManyChat, and that replacement is included in every plan. A keyword on a post or Reel replies, sends the DM, and keeps the conversation going. Leads get tagged. The inbox covers WhatsApp, Messenger, Instagram, TikTok, Telegram, SMS, and the chat on your website. AI filters the spam and marks hate speech or unhappy comments.
+              </p>
+            </div>
           </div>
         </div>
       </section>
