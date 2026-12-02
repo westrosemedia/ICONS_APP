@@ -1,7 +1,7 @@
 const faqItems = [
   {
     q: "Can Cadence replace ManyChat?",
-    a: "Yes. Cadence can completely replace ManyChat, and that is included in every plan. You can track progress and growth across every platform, build full sequences from a comment through a DM, and tag the people who respond so you can validate leads.",
+    a: "Yes. Cadence can completely replace ManyChat, and that is included in every plan. You can track progress and growth across every platform, answer every DM from one inbox, build full sequences from a comment through a DM, and tag the people who respond so you can validate leads.",
   },
   {
     q: "What platforms does Cadence support?",
