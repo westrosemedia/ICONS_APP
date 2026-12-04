@@ -41,7 +41,7 @@ const photos: WorkPhoto[] = [
     wide: true,
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5828.jpg?alt=media&token=539fa681-ca7a-43c1-86c9-ad92e7f20c41",
+    src: "/agency/_VWR5828.jpg",
     alt: "Jen event planner",
     brand: "Jen",
     href: JEN,
@@ -51,7 +51,7 @@ const photos: WorkPhoto[] = [
     alt: "West Rose Media photograph",
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR6646.jpg?alt=media&token=3797f23a-1150-4bf7-bc0a-759d991bd870",
+    src: "/agency/_VWR6646.jpg",
     alt: "Jackie event",
     brand: "Jackie",
     href: JACKIE,
@@ -79,7 +79,7 @@ const photos: WorkPhoto[] = [
     href: JEN,
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR0384-2.jpg?alt=media&token=64e37d3b-df27-4c84-b5f7-c00a99a04a0b",
+    src: "/agency/_VWR0384-2.jpg",
     alt: "Jen event planner",
     brand: "Jen",
     href: JEN,
@@ -91,7 +91,7 @@ const photos: WorkPhoto[] = [
     href: CHERYL,
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR6644.jpg?alt=media&token=78c2fc79-1d50-427a-9acd-2acc82681c8c",
+    src: "/agency/_VWR6644.jpg",
     alt: "Jackie event",
     brand: "Jackie",
     href: JACKIE,
@@ -102,7 +102,7 @@ const photos: WorkPhoto[] = [
     alt: "West Rose Media photograph",
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR0426.jpg?alt=media&token=aa93e69d-37b6-4364-b92a-7157b379e6cd",
+    src: "/agency/_VWR0426.jpg",
     alt: "Jen event planner",
     brand: "Jen",
     href: JEN,
@@ -118,14 +118,14 @@ const photos: WorkPhoto[] = [
     alt: "West Rose Media photograph",
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR8910.jpg?alt=media&token=0b80f86e-b011-499d-93b5-c4999fb5fdb1",
+    src: "/agency/_VWR8910.jpg",
     alt: "Jackie event",
     brand: "Jackie",
     href: JACKIE,
     wide: true,
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR0418.jpg?alt=media&token=eea07cc1-7197-4291-8a2a-369383b035d1",
+    src: "/agency/_VWR0418.jpg",
     alt: "Jen event planner",
     brand: "Jen",
     href: JEN,
@@ -141,7 +141,7 @@ const photos: WorkPhoto[] = [
     alt: "West Rose Media photograph",
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5907.jpg?alt=media&token=66dd35a3-9a99-46b3-bfd4-287aac36269f",
+    src: "/agency/_VWR5907.jpg",
     alt: "Jen event planner",
     brand: "Jen",
     href: JEN,
@@ -162,7 +162,7 @@ const photos: WorkPhoto[] = [
     alt: "West Rose Media photograph",
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR0367.jpg?alt=media&token=7b65c8e6-fb2f-4aee-b924-85c00487a542",
+    src: "/agency/_VWR0367.jpg",
     alt: "Jen event planner",
     brand: "Jen",
     href: JEN,

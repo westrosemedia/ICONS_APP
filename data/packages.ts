@@ -37,7 +37,7 @@ export const PACKAGE_SUMMARIES: PackageSummary[] = [
     blurb: iconCopy.intro,
     priceLabel: "From $5,000 CAD per month",
     highlights: iconCopy.bullets.map(bullet => ({ label: bullet })),
-    imageUrl: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR1984.jpg?alt=media&token=f12f7493-bda1-48ff-a343-31502519d648",
+    imageUrl: "/agency/_VWR1984.jpg",
     ctaHref: "/apply"
   },
   {

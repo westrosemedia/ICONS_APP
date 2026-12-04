@@ -10,19 +10,19 @@ export const metadata: Metadata = {
 
 const eventImages = [
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR6644.jpg?alt=media&token=78c2fc79-1d50-427a-9acd-2acc82681c8c",
+    src: "/agency/_VWR6644.jpg",
     alt: "Jackie event image 1",
     width: 8256,
     height: 5504
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR6646.jpg?alt=media&token=3797f23a-1150-4bf7-bc0a-759d991bd870",
+    src: "/agency/_VWR6646.jpg",
     alt: "Jackie event image 2",
     width: 8256,
     height: 5504
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR8910.jpg?alt=media&token=0b80f86e-b011-499d-93b5-c4999fb5fdb1",
+    src: "/agency/_VWR8910.jpg",
     alt: "Jackie event image 3",
     width: 8256,
     height: 5504

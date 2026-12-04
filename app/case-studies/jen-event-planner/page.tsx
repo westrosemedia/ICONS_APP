@@ -10,15 +10,15 @@ export const metadata: Metadata = {
 
 const proofImages = [
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5828.jpg?alt=media&token=539fa681-ca7a-43c1-86c9-ad92e7f20c41",
+    src: "/agency/_VWR5828.jpg",
     alt: "Jen event planner proof image 1"
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR0384-2.jpg?alt=media&token=64e37d3b-df27-4c84-b5f7-c00a99a04a0b",
+    src: "/agency/_VWR0384-2.jpg",
     alt: "Jen event planner proof image 2"
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR0426.jpg?alt=media&token=aa93e69d-37b6-4364-b92a-7157b379e6cd",
+    src: "/agency/_VWR0426.jpg",
     alt: "Jen event planner proof image 3"
   }
 ];
@@ -29,11 +29,11 @@ const afterImages = [
     alt: "Jen event planner after image 1"
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR0418.jpg?alt=media&token=eea07cc1-7197-4291-8a2a-369383b035d1",
+    src: "/agency/_VWR0418.jpg",
     alt: "Jen event planner after image 2"
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5907.jpg?alt=media&token=66dd35a3-9a99-46b3-bfd4-287aac36269f",
+    src: "/agency/_VWR5907.jpg",
     alt: "Jen event planner after image 3"
   },
   {
@@ -41,7 +41,7 @@ const afterImages = [
     alt: "Jen event planner after image 4"
   },
   {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR0367.jpg?alt=media&token=7b65c8e6-fb2f-4aee-b924-85c00487a542",
+    src: "/agency/_VWR0367.jpg",
     alt: "Jen event planner after image 5"
   },
   {
