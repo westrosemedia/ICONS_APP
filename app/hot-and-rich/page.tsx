@@ -154,7 +154,7 @@ function StripePricingTable() {
 
 export default function HotAndRichPage() {
   return (
-    <div className="bg-[#FAF7F2] text-[#1C1917] min-h-screen">
+    <div className="on-light bg-[#FAF7F2] text-[#1C1917] min-h-screen">
       <RunningTicker />
 
       <section className="relative min-h-screen flex items-center justify-center">

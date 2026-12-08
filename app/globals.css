@@ -222,6 +222,65 @@
   color: #f4f4f4;
 }
 
+/* Cream and paper pages keep dark type. Dark bands inside them stay light. */
+.wrm .on-light {
+  color: #141414;
+}
+
+.wrm .on-light :where(h1, h2, h3, h4):not(
+  [class*="text-[#FAF7F2]"],
+  [class*="text-[#f4f1eb]"],
+  [class*="text-[#f4f4f4]"],
+  [class*="text-[#F4F4F4]"],
+  [class*="text-white"]
+) {
+  color: #141414;
+}
+
+/* Cream cards on dark pages, and cream pages, keep dark type.
+   Headings that name a light color sit on photos or dark bands and stay light. */
+.wrm :is(
+  [class*="bg-[#FAF7F2]"],
+  [class*="bg-[#f4f1eb]"],
+  [class*="bg-[#E8E4DD]"],
+  [class*="bg-[#f7f4ef]"]
+) :where(h1, h2, h3, h4):not(
+  [class*="text-[#FAF7F2]"],
+  [class*="text-[#f4f1eb]"],
+  [class*="text-[#f4f4f4]"],
+  [class*="text-[#F4F4F4]"],
+  [class*="text-white"]
+) {
+  color: #141414;
+}
+
+.wrm :is(
+  [class*="bg-[#FAF7F2]"],
+  [class*="bg-[#f4f1eb]"],
+  [class*="bg-[#E8E4DD]"],
+  [class*="bg-[#f7f4ef]"]
+) :is(.text-gray-500, .text-gray-600, .text-gray-700, .text-editorial, .text-black) {
+  color: #3d3632;
+}
+
+.wrm .on-light .bg-white {
+  background-color: #ffffff;
+}
+
+.wrm .on-light .text-black {
+  color: #141414;
+}
+
+.wrm .on-light .text-gray-500,
+.wrm .on-light .text-gray-600,
+.wrm .on-light .text-gray-700 {
+  color: #3d3632;
+}
+
+.wrm .on-light :is([class*="bg-[#141414]"], [class*="bg-[#1C1917]"], [class*="bg-[#020405]"]) :where(h1, h2, h3, h4) {
+  color: #f4f4f4;
+}
+
 .wrm .bg-white {
   background-color: #020405;
 }
@@ -249,6 +308,14 @@
 .wrm button[class*="bg-[#f4f1eb]"] {
   background-color: #f4f4f4;
   color: #020405;
+}
+
+/* Pale fills stay pale, so the remapped light text would disappear on them. */
+.wrm :is(a, button, [class*="text-black"])[class*="bg-[#fbf5a6]"],
+.wrm :is(a, button, [class*="text-black"])[class*="bg-[#f0e68c]"],
+.wrm :is(a, button, [class*="text-black"])[class*="bg-[#c1ff72]"],
+.wrm :is(a, button, [class*="text-black"])[class*="bg-[#a8e65a]"] {
+  color: #141414;
 }
 
 footer a.text-gray-500 {
