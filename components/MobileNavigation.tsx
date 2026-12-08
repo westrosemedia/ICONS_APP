@@ -44,13 +44,6 @@ export default function MobileNavigation() {
             >
               Cadence
             </Link>
-            <Link
-              href="/login"
-              className="inline-flex w-fit items-center justify-center rounded-lg border border-black px-5 py-2.5 text-sm font-medium text-black transition-colors duration-300 hover:bg-black hover:text-white"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Sign in
-            </Link>
             <a
               href={PHOTO_GALLERIES_URL}
               target="_blank"
