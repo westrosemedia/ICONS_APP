@@ -42,6 +42,7 @@ const faqItems = [
 ];
 
 export default function CadenceStructuredData() {
+  return null;
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

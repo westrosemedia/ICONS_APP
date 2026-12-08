@@ -1,4 +1,5 @@
 export default function PodcastStructuredData() {
+  return null;
   const podcastSchema = {
     "@context": "https://schema.org",
     "@type": "PodcastSeries",

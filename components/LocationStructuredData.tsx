@@ -5,6 +5,8 @@ interface LocationStructuredDataProps {
 }
 
 export default function LocationStructuredData({ city, province, url }: LocationStructuredDataProps) {
+  void city; void province; void url;
+  return null;
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",

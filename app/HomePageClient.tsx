@@ -76,7 +76,7 @@ export default function HomePageClient() {
   return (
     <main className="w-full bg-white text-black">
       <section className="w-full">
-        <div className="relative min-h-[80vh] w-full flex flex-col items-center justify-center overflow-hidden">
+        <div className="relative min-h-[80vh] w-full overflow-hidden">
           <video
             className="absolute inset-0 w-full h-full object-cover z-0"
             src={homePageAssets.topVideo}
@@ -94,25 +94,29 @@ export default function HomePageClient() {
             }}
           />
           <div className="absolute inset-0 bg-black/50 z-10 pointer-events-none" />
-          <div className="relative z-20 flex flex-col items-center text-center px-4 sm:px-8 py-8 sm:py-12 lg:py-24 max-w-5xl mx-auto">
-            <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-6 lg:mb-8 drop-shadow-lg px-2 leading-tight">
-              The art of being impossible to ignore.
-            </h1>
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 max-w-3xl leading-relaxed mb-6 sm:mb-8 lg:mb-10 px-4">
-              We build you and your brand the social capital that opens doors, with luxury content and strategy.
-            </p>
-            <div className="flex flex-col items-center gap-4">
-              <OfferCta href="/apply" className="bg-white text-black hover:bg-gray-100">
-                Apply for ICON
-              </OfferCta>
-              <a
-                href={FREE_VIDEO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white underline underline-offset-4 text-base hover:text-white/80"
-              >
-                Or start with the free video
-              </a>
+          <div className="relative z-20 flex min-h-[80vh] items-center">
+            <div className="container-elegant w-full py-16">
+              <div className="max-w-xl text-left">
+                <h1 className="text-display mb-6 text-white">
+                  The art of being impossible to ignore.
+                </h1>
+                <p className="mb-8 max-w-lg text-lg leading-[1.75] text-white/90">
+                  We build you and your brand the social capital that opens doors, with luxury content and strategy.
+                </p>
+                <div className="flex flex-col items-start gap-4">
+                  <OfferCta href="/apply" className="bg-white text-black hover:bg-gray-100">
+                    Apply for ICON
+                  </OfferCta>
+                  <a
+                    href={FREE_VIDEO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white underline underline-offset-4 text-base hover:text-white/80"
+                  >
+                    Or start with the free video
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -125,8 +129,12 @@ export default function HomePageClient() {
               Your business works. Your calendar is the problem.
             </h2>
             <div className="space-y-6 text-lg leading-[1.75] text-white/90">
-              <p>You are filming reels between meetings, in the only quiet minutes the day gives you.</p>
-              <p>The captions get written at 11pm, after everyone else is asleep.</p>
+              <p>
+                You&apos;ve hit the revenue goal, the clients keep coming, and you&apos;re still the one filming reels in
+                the car between meetings and writing captions at 11pm after everyone else is asleep. Every week, social
+                media takes the hours you meant to spend on the bigger offer, the book, or a Saturday with your phone in
+                your bag.
+              </p>
               <p className="font-semibold text-white">
                 You built a business that can afford a team. It&apos;s time your content had one.
               </p>
@@ -141,8 +149,8 @@ export default function HomePageClient() {
             <h2 className="text-display text-black mb-8 text-center">What social capital buys you.</h2>
             <div className="space-y-6 text-editorial text-gray-700">
               <p>
-                It buys the stage. It buys the collaboration. It buys the ask for your advice, because your name already
-                walked into the room. That is authority.
+                It gets you on stages. People ask you to collaborate. People come to you for advice. Your industry sees
+                you as the authority.
               </p>
               <p>
                 That&apos;s what happens when your brand looks like the business you actually run. We build that for you.
@@ -195,12 +203,16 @@ export default function HomePageClient() {
             <p className="mb-4 text-sm uppercase tracking-[0.28em] text-white/70">The full agency</p>
             <h2 className="text-display text-white mb-8">ICON Brand Partnership</h2>
             <div className="space-y-6 text-editorial text-white/90 mb-10 text-left md:text-center">
+              <p>You get your time back to build the legacy you want, because our team handles your social media.</p>
               <p>
-                The team handles the social. You show up on shoot day, you approve the work, and you go back to the work
-                only you can do.
+                Right now, content takes the hours that should go to growing your business. With ICON, that whole job
+                leaves your plate. Our strategists, photographers, videographers and social producers plan it, shoot it,
+                write it, edit it and post it. You show up to your shoot day, approve your content, and go back to the
+                work only you can do.
               </p>
               <p>
-                Then the book comes in. The bigger offer sells. The stage asks for you. And you take a full weekend off.
+                That&apos;s the book, the bigger offer, the stage, and a full weekend off. Your brand keeps showing up,
+                and the right women keep finding you.
               </p>
             </div>
             <OfferCta href="/apply" className="bg-white text-black hover:bg-gray-100">
@@ -226,12 +238,20 @@ export default function HomePageClient() {
             A year for the woman running a business and a household at the same time.
           </h2>
           <div className="max-w-3xl mx-auto space-y-6 mb-10 text-editorial text-white/90">
-            <p>With Jackie McDonald. Three levels. Twelve months.</p>
             <p>
-              The outer work is the brand the market can see: the content, the offer, and the authority that walks into
-              the room before you do.
+              West Rose Media has partnered with Jackie McDonald, a tapping and somatic coach, on a year-long program
+              for ambitious women who want to grow inside the life they already have. It comes in three levels, runs
+              for twelve months, and puts you in a room of accomplished women who are going places.
             </p>
-            <p>The inner work is for the woman holding the business and the household at the same time.</p>
+            <p>
+              We bring the outer work: positioning, content, and the visibility that gets you seen. Jackie brings the
+              inner work: money blocks, the fear of being seen, sales confidence, and the nervous system that has to
+              catch up every time your business grows.
+            </p>
+            <p>
+              You get the visibility, and you can hold it. You get the sales, and you keep them. You get the big stages,
+              and you can handle everything that comes with them.
+            </p>
           </div>
           <OfferCta href="/grow" className="bg-white text-black hover:bg-gray-100">
             See the three ways to join
@@ -241,7 +261,11 @@ export default function HomePageClient() {
 
       <section className="section-padding bg-white">
         <div className="container-elegant max-w-5xl">
-          <h2 className="text-display text-black mb-10">Want to run it yourself?</h2>
+          <h2 className="text-display text-black mb-6">Want to run it yourself?</h2>
+          <p className="mb-10 max-w-3xl text-lg leading-[1.75] text-gray-700">
+            Some founders want the keys. Our strategy team shows you exactly what to post, how to film it, and how to
+            turn views into launches, so every post you make works as hard as the ones we make for our partners.
+          </p>
           <ul className="border-t border-black/15">
             <li className="border-b border-black/15 py-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
@@ -255,7 +279,9 @@ export default function HomePageClient() {
                 >
                   The Hot & Rich Mastermind
                 </h3>
-                <p className="mt-3 text-lg text-gray-700">Four months.</p>
+                <p className="mt-3 text-lg text-gray-700">
+                  Four months of turning your views into launches and offers.
+                </p>
               </div>
               <OfferCta href={HOT_AND_RICH_CHECKOUT}>Join The Hot & Rich Mastermind</OfferCta>
             </li>
@@ -271,7 +297,9 @@ export default function HomePageClient() {
                 >
                   1:1 Strategy
                 </h3>
-                <p className="mt-3 text-lg text-gray-700">Book a 1:1 strategy session.</p>
+                <p className="mt-3 text-lg text-gray-700">
+                  Our strategy, applied to your business, on your timeline.
+                </p>
               </div>
               <OfferCta href={STRATEGY_BOOK_URL} external>
                 Book 1:1 Strategy
@@ -287,42 +315,17 @@ export default function HomePageClient() {
                     lineHeight: 1.05,
                   }}
                 >
-                  VIP Day
+                  VIP Day and VIP Weekend
                 </h3>
                 <p className="mt-3 text-lg text-gray-700">
-                  Brand strategy, messaging, and content in one focused container.
+                  Your strategy and your shoot, done in person in one or two days.
                 </p>
               </div>
               <OfferCta href={VIP_BOOK_URL} external variant="outline">
-                Book a VIP Day
-              </OfferCta>
-            </li>
-            <li className="border-b border-black/15 py-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <h3
-                  className="text-black"
-                  style={{
-                    fontFamily: "var(--font-cormorant-garamond), Georgia, serif",
-                    fontSize: "clamp(2rem, 4vw, 3.25rem)",
-                    lineHeight: 1.05,
-                  }}
-                >
-                  VIP Weekend
-                </h3>
-                <p className="mt-3 text-lg text-gray-700">Uses the same booking link as VIP Day.</p>
-              </div>
-              <OfferCta href={VIP_BOOK_URL} external variant="outline">
-                Book a VIP Weekend
+                Book your VIP
               </OfferCta>
             </li>
           </ul>
-          <p className="mt-10 text-editorial text-gray-700">
-            Need a brand shoot or event coverage?{" "}
-            <a href="mailto:admin@westrosemedia.com" className="underline underline-offset-4 text-black">
-              Email admin@westrosemedia.com
-            </a>
-            .
-          </p>
         </div>
       </section>
 
@@ -332,10 +335,14 @@ export default function HomePageClient() {
           <div className="flex items-center section-padding px-6 md:px-16">
             <div className="max-w-xl">
               <h2 className="text-display text-black mb-6">Stephanie Rose, founder and creative director</h2>
-              <p className="text-editorial text-gray-700 mb-8">
-                She built West Rose Media while leaving religion, getting divorced, coming out, and raising three kids.
-                She met her partner, built a team, and the business kept working.
-              </p>
+              <div className="space-y-6 text-editorial text-gray-700 mb-8">
+                <p>
+                  I built West Rose Media while leaving religion, getting divorced, coming out, and raising three kids
+                  on my own. Later, I met my partner and built a life that finally fits me. Through every one of those
+                  years, the business kept paying the bills.
+                </p>
+                <p>Today my team and I build brands for women who have outgrown the way they&apos;re being seen.</p>
+              </div>
               <OfferCta href="/about" variant="outline">
                 Read the full story
               </OfferCta>
@@ -346,11 +353,17 @@ export default function HomePageClient() {
 
       <section className="section-padding bg-black text-white">
         <div className="container-elegant text-center">
-          <h2 className="text-hero text-white mb-6">Wildly Wealthy Woman Live</h2>
+          <h2 className="text-hero text-white mb-6">Wildly Wealthy Woman LIVE</h2>
           <div className="max-w-3xl mx-auto space-y-6 text-editorial text-white/90 mb-10">
             <p>March 4 to 6, 2027. Fairmont Banff Springs.</p>
-            <p>Co-created by Stephanie Rose and Jackie McDonald.</p>
-            <p>Collective, Woman to Watch, and Household Name tickets included.</p>
+            <p>
+              Three days in the mountains on building generational wealth as a woman in business. The money you make
+              this year should still be working for your grandchildren.
+            </p>
+            <p>
+              Co-created by Stephanie Rose and Jackie McDonald. Members of The Collective, The Woman to Watch and The
+              Household Name get their ticket included.
+            </p>
           </div>
           <OfferCta href={WILDLY_WEALTHY_URL} external className="bg-white text-black hover:bg-gray-100">
             Get your ticket
@@ -360,7 +373,11 @@ export default function HomePageClient() {
 
       <section className="section-padding bg-white border-t border-black/10">
         <div className="container-elegant text-center">
-          <h2 className="text-display text-black mb-8">Start here.</h2>
+          <h2 className="text-display text-black mb-6">Start here.</h2>
+          <p className="mx-auto mb-8 max-w-2xl text-lg leading-[1.75] text-gray-700">
+            The free video shows you what to change about your social media to get more views, more followers and more
+            opportunities, starting with your next post.
+          </p>
           <OfferCta href={FREE_VIDEO_URL} external>
             Send me the video
           </OfferCta>

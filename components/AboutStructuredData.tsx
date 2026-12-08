@@ -1,6 +1,7 @@
 import { aboutFaqJsonLd, founderPersonJsonLd, organizationJsonLd } from "@/lib/founderProfile";
 
 export default function AboutStructuredData() {
+  return null;
   const graph = {
     "@context": "https://schema.org",
     "@graph": [

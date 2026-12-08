@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import LocationStructuredData from "@/components/LocationStructuredData";
-
 export const metadata: Metadata = {
   title: "Stephanie Rose | Best Brand Photographer in Calgary AB | Luxury Brand Photography for Entrepreneurs",
   description: "Stephanie Rose is Calgary's #1 luxury brand photographer and social media strategist for entrepreneurs. Professional brand photography, content strategy, and social media help in Calgary AB. Book your luxury brand photoshoot today - content that drives sales and photos that make you unforgettable.",
@@ -247,53 +245,6 @@ export default function CalgaryPage() {
         </div>
       </section>
 
-      {/* FAQ Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "How much does brand photography cost in Calgary?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Brand photography packages in Calgary start at $2,500 for a comprehensive session including professional photography, content strategy, and social media assets. Investment varies based on session type, location, and deliverables needed."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Where to book a brand photoshoot in Calgary?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "You can book your Calgary brand photoshoot directly through West Rose Media. We offer both studio and on-location sessions throughout Calgary, including luxury venues, outdoor locations, and your business premises."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is included in a brand photography package?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Our Calgary brand photography packages include professional photography, content strategy consultation, edited high-resolution images, social media assets, and usage rights. We also provide guidance on how to use your photos for maximum business impact."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How to get luxury brand photos in Calgary?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "To get luxury brand photos in Calgary, work with a professional brand photographer who understands your business goals. We specialize in creating high-end, editorial-style photography that elevates your brand and attracts your ideal clients."
-                }
-              }
-            ]
-          }),
-        }}
-      />
-      
-      {/* Structured Data for SEO */}
-      <LocationStructuredData city="Calgary" province="Alberta" url="https://westrosemedia.com/calgary" />
     </div>
   );
 }

@@ -3,8 +3,8 @@ import { DM_Sans, Cormorant_Garamond } from "next/font/google";
 import PerformanceMonitor from "@/components/PerformanceMonitor";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import StructuredData from "@/components/StructuredData";
 import DeferredAnalytics from "@/components/DeferredAnalytics";
+import { siteJsonLd } from "@/lib/siteSchema";
 import AosInit from "@/components/AosInit";
 import SiteChrome from "@/components/SiteChrome";
 import StaleCacheCleanup from "@/components/StaleCacheCleanup";
@@ -88,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`h-full w-full ${dmSans.variable} ${cormorantGaramond.variable}`}>
       <head>
         <meta name="p:domain_verify" content="12b6f42affb7537b4f78a6f420394653" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd }} />
       </head>
       <body 
         className="min-h-screen w-full bg-white text-black font-sans antialiased"
@@ -97,7 +98,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StaleCacheCleanup />
         <SiteChrome>{children}</SiteChrome>
 
-        <StructuredData />
         <PerformanceMonitor />
         <Analytics />
         <SpeedInsights />
