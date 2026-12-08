@@ -78,14 +78,6 @@ export const aboutFaqItems = [
 export const MEDIA_BIO =
   "Stephanie Rose is the founder of West Rose Media. She helps women make more money so they never get trapped. Raised in a religious community, she left with almost no income, came out, and built her business to multi six figures by sharing her story honestly.";
 
-/** Visible placeholders until the Yahoo feature details are supplied. */
-export const YAHOO_FEATURE = {
-  headline: "[Placeholder] Yahoo article headline",
-  quote: "[Placeholder] Short quote from the Yahoo article",
-  linkLabel: "[Placeholder] Link to the Yahoo article",
-  href: "#yahoo-article-link",
-} as const;
-
 if (FOUNDER_ONE_LINE.length > 160) {
   throw new Error(`Founder description is ${FOUNDER_ONE_LINE.length} characters`);
 }

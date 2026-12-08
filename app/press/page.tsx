@@ -6,10 +6,9 @@ import {
   HEADSHOT_DOWNLOAD_PATH,
   HEADSHOT_URL,
   MEDIA_BIO,
-  YAHOO_FEATURE,
 } from "@/lib/founderProfile";
 
-const title = "As Featured In";
+const title = "Press";
 
 export const metadata: Metadata = {
   title: `${title} | West Rose Media`,
@@ -64,19 +63,6 @@ export default function PressPage() {
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 text-black leading-tight">{title}</h1>
           <p className="text-xl text-gray-600 leading-relaxed">{FOUNDER_ONE_LINE}</p>
-        </div>
-      </section>
-
-      <section id="yahoo-article-link" className="px-4 pb-20">
-        <div className="max-w-4xl mx-auto border border-gray-200 rounded-2xl p-8 md:p-12">
-          <p className="text-sm font-medium tracking-wide text-gray-500 uppercase">Yahoo</p>
-          <h2 className="mt-4 text-3xl md:text-4xl font-bold text-black">{YAHOO_FEATURE.headline}</h2>
-          <blockquote className="mt-6 text-xl text-gray-700 leading-relaxed border-l-4 border-black pl-6">
-            {YAHOO_FEATURE.quote}
-          </blockquote>
-          <a href={YAHOO_FEATURE.href} className="mt-8 inline-block text-lg text-black underline underline-offset-4">
-            {YAHOO_FEATURE.linkLabel}
-          </a>
         </div>
       </section>
 
