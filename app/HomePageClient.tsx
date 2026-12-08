@@ -7,18 +7,10 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { homePageFaqItems } from "@/data/homePageFaq";
 import { homePageAssets } from "@/lib/homePageAssets";
-import { STRATEGY_BOOK_URL } from "@/lib/workWithUsLinks";
 import { HEADSHOT_URL } from "@/lib/founderProfile";
 
 const FREE_VIDEO_URL =
   "https://westrosemedia.sproutstudio.com/lead/sprout6aa1d6124e8a56.13706570";
-
-/** Existing checkout for The Hot & Rich Mastermind: the Stripe pricing table on that page. */
-const HOT_AND_RICH_CHECKOUT = "/hot-and-rich#pricing";
-
-/** Same Sprout booking URL already used for VIP Day and VIP Weekend on /vip. */
-const VIP_BOOK_URL =
-  "https://westrosemedia.sproutstudio.com/book/67883caf9df9e7.28270695";
 
 const WILDLY_WEALTHY_URL = "https://wildlywealthywomanlive.com";
 
@@ -28,7 +20,33 @@ const WILDLY_WEALTHY_URL = "https://wildlywealthywomanlive.com";
  */
 const LEVELS_PAGE_URL = "#levels-page-placeholder";
 
-const ABOUT_PHOTO_POSITION = "72% 36%";
+const PROBLEM_BG_POSITION = "72% 36%";
+
+const ICON_IMAGE =
+  "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Mastermind%2F_VWR6863.jpg?alt=media&token=749b0527-f85a-4f9c-8133-0d31d25306ef";
+
+const WORK_PHOTOS = [
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR6059.jpg?alt=media&token=59d64374-c968-4afa-88e2-5020841da75b",
+    alt: "Editorial brand portrait",
+    position: "50% 22%",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5932.jpg?alt=media&token=980dbfd2-d3d7-4517-9830-686f3a9b53d0",
+    alt: "Brand portrait in natural light",
+    position: "50% 28%",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5775.jpg?alt=media&token=30d2adca-c45d-46b1-9972-30b87c4f27d4",
+    alt: "On-location brand photograph",
+    position: "50% 26%",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5303.jpg?alt=media&token=7e4aad5b-45a7-4f6e-a3d2-70ff74515c62",
+    alt: "Portrait from a West Rose Media shoot",
+    position: "50% 55%",
+  },
+] as const;
 
 const proofStats = [
   "2.7M views in 30 days",
@@ -39,7 +57,7 @@ const proofStats = [
   "More than 1,000 founders photographed",
   "10 years in business",
   "Every post built for views, saves and shares",
-];
+] as const;
 
 function OfferCta({
   href,
@@ -76,9 +94,43 @@ function OfferCta({
   );
 }
 
+function TextLink({
+  href,
+  children,
+  external = false,
+  light = false,
+}: {
+  href: string;
+  children: React.ReactNode;
+  external?: boolean;
+  light?: boolean;
+}) {
+  const className = `inline-flex items-center gap-2 text-sm uppercase tracking-[0.22em] ${
+    light ? "text-white" : "text-black"
+  } border-b border-current pb-1 hover:opacity-70`;
+  const content = (
+    <>
+      {children}
+      <ArrowRight className="h-4 w-4" />
+    </>
+  );
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {content}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
+  );
+}
+
 export default function HomePageClient() {
-  const whereSectionRef = useRef<HTMLElement | null>(null);
-  const [whereParallaxY, setWhereParallaxY] = useState(0);
+  const problemSectionRef = useRef<HTMLElement | null>(null);
+  const [problemParallaxY, setProblemParallaxY] = useState(0);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -86,13 +138,13 @@ export default function HomePageClient() {
     if (mq.matches) return;
 
     const onScroll = () => {
-      const el = whereSectionRef.current;
+      const el = problemSectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
       if (rect.bottom < 0 || rect.top > vh) return;
       const sectionMid = rect.top + rect.height / 2;
-      setWhereParallaxY((sectionMid - vh / 2) * 0.15);
+      setProblemParallaxY((sectionMid - vh / 2) * 0.15);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -111,7 +163,7 @@ export default function HomePageClient() {
             loop
             muted
             playsInline
-            preload="none"
+            preload="metadata"
             poster={homePageAssets.topVideoStill}
             style={{
               width: "100%",
@@ -132,30 +184,30 @@ export default function HomePageClient() {
             <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 max-w-3xl leading-relaxed mb-6 sm:mb-8 lg:mb-10 px-4">
               We build you and your brand the social capital that opens doors, with luxury content and strategy.
             </p>
-            <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
               <OfferCta href="/apply" className="bg-white text-black hover:bg-gray-100">
                 Apply for ICON
               </OfferCta>
-              <a
+              <OfferCta
                 href={FREE_VIDEO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white underline underline-offset-4 text-base hover:text-white/80"
+                external
+                variant="outline"
+                className="border-white text-white hover:bg-white hover:text-black"
               >
-                Or start with the free video
-              </a>
+                Send me the video
+              </OfferCta>
             </div>
           </div>
         </div>
       </section>
 
-      <section ref={whereSectionRef} className="relative section-padding overflow-hidden">
+      <section ref={problemSectionRef} className="relative section-padding overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-no-repeat parallax-bg pointer-events-none -top-[8%] -bottom-[8%]"
           style={{
             backgroundImage: `url('${homePageAssets.behindProblem}')`,
-            backgroundPosition: ABOUT_PHOTO_POSITION,
-            transform: `translateY(${whereParallaxY}px) scale(1.1)`,
+            backgroundPosition: PROBLEM_BG_POSITION,
+            transform: `translateY(${problemParallaxY}px) scale(1.1)`,
           }}
           aria-hidden
         />
@@ -191,11 +243,27 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <section className="section-padding bg-white" data-aos="fade-up">
-        <div className="container-elegant">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-display text-black mb-8 text-center">What social capital buys you.</h2>
-            <div className="space-y-6 text-editorial text-gray-700">
+      <section className="relative min-h-[80vh] overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-no-repeat"
+          style={{
+            backgroundImage: `url('${homePageAssets.behindHowItWorks}')`,
+            backgroundPosition: "50% 28%",
+          }}
+          aria-hidden
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(100deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.72) 34%, rgba(0,0,0,0.28) 58%, rgba(0,0,0,0.15) 100%)",
+          }}
+          aria-hidden
+        />
+        <div className="relative z-10 container-elegant section-padding">
+          <div className="max-w-3xl">
+            <h2 className="text-display text-white mb-8">What social capital buys you.</h2>
+            <div className="space-y-6 text-lg leading-[1.75] text-white/90">
               <p>
                 It buys the stage. It buys the collaboration. It buys the ask for your advice, because your name already
                 walked into the room. That is authority.
@@ -208,17 +276,56 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <section className="section-padding bg-gray-50" data-aos="fade-up">
-        <div className="container-elegant">
-          <div className="text-center mb-16 max-w-3xl mx-auto">
-            <h2 className="text-hero text-black mb-6">Posts the algorithm pushes.</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            {proofStats.map((stat) => (
-              <div key={stat} className="bg-white border border-gray-200 rounded-2xl p-8 card-elevated">
-                <p className="text-editorial text-black">{stat}</p>
-              </div>
-            ))}
+      <section className="bg-black text-white">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
+          {WORK_PHOTOS.map((photo) => (
+            <div key={photo.src} className="relative aspect-[3/4] overflow-hidden">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                className="object-cover"
+                style={{ objectPosition: photo.position }}
+                sizes="(max-width: 1024px) 50vw, 25vw"
+              />
+            </div>
+          ))}
+        </div>
+        <div className="relative min-h-[88vh] overflow-hidden">
+          <Image
+            src={WORK_PHOTOS[0].src}
+            alt=""
+            fill
+            className="object-cover"
+            style={{ objectPosition: "50% 18%" }}
+            sizes="100vw"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.72) 42%, rgba(0,0,0,0.88) 100%)",
+            }}
+            aria-hidden
+          />
+          <div className="relative z-10 container-elegant py-20 md:py-28">
+            <h2 className="text-hero text-white max-w-5xl mb-16 md:mb-24">Posts the algorithm pushes.</h2>
+            <div className="grid md:grid-cols-2 gap-x-16 gap-y-10 md:gap-y-14 max-w-5xl">
+              {proofStats.map((stat) => (
+                <p
+                  key={stat}
+                  className="text-white border-t border-white/30 pt-5"
+                  style={{
+                    fontFamily: "var(--font-cormorant-garamond), Georgia, serif",
+                    fontSize: "clamp(1.85rem, 3.2vw, 3.15rem)",
+                    lineHeight: 1.08,
+                    fontWeight: 500,
+                  }}
+                >
+                  {stat}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -228,6 +335,15 @@ export default function HomePageClient() {
           <div className="max-w-3xl mx-auto text-center">
             <p className="mb-4 text-sm uppercase tracking-[0.28em] text-white/70">The full agency</p>
             <h2 className="text-display text-white mb-8">ICON Brand Partnership</h2>
+            <div
+              className="relative mb-10 h-[50vh] min-h-[320px] overflow-hidden rounded-3xl bg-cover bg-no-repeat shadow-2xl"
+              style={{
+                backgroundImage: `url('${ICON_IMAGE}')`,
+                backgroundPosition: "center 33%",
+              }}
+              role="img"
+              aria-label="ICON Brand Partnership"
+            />
             <div className="space-y-6 text-editorial text-white/90 mb-10 text-left md:text-center">
               <p>
                 The team handles the social. You show up on shoot day, you approve the work, and you go back to the work
@@ -253,10 +369,10 @@ export default function HomePageClient() {
           }}
           aria-hidden
         />
-        <div className="absolute inset-0 bg-black/70" />
+        <div className="absolute inset-0 bg-black/65" />
         <div className="relative z-10 container-elegant text-center" data-aos="fade-up">
           <p className="mb-4 text-sm uppercase tracking-[0.28em] text-white/70">Grow with Stephanie and Jackie</p>
-          <h2 className="text-hero text-white mb-8 drop-shadow-lg">
+          <h2 className="text-hero text-white mb-8 drop-shadow-lg max-w-5xl mx-auto">
             A year for the woman running a business and a household at the same time.
           </h2>
           <div className="max-w-3xl mx-auto space-y-6 mb-10 text-editorial text-white/90">
@@ -267,81 +383,32 @@ export default function HomePageClient() {
             </p>
             <p>The inner work is for the woman holding the business and the household at the same time.</p>
           </div>
-          <a
-            href={LEVELS_PAGE_URL}
-            className="inline-flex items-center justify-center rounded-md bg-white px-8 py-3 text-sm font-medium text-black hover:bg-gray-100"
-          >
+          <TextLink href={LEVELS_PAGE_URL} light>
             See the three ways to join
-          </a>
-          <p className="mt-4 text-sm text-white/70">[Placeholder] No levels page is on this site yet.</p>
+          </TextLink>
+          <p className="mt-6 text-sm text-white/70">[Placeholder] No levels page is on this site yet.</p>
         </div>
       </section>
 
-      <section className="section-padding bg-white" data-aos="fade-up">
-        <div className="container-elegant max-w-5xl">
-          <h2 className="text-display text-black mb-10 text-center">Want to run it yourself?</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8">
-              <h3 className="text-2xl font-semibold text-black mb-3">The Hot & Rich Mastermind</h3>
-              <p className="text-editorial text-gray-700 mb-6">Four months.</p>
-              <OfferCta href={HOT_AND_RICH_CHECKOUT} size="sm">
-                Join The Hot & Rich Mastermind
-              </OfferCta>
-            </div>
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8">
-              <h3 className="text-2xl font-semibold text-black mb-3">1:1 Strategy</h3>
-              <p className="text-editorial text-gray-700 mb-6">Book a 1:1 strategy session.</p>
-              <OfferCta href={STRATEGY_BOOK_URL} external size="sm">
-                Book 1:1 Strategy
-              </OfferCta>
-            </div>
-            <div className="rounded-2xl border border-gray-200 bg-white p-8">
-              <h3 className="text-2xl font-semibold text-black mb-3">VIP Day</h3>
-              <p className="text-editorial text-gray-700 mb-6">
-                Brand strategy, messaging, and content in one focused container.
-              </p>
-              <OfferCta href={VIP_BOOK_URL} external size="sm" variant="outline">
-                Book a VIP Day
-              </OfferCta>
-            </div>
-            <div className="rounded-2xl border border-gray-200 bg-white p-8">
-              <h3 className="text-2xl font-semibold text-black mb-3">VIP Weekend</h3>
-              <p className="text-editorial text-gray-700 mb-6">Uses the same booking link as VIP Day.</p>
-              <OfferCta href={VIP_BOOK_URL} external size="sm" variant="outline">
-                Book a VIP Weekend
-              </OfferCta>
-            </div>
+      <section className="bg-white">
+        <div className="grid lg:grid-cols-2 min-h-[80vh]">
+          <div className="relative min-h-[70vh]">
+            <Image
+              src={HEADSHOT_URL}
+              alt="Stephanie Rose"
+              fill
+              className="object-cover"
+              style={{ objectPosition: "center 20%" }}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
           </div>
-          <p className="mt-10 text-center text-editorial text-gray-700">
-            Need a brand shoot or event coverage?{" "}
-            <a href="mailto:admin@westrosemedia.com" className="underline underline-offset-4 text-black">
-              Email admin@westrosemedia.com
-            </a>
-            .
-          </p>
-        </div>
-      </section>
-
-      <section className="section-padding bg-gray-50" data-aos="fade-up">
-        <div className="container-elegant">
-          <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-            <div className="relative h-96 md:h-[520px] overflow-hidden rounded-2xl">
-              <Image
-                src={HEADSHOT_URL}
-                alt="Stephanie Rose"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-            <div>
-              <h2 className="text-display text-black mb-6">Stephanie Rose, founder and creative director</h2>
-              <div className="space-y-6 text-editorial text-gray-700 mb-8">
-                <p>
-                  She built West Rose Media while leaving religion, getting divorced, coming out, and raising three kids.
-                  She met her partner, built a team, and the business kept working.
-                </p>
-              </div>
+          <div className="flex items-center section-padding px-6 md:px-16">
+            <div className="max-w-xl">
+              <h2 className="text-display text-black mb-8">Stephanie Rose, founder and creative director</h2>
+              <p className="text-editorial text-gray-700 mb-10">
+                She built West Rose Media while leaving religion, getting divorced, coming out, and raising three kids.
+                She met her partner, built a team, and the business kept working.
+              </p>
               <OfferCta href="/about" variant="outline">
                 Read the full story
               </OfferCta>
@@ -350,20 +417,17 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <section className="relative section-padding overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={homePageAssets.behindReadyToStart}
-            alt=""
-            fill
-            className="object-cover"
-            sizes="100vw"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-black/60" />
-        </div>
-        <div className="relative z-10 container-elegant text-center" data-aos="fade-up">
-          <h2 className="text-hero text-white mb-6">Wildly Wealthy Woman Live</h2>
+      <section className="relative min-h-[80vh] overflow-hidden">
+        <Image
+          src={homePageAssets.behindReadyToStart}
+          alt=""
+          fill
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="relative z-10 container-elegant section-padding text-center">
+          <h2 className="text-hero text-white mb-8">Wildly Wealthy Woman Live</h2>
           <div className="max-w-3xl mx-auto space-y-6 text-editorial text-white/90 mb-10">
             <p>March 4 to 6, 2027. Fairmont Banff Springs.</p>
             <p>Co-created by Stephanie Rose and Jackie McDonald.</p>
@@ -371,15 +435,6 @@ export default function HomePageClient() {
           </div>
           <OfferCta href={WILDLY_WEALTHY_URL} external className="bg-white text-black hover:bg-gray-100">
             Get your ticket
-          </OfferCta>
-        </div>
-      </section>
-
-      <section className="section-padding bg-black text-white" data-aos="fade-up">
-        <div className="container-elegant text-center">
-          <h2 className="text-display text-white mb-8">Start here.</h2>
-          <OfferCta href={FREE_VIDEO_URL} external className="bg-white text-black hover:bg-gray-100">
-            Send me the video
           </OfferCta>
         </div>
       </section>

@@ -12,7 +12,7 @@ import {
 } from "@/lib/founderProfile";
 
 const storyParagraphs = [
-  "I was raised in it. I went to Christian school, I didn't know one person who wasn't religious, and I had never met a gay person in real life. My whole world was wrapped up in the church: every friend, every neighbour, every business connection. The choice was to play the part nicely or lose all of it.",
+  "From a young age I was raised religious. I went to Christian school, I didn't know one person who wasn't religious, and I had never met a gay person in real life. My whole world was wrapped up in the church: every friend, every neighbour, every business connection. The choice was to play the part nicely or lose all of it.",
   "So I played the part. For seven years I was either pregnant or breastfeeding, with one loss along the way. My hormones and my body belonged to that life, and none of it felt like mine.",
   "When I weaned my last baby, my body came back online. I looked at the life I was in and knew I was done.",
   "Leaving was terrifying. I had been staying home and working part time, so according to the bank I was making nothing. I had to buy my own house a second time to buy my ex out, with kids to support and almost no income.",
@@ -178,10 +178,6 @@ export default function AboutPage() {
           <h2 className="text-4xl md:text-5xl font-bold mb-12">My Philosophy</h2>
 
           <div className="space-y-8 text-lg text-white/90 leading-relaxed">
-            <p className="text-2xl font-medium text-orange-500" style={{ color: "#ff914d" }}>
-              High-end content is not an aesthetic choice. It is a trust decision.
-            </p>
-
             <p>
               When a founder’s online presence matches their real capability, the market responds faster. Better leads.
               Better opportunities. Cleaner sales conversations.

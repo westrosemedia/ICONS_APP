@@ -17,7 +17,7 @@ export const homePageFaqItems = [
   {
     question: "How much does it cost to work with West Rose Media?",
     answer:
-      "ICON Brand Partnership starts at $5,000 CAD per month. One time Spotlight brand shoots start at $1,921 CAD. Event and mastermind coverage through Immersion starts at $6,000 CAD.",
+      "ICON Brand Partnership starts at $3,500 CAD per month on a six or twelve month commitment. The Hot & Rich Mastermind is $6,000 CAD for four months. 1:1 strategy starts at $222 CAD for a single call, with Strategy Sessions at $1,000 CAD a month and On Call at $1,700 CAD a month. The VIP Day is $5,200 CAD and the VIP Weekend is $10,200 CAD. The Collective is $12,000 USD, The Woman to Watch is $30,000 USD, and The Household Name is $85,000 USD, each for a full year with monthly payment options. Cadence, our scheduling platform, starts at $29 USD a month.",
   },
   {
     question: "Where does West Rose Media work?",
