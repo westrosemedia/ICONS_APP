@@ -25,13 +25,8 @@ export const homePageFaqItems = [
       "West Rose Media is based in Calgary, Alberta and works with founders across North America. Regular shoot calendars run in Calgary, Vancouver, and Toronto. ICON Brand Partnership members work remotely on strategy and planning, with in person content captured on scheduled shoot days and travel dates.",
   },
   {
-    question: "Is West Rose Media accepting new clients?",
+    question:     "Is West Rose Media accepting new clients?",
     answer:
       "ICON Brand Partnership is by application and a small number of seats are open now. Spotlight shoots and Immersion event coverage are also available to book.",
-  },
-  {
-    question: "Who is Stephanie Rose?",
-    answer:
-      "Stephanie Rose is the founder of West Rose Media, a brand and content studio based in Calgary, Alberta. She leads strategy and creative direction for every client and works alongside a team of professional photographers, videographers, and content producers. West Rose Media specializes in personal brand content and community building for women founders, coaches, and creators across Canada.",
   },
 ] as const;

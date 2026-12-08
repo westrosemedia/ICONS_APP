@@ -2,45 +2,86 @@ import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import AboutStructuredData from "@/components/AboutStructuredData";
+import {
+  FOUNDER_NAME,
+  FOUNDER_ONE_LINE,
+  HEADSHOT_URL,
+  HOT_AND_VIRAL_URL,
+  SOCIAL_PROFILES,
+  aboutFaqItems,
+} from "@/lib/founderProfile";
 
-const storyImage =
-  "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_012.jpg?alt=media&token=d22f0bf0-f15c-458c-bcc7-421c4006bc28";
-const featuredImage =
-  "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/KR_SR_075.jpg?alt=media&token=ae30650a-5ad9-43ed-8723-a237d5b551a4";
+const storyParagraphs = [
+  "I was raised in it. I went to Christian school, I didn't know one person who wasn't religious, and I had never met a gay person in real life. My whole world was wrapped up in the church: every friend, every neighbour, every business connection. The choice was to play the part nicely or lose all of it.",
+  "So I played the part. For seven years I was either pregnant or breastfeeding, with one loss along the way. My hormones and my body belonged to that life, and none of it felt like mine.",
+  "When I weaned my last baby, my body came back online. I looked at the life I was in and knew I was done.",
+  "Leaving was terrifying. I had been staying home and working part time, so according to the bank I was making nothing. I had to buy my own house a second time to buy my ex out, with kids to support and almost no income.",
+  "Right around the time I was getting divorced, I came out online, which was really scary. The day I did, I lost 11,000 followers across TikTok and Instagram because people were mad that I was gay. My income was tied to my following, so that was hard. Then I rebuilt with people who actually cared about me and loved me for who I am.",
+  "A regular nine to five was never going to fit around a school day that runs from nine to three. So I went all in on my business, and within three years I grew it to multi six figures a year.",
+  "Then one day I got a really strong feeling that I had to go to Toronto. I had no reason to go, but I booked a ticket anyway. That's where I met my wife. The second I saw her, I knew she was the one, and I fell madly in love. We did long distance for a year and a half, then she moved in and we blended our family. Now the kids love her more than they love me, I think.",
+  "On June 15, 2026, 21 days before my wedding, my Instagram account was mass reported and deleted. The account I had spent seven years building held my whole story: my coming out, and my growth from family photographer to working with businesses and huge brands. It was gone overnight with no way to get it back. That night I started a new account. Today it has 37.5K followers, my TikTok has 20K, and my content reaches about 3 million views a month across both. This year I'm on track to almost double my income, and every new sale came from that brand new account.",
+  "That happened because I share my story honestly, and people relate to it.",
+  "Now I help women make more money so they never get trapped. I would have left sooner if I'd had more money, and leaving with nothing was incredibly stressful. I know so many women who stay because of money.",
+  "When you work with me, you get someone who has done big, brave things and will help you do yours. I'm practical, I tell you exactly what to do, and I'm very, very honest. You put in the work, and I put it in just as strongly with you. That's how real change happens.",
+];
+
+const offerings = [
+  {
+    title: "West Rose Media",
+    description: "Social media management for women who want their content to make money.",
+    href: "/",
+    linkLabel: "West Rose Media",
+  },
+  {
+    title: "Hot & Viral",
+    description: "My program that teaches women to grow and sell through social media.",
+    href: "/hot-and-viral",
+    linkLabel: "Hot & Viral",
+  },
+  {
+    title: "Brand photography",
+    description: "Brand photography that shows the business you are actually running.",
+    href: "/packages",
+    linkLabel: "Brand photography",
+  },
+];
+
+const aboutTitle = `${FOUNDER_NAME} | Founder of West Rose Media`;
 
 export const metadata: Metadata = {
-  title: "About Stephanie Rose | Calgary Brand Photographer | West Rose Media",
-  description: "Meet Stephanie Rose, Calgary's luxury brand photographer and founder of West Rose Media. Learn about her journey building a high-end content studio that serves entrepreneurs across Canada.",
-  keywords: "Stephanie Rose, about Stephanie Rose, Calgary brand photographer, Calgary photographer, personal branding photographer, luxury photography Calgary, West Rose Media founder, brand photographer Calgary, content studio Calgary, photographer Calgary, business photography Calgary, personal brand strategist",
-  authors: [{ name: "Stephanie Rose", url: "https://westrosemedia.com" }],
-  creator: "Stephanie Rose",
+  title: aboutTitle,
+  description: FOUNDER_ONE_LINE,
+  keywords:
+    "Stephanie Rose, founder of West Rose Media, Hot & Viral, brand photography, social media management",
+  authors: [{ name: FOUNDER_NAME, url: "https://westrosemedia.com" }],
+  creator: FOUNDER_NAME,
   publisher: "West Rose Media",
-  metadataBase: new URL('https://westrosemedia.com'),
+  metadataBase: new URL("https://westrosemedia.com"),
   alternates: {
-    canonical: '/about',
+    canonical: "/about",
   },
   openGraph: {
-    title: "About Stephanie Rose | Calgary Brand Photographer",
-    description: "Meet Stephanie Rose, Calgary's luxury brand photographer and founder of West Rose Media. Learn about her journey building a high-end content studio for entrepreneurs.",
-    url: 'https://westrosemedia.com/about',
-    siteName: 'West Rose Media',
+    title: aboutTitle,
+    description: FOUNDER_ONE_LINE,
+    url: "https://westrosemedia.com/about",
+    siteName: "West Rose Media",
     images: [
       {
-        url: 'https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_040.jpg?alt=media&token=74762637-c9c9-4191-8e9b-359b293c0cc7',
+        url: HEADSHOT_URL,
         width: 1200,
         height: 630,
-        alt: 'Stephanie Rose - Calgary Brand Photographer',
+        alt: FOUNDER_NAME,
       },
     ],
     type: "website",
     locale: "en_CA",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'About Stephanie Rose | Calgary Brand Photographer',
-    description: 'Meet Stephanie Rose, Calgary\'s luxury brand photographer and founder of West Rose Media.',
-    images: ['https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_040.jpg?alt=media&token=74762637-c9c9-4191-8e9b-359b293c0cc7'],
-    creator: '@westrosemedia',
+    card: "summary_large_image",
+    title: aboutTitle,
+    description: FOUNDER_ONE_LINE,
+    images: [HEADSHOT_URL],
+    creator: "@westrosemedia",
   },
   robots: {
     index: true,
@@ -48,228 +89,164 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
 
+function StoryPhoto({ className }: { className?: string }) {
+  return (
+    <div className={className}>
+      <Image
+        src={HEADSHOT_URL}
+        alt={FOUNDER_NAME}
+        fill
+        className="object-cover"
+        title={FOUNDER_NAME}
+        priority
+        sizes="(max-width: 768px) 100vw, 50vw"
+        quality={90}
+      />
+    </div>
+  );
+}
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
       <section className="relative py-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-12 items-start">
             <div>
               <h1 className="text-4xl md:text-6xl font-bold mb-6 text-black leading-tight">
-                Hi, I’m
-                <br />
-                <span className="text-orange-500" style={{color: '#ff914d'}}>Stephanie Rose</span>
+                <span className="text-orange-500" style={{ color: "#ff914d" }}>
+                  {FOUNDER_NAME}
+                </span>
               </h1>
-              <p className="text-xl text-gray-600 mb-6 leading-relaxed">
-                Stephanie Rose is the founder and creative director of West Rose Media, a premium brand photography and content studio based in Calgary, Alberta, Canada. She works with established founders, coaches, and entrepreneurs across Canada, specializing in brand photography, video content, and strategic brand positioning.
-              </p>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                West Rose Media&apos;s services include the Spotlight shoot, Immersion event coverage, and the ICON Brand Partnership, a done-for-you monthly content operation. West Rose Media serves clients in Calgary, Vancouver, Toronto, and across North America.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  href="/packages"
-                  className="inline-block bg-black text-white px-8 py-4 rounded-xl text-lg font-medium hover:bg-gray-800 transition-colors"
-                >
-                  Work with Us
-                </Link>
-                <Link
-                  href="/apply"
-                  className="inline-block border-2 border-black text-black px-8 py-4 rounded-xl text-lg font-medium hover:bg-black hover:text-white transition-colors"
-                >
-                  Apply for ICON Brand Partnership
-                </Link>
+              <p className="text-xl text-gray-600 leading-relaxed">{FOUNDER_ONE_LINE}</p>
+
+              <div className="relative mt-10 h-96 overflow-hidden rounded-2xl md:hidden">
+                <StoryPhoto className="absolute inset-0" />
+              </div>
+
+              <h2 className="mt-12 text-4xl font-bold text-black">My Story</h2>
+              <div className="mt-8 space-y-6 text-lg text-gray-700 leading-relaxed">
+                {storyParagraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                ))}
               </div>
             </div>
-            <div className="relative h-96 md:h-[500px] rounded-2xl overflow-hidden">
-              <Image
-                src="https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_040.jpg?alt=media&token=74762637-c9c9-4191-8e9b-359b293c0cc7"
-                alt="Stephanie Rose - Calgary Personal Branding Photographer"
-                fill
-                className="object-cover"
-                title="Stephanie Rose | Calgary Personal Branding Photographer"
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                quality={90}
-              />
+
+            <div className="relative hidden h-[500px] overflow-hidden rounded-2xl md:sticky md:top-24 md:block">
+              <StoryPhoto className="absolute inset-0" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* My Story Section */}
-      <section className="py-20 px-4 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-black">
-            My Story
-          </h2>
-          
-          {/* Story Image */}
-          <div
-            className="relative left-1/2 mb-12 h-[55vh] min-h-[340px] w-screen -translate-x-1/2 bg-cover bg-no-repeat md:bg-fixed"
-            style={{
-              backgroundImage: `url('${storyImage}')`,
-              backgroundPosition: "center 33%",
-            }}
-            role="img"
-            aria-label="Stephanie Rose - Personal Branding Photographer Story"
-            title="Stephanie Rose | My Story - Building West Rose Media"
-          />
-          
-          <div className="space-y-8 text-lg text-gray-700 leading-relaxed">
-            <p>
-              West Rose Media was built during a season of real, irreversible change. I built this business while leaving religion, getting divorced, coming out, and raising three kids on my own. Later, I met my partner and built a life that finally felt aligned. Through all of it, the business kept working.
-            </p>
-            <p>
-              That experience fundamentally shaped how I see brand and business. A strong brand is not fragile. It does not depend on trends, platforms, or a single version of your life. It is built to hold you through change, growth, grief, reinvention, and expansion. West Rose Media survived Covid, personal upheaval, and massive transition because it was built on clarity, integrity, and execution, not noise.
-            </p>
-            <p>
-              West Rose Media is deeply committed to the queer community, not as a positioning strategy, but as lived experience. I know what it means to rebuild your identity while still needing your business to be stable, visible, and profitable. The work we do is designed to support real people with real lives, not a polished persona that collapses under pressure.
-            </p>
-            <p>
-              Clients come to West Rose Media because they want a brand that can grow with them. One that supports their family, their future, their visibility, and their income without requiring them to burn everything down every few years. This is content and positioning built to last. Built to create trust. Built to carry you forward, no matter what changes next.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* What I Do Section */}
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-black">
-            What I Do
-          </h2>
-          
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-black">What I do now</h2>
+
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-8 bg-white border border-gray-200 rounded-2xl">
-              <h3 className="text-2xl font-bold mb-4 text-black">Photography and Video for Entrepreneurs</h3>
-              <p className="text-gray-600 mb-6">
-                High-end visuals that make a business look as credible as it actually is.
-              </p>
-              <ul className="text-left text-gray-600 space-y-2">
-                <li>• Personal brand shoots</li>
-                <li>• Campaign and launch visuals</li>
-                <li>• Event coverage and behind-the-scenes content</li>
-                <li>• Reels and short-form video assets</li>
-              </ul>
-            </div>
-            
-            <div className="text-center p-8 bg-white border border-gray-200 rounded-2xl">
-              <h3 className="text-2xl font-bold mb-4 text-black">The ICON Brand Partnership</h3>
-              <p className="text-gray-600 mb-6">
-                A done-for-you content operation for founders who want strategy, production, and publishing handled end to end.
-              </p>
-              <ul className="text-left text-gray-600 space-y-2">
-                <li>• Strategy and content direction</li>
-                <li>• Monthly production (photo + video)</li>
-                <li>• Copy support and publishing workflows</li>
-                <li>• Consistent content that builds trust and drives inbound demand</li>
-              </ul>
-            </div>
-            
-            <div className="text-center p-8 bg-white border border-gray-200 rounded-2xl">
-              <h3 className="text-2xl font-bold mb-4 text-black">Event and Immersion Coverage</h3>
-              <p className="text-gray-600 mb-6">
-                Multi-day content capture for founders and teams who want the room, the energy, and the results documented and leveraged.
-              </p>
-              <ul className="text-left text-gray-600 space-y-2">
-                <li>• Event photo + video coverage</li>
-                <li>• Same-day asset delivery options</li>
-                <li>• Content built for immediate demand</li>
-                <li>• Post-event content pipeline</li>
-              </ul>
-            </div>
+            {offerings.map((offering) => (
+              <div key={offering.title} className="text-center p-8 bg-white border border-gray-200 rounded-2xl">
+                <h3 className="text-2xl font-bold mb-4 text-black">{offering.title}</h3>
+                <p className="text-gray-600 mb-6">{offering.description}</p>
+                <Link href={offering.href} className="text-black underline underline-offset-4 font-medium">
+                  {offering.linkLabel}
+                </Link>
+              </div>
+            ))}
           </div>
-        </div>
-      </section>
 
-      {/* Philosophy Section */}
-      <section className="py-20 px-4 bg-black text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-12">
-            My Philosophy
-          </h2>
-          
-          <div className="space-y-8 text-lg text-white/90 leading-relaxed">
-            <p className="text-2xl font-medium text-orange-500" style={{color: '#ff914d'}}>
-              High-end content is not an aesthetic choice. It is a trust decision.
-            </p>
-            
-            <p>
-              When a founder’s online presence matches their real capability, the market responds faster. Better leads. Better opportunities. Cleaner sales conversations.
-            </p>
-            <p>
-              West Rose Media is built for people who want to move. Clear direction, decisive execution, and content that looks like leadership.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Today Section */}
-      <section className="py-20 px-4 bg-gray-50">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-black">
-            Today
-          </h2>
-          <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
-            <p>
-              West Rose Media is based in Calgary and works with clients across Canada, including Vancouver and Toronto. The work is designed for established entrepreneurs, consultants, and event-led brands who want their presence to match their level.
-            </p>
-            <p>
-              Clients leave with assets that create demand now, and a content system that keeps working long after the shoot.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Image */}
-      <section
-        className="relative h-[65vh] min-h-[380px] bg-cover bg-no-repeat md:bg-fixed"
-        style={{
-          backgroundImage: `url('${featuredImage}')`,
-          backgroundPosition: "center 33%",
-        }}
-        role="img"
-        aria-label="Stephanie Rose - Calgary Brand Photographer and Social Media Strategist for Entrepreneurs"
-      />
-
-      {/* CTA Section */}
-      <section className="py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-black">
-            Ready to Build Demand With Content That Matches Your Level?
-          </h2>
-          <p className="text-xl text-gray-600 mb-12">
-            Let's create the visual presence and strategic positioning that transforms your business and your life.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/packages"
+          <div className="mt-12 text-center">
+            <a
+              href={HOT_AND_VIRAL_URL}
               className="inline-block bg-black text-white px-8 py-4 rounded-xl text-lg font-medium hover:bg-gray-800 transition-colors"
             >
-              Work with Us
-            </Link>
-            <Link
-              href="/apply"
-              className="inline-block text-white px-8 py-4 rounded-xl text-lg font-medium transition-colors hover:opacity-90"
-              style={{backgroundColor: '#ff914d'}}
-            >
-              Apply for ICON Brand Partnership
-            </Link>
+              Hot & Viral
+            </a>
           </div>
         </div>
       </section>
-      
-      {/* Structured Data for SEO */}
+
+      <section className="py-20 px-4 bg-black text-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-12">My Philosophy</h2>
+
+          <div className="space-y-8 text-lg text-white/90 leading-relaxed">
+            <p className="text-2xl font-medium text-orange-500" style={{ color: "#ff914d" }}>
+              High-end content is not an aesthetic choice. It is a trust decision.
+            </p>
+
+            <p>
+              When a founder’s online presence matches their real capability, the market responds faster. Better leads.
+              Better opportunities. Cleaner sales conversations.
+            </p>
+            <p>
+              West Rose Media is built for people who want to move. Clear direction, decisive execution, and content that
+              looks like leadership.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-4 bg-gray-50">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-black">Today</h2>
+          <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
+            <p>
+              West Rose Media is based in Calgary and works with clients across Canada, including Vancouver and Toronto.
+              The work is designed for established entrepreneurs, consultants, and event-led brands who want their
+              presence to match their level.
+            </p>
+            <p>
+              Clients leave with assets that create demand now, and a content system that keeps working long after the
+              shoot.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-4" aria-labelledby="about-faq-heading">
+        <div className="max-w-4xl mx-auto">
+          <h2 id="about-faq-heading" className="text-4xl md:text-5xl font-bold text-center mb-16 text-black">
+            FAQ
+          </h2>
+          <div className="space-y-4">
+            {aboutFaqItems.map((item) => (
+              <details key={item.question} className="border border-gray-200 rounded-2xl p-6 bg-white" open>
+                <summary className="cursor-pointer text-xl font-bold text-black">{item.question}</summary>
+                {item.question === "Where can I follow you?" ? (
+                  <ul className="mt-4 space-y-2 text-lg text-gray-700">
+                    {SOCIAL_PROFILES.map((profile) => (
+                      <li key={profile.href}>
+                        {profile.name}:{" "}
+                        <a href={profile.href} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                          {profile.href}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : item.question === "How can I work with you?" ? (
+                  <p className="mt-4 text-lg text-gray-700 leading-relaxed">
+                    The best place to start is Hot & Viral:{" "}
+                    <a href={HOT_AND_VIRAL_URL} className="underline underline-offset-4">
+                      {HOT_AND_VIRAL_URL}
+                    </a>
+                  </p>
+                ) : (
+                  <p className="mt-4 text-lg text-gray-700 leading-relaxed">{item.answer}</p>
+                )}
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <AboutStructuredData />
     </div>
   );

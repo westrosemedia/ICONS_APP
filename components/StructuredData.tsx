@@ -1,25 +1,23 @@
+import { FOUNDER_ID, FOUNDER_JOB_TITLE, FOUNDER_NAME, FOUNDER_ONE_LINE, HEADSHOT_URL, ORGANIZATION_ID, SITE_URL, SOCIAL_PROFILE_URLS } from "@/lib/founderProfile";
+
 export default function StructuredData() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Stephanie Rose",
-    "alternateName": "Stephanie Rose West Rose Media",
-    "jobTitle": "Founder, Creative Director",
-    "description": "Founder of West Rose Media. Leads strategy and creative direction for brand photography, event coverage, and the ICON Brand Partnership for founders across Canada.",
-    "url": "https://westrosemedia.com",
-    "image": "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_040.jpg?alt=media&token=74762637-c9c9-4191-8e9b-359b293c0cc7",
+    "@id": FOUNDER_ID,
+    "name": FOUNDER_NAME,
+    "jobTitle": FOUNDER_JOB_TITLE,
+    "description": FOUNDER_ONE_LINE,
+    "url": SITE_URL,
+    "image": HEADSHOT_URL,
+    "worksFor": { "@id": ORGANIZATION_ID },
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Calgary",
       "addressRegion": "Alberta",
       "addressCountry": "CA"
     },
-    "sameAs": [
-      "https://www.instagram.com/westrosemedia/",
-      "https://www.linkedin.com/in/stephanie-rose-7b007a22b/",
-      "https://tiktok.com/@westrosemedia",
-      "https://www.youtube.com/@westrosemedia"
-    ],
+    "sameAs": SOCIAL_PROFILE_URLS,
     "knowsAbout": [
       "Brand Photography",
       "Social Media Strategy", 
@@ -43,14 +41,14 @@ export default function StructuredData() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     "name": "West Rose Media",
     "alternateName": ["West Rose Media Photography"],
     "url": "https://westrosemedia.com",
     "description": "Luxury personal branding, content creation, and mastermind retreats for entrepreneurs in Canada. Professional brand photography and social media strategy.",
     "foundingDate": "2020",
     "founder": {
-      "@type": "Person",
-      "name": "Stephanie Rose"
+      "@id": FOUNDER_ID
     },
     "address": {
       "@type": "PostalAddress",

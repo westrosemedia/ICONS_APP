@@ -1,4 +1,5 @@
 import { homePageFaqItems } from "@/data/homePageFaq";
+import { founderPersonJsonLd, organizationJsonLd } from "@/lib/founderProfile";
 
 export default function HomepageStructuredData() {
   const graph = {
@@ -15,23 +16,8 @@ export default function HomepageStructuredData() {
           },
         })),
       },
-      {
-        "@type": "Person",
-        name: "Stephanie Rose",
-        jobTitle: "Founder and Creative Director",
-        worksFor: {
-          "@type": "Organization",
-          name: "West Rose Media",
-          url: "https://westrosemedia.com",
-        },
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Calgary",
-          addressRegion: "Alberta",
-          addressCountry: "CA",
-        },
-        url: "https://westrosemedia.com/about",
-      },
+      founderPersonJsonLd(),
+      organizationJsonLd(),
       {
         "@type": "Service",
         name: "Spotlight brand photography",
