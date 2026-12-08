@@ -43,6 +43,9 @@ export default function SiteFooter() {
             </p>
             <p className="text-gray-600 text-sm mt-1">© {new Date().getFullYear()} West Rose Media</p>
             <div className="flex flex-wrap gap-6 mt-2 justify-center md:justify-end">
+              <Link href="/press" className="text-gray-500 hover:text-black text-sm transition-colors">
+                Press
+              </Link>
               <Link href="/cadence" className="text-gray-500 hover:text-black text-sm transition-colors">
                 Cadence
               </Link>

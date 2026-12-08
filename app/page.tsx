@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import HomePageClient from "./HomePageClient";
 import HomepageStructuredData from "@/components/HomepageStructuredData";
 
-const title = "West Rose Media | Brand Photography, Visibility + Strategy for Women Founders | Calgary, Vancouver, Toronto";
+const title = "West Rose Media | Social Media Agency and Brand Photography for Women Founders";
 const description =
-  "West Rose Media gets you paid with brand photography, The Loaded Grid visibility membership, 1:1 strategy, and ICON Brand Partnership. Based in Calgary, serving Vancouver, Toronto, and beyond.";
+  "West Rose Media is a social media agency and brand photography studio for women founders across Canada and the US. Founded by Stephanie Rose. Content, strategy and coaching that get you seen as the authority.";
 
 export const metadata: Metadata = {
   title,
