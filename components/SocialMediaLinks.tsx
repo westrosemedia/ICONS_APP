@@ -60,9 +60,7 @@ export default function SocialMediaLinks() {
   ];
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <span className="text-gray-600 text-sm font-medium">Follow me:</span>
-      <div className="flex items-center gap-4">
+    <div className="flex items-center gap-5">
         {socialLinks.map((social) => (
           <Link
             key={social.name}
@@ -81,7 +79,6 @@ export default function SocialMediaLinks() {
             </div>
           </Link>
         ))}
-      </div>
     </div>
   );
 }
