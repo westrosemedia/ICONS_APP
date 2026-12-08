@@ -147,9 +147,9 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white flex items-center justify-center">
-          <p className="text-gray-600">Loading...</p>
-        </div>
+        <main className="min-h-screen bg-white flex items-center justify-center">
+          <h1 className="text-hero text-black">Welcome back</h1>
+        </main>
       }
     >
       <LoginForm />
