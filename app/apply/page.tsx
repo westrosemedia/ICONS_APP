@@ -3,6 +3,11 @@ import SproutStudioLeadForm from "@/components/SproutStudioLeadForm";
  export default function ApplyPage() {
    return (
      <main className="min-h-screen bg-white text-black">
+       <img
+         src="/about/roof-seat.jpg"
+         alt="Stephanie Rose seated on a rooftop above the city"
+         className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
+       />
        <section className="section-padding">
          <div className="container-elegant max-w-3xl">
           <h1 className="text-hero text-black mb-4">Apply for the ICON Brand Partnership</h1>

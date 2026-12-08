@@ -111,6 +111,12 @@ export default async function PodcastPage() {
         </div>
       </section>
 
+      <img
+        src="/about/pair.jpg"
+        alt="Stephanie Rose and another woman against a black backdrop"
+        className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
+      />
+
       {/* Latest Episode Player */}
       <section className="section-padding border-b border-gray-200">
         <div className="container-elegant">

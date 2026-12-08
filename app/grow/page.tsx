@@ -73,6 +73,12 @@ export default function GrowPage() {
         </div>
       </section>
 
+      <img
+        src="/about/fur.jpg"
+        alt="Stephanie Rose in a fur coat inside a stone hall"
+        className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
+      />
+
       <section className="section-padding bg-white">
         <div className="container-elegant max-w-3xl space-y-6 text-editorial text-gray-700">
           <p className="text-display text-black">You&apos;re building something big, and you&apos;re carrying a lot at home while you do it.</p>

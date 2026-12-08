@@ -49,6 +49,11 @@ export default function CadencePage() {
   return (
     <>
       <CadenceStructuredData />
+      <img
+        src="/about/roof-stand.jpg"
+        alt="Stephanie Rose standing on a rooftop above the city"
+        className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
+      />
       <CadencePageClient />
     </>
   );

@@ -30,6 +30,12 @@ export default function PackagesPage() {
         </div>
       </section>
 
+      <img
+        src="/about/counter.jpg"
+        alt="Stephanie Rose seated on a kitchen counter beside a camera"
+        className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
+      />
+
       {/* Packages Grid */}
       <section className="section-padding">
         <div className="container-elegant">
