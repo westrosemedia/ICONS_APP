@@ -165,6 +165,7 @@ export default function HomePageClient() {
             </p>
             <p>You built a business that can afford a team. It&apos;s time your content had one.</p>
           </div>
+          <img src="/about/stool.jpg" alt="Stephanie Rose seated on a stool" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
@@ -181,6 +182,7 @@ export default function HomePageClient() {
             </p>
             <p>Each of those fixed one piece. Your content needs all of them working together.</p>
           </div>
+          <img src="/about/coat.jpg" alt="Stephanie Rose in a coat outdoors" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
@@ -193,6 +195,10 @@ export default function HomePageClient() {
             11pm. West Rose Media does all five under one roof, with one strategist reading your numbers every month and
             deciding what we make next.
           </p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <img src="/about/warehouse.jpg" alt="Stephanie Rose photographing in a warehouse" className="h-auto w-full" />
+            <img src="/about/road.jpg" alt="Stephanie Rose standing on a highway with a briefcase" className="h-auto w-full" />
+          </div>
         </div>
       </section>
 
@@ -212,6 +218,7 @@ export default function HomePageClient() {
           <a href="/apply" className={`${solidButton} mt-8`}>
             Apply for ICON
           </a>
+          <img src="/about/crouch.jpg" alt="Stephanie Rose crouching on a briefcase at the roadside" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
@@ -223,6 +230,7 @@ export default function HomePageClient() {
             Every month we sit down together and set the strategy. You see everything planned in a shared content
             calendar. We learn how you talk and write your captions in your voice. Nothing goes live until you say yes.
           </p>
+          <img src="/about/window.jpg" alt="Stephanie Rose seated by a window" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
@@ -322,6 +330,7 @@ export default function HomePageClient() {
           <a href={BOOK_URL} className={`${solidButton} mt-8`} target="_blank" rel="noopener noreferrer">
             Book 1:1 Coaching
           </a>
+          <img src="/about/roof-walk.jpg" alt="Stephanie Rose walking across a rooftop with a briefcase" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
