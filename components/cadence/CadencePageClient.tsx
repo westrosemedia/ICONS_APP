@@ -440,7 +440,7 @@ export default function CadencePageClient() {
         <div className="container-elegant py-16 md:py-20">
           <p className="text-[11px] uppercase tracking-[0.32em] text-black/45">The creator tool</p>
           <h2 id="manychat-heading" className={`${DISPLAY} mt-4 max-w-3xl text-4xl leading-[0.98] sm:text-5xl`}>
-            ManyChat is the name creators already know.
+            Replace ManyChat, LinkTree, Buffer and Hootsuite with one tool, and for a third of the price.
           </h2>
           <div className="mt-10 grid border border-black/10 md:grid-cols-2">
             <div className="bg-white p-8 md:p-12">
