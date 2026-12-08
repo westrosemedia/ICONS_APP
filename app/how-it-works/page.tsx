@@ -193,9 +193,6 @@ export default function HowItWorksPage() {
                 <Link href="/apply">Apply for ICON Brand Partnership</Link>
               </Button>
             </div>
-            <Button asChild size="lg" variant="ghost" className="group mt-4">
-              <Link href="/case-studies">View case studies</Link>
-            </Button>
           </section>
         </div>
       </section>

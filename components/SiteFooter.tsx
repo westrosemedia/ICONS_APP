@@ -46,9 +46,6 @@ export default function SiteFooter() {
               <Link href="/cadence" className="text-gray-500 hover:text-black text-sm transition-colors">
                 Cadence
               </Link>
-              <Link href="/case-studies" className="text-gray-500 hover:text-black text-sm transition-colors">
-                Case studies
-              </Link>
               <Link href="/blog" className="text-gray-500 hover:text-black text-sm transition-colors">
                 Blog
               </Link>

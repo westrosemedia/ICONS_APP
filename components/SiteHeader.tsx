@@ -24,9 +24,6 @@ export default function SiteHeader() {
           <Link href="/cadence" className="text-gray-600 hover:text-black transition-colors duration-200">
             Cadence
           </Link>
-          <Link href="/case-studies" className="text-gray-600 hover:text-black transition-colors duration-200">
-            Case studies
-          </Link>
           <Link
             href="/login"
             className="text-gray-600 hover:text-black transition-colors duration-200 font-medium"

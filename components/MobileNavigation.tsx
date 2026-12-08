@@ -44,13 +44,6 @@ export default function MobileNavigation() {
             >
               Cadence
             </Link>
-            <Link 
-              href="/case-studies" 
-              className="text-gray-600 hover:text-black transition-colors duration-200 py-2"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Case studies
-            </Link>
             <Link
               href="/login"
               className="inline-flex w-fit items-center justify-center rounded-lg border border-black px-5 py-2.5 text-sm font-medium text-black transition-colors duration-300 hover:bg-black hover:text-white"
