@@ -18,6 +18,9 @@ const nextConfig = {
   // Image optimization
   images: {
     unoptimized: true,
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 640],
+    formats: ["image/webp", "image/avif"],
     remotePatterns: [
       {
         protocol: 'https',
@@ -38,7 +41,6 @@ const nextConfig = {
         pathname: '/**',
       },
     ],
-    formats: ['image/webp', 'image/avif'],
   },
   
   // Security headers
@@ -171,20 +173,6 @@ const nextConfig = {
     ];
   },
   
-  // Rewrites
-  async rewrites() {
-    return [
-      {
-        source: '/hot&rich',
-        destination: '/hot-and-rich',
-      },
-      {
-        source: '/hot%26rich',
-        destination: '/hot-and-rich',
-      },
-    ];
-  },
-
   // Redirects
   async redirects() {
     return [

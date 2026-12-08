@@ -18,7 +18,7 @@ export default function CoachingPage() {
         </h1>
         <p className="mt-8 text-lg leading-[1.75]">
           Stephanie looks at your account, tells you exactly what to fix, and builds your content and launch plan with
-          you. Book a single 1:1 call for $222 CAD, Strategy Sessions at $1,000 CAD a month, or On Call at $1,700 CAD a
+          you. Book a single 1:1 call for $350 CAD, Strategy Sessions at $1,500 CAD a month, or On Call at $2,500 CAD a
           month.
         </p>
         <a

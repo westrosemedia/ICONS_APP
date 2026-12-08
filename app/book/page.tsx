@@ -147,9 +147,6 @@ export default function BookingPage() {
               Not sure which package is right for you? Take our quiz to find your perfect match.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg" variant="accent">
-                <Link href="/quiz">Take the Quiz</Link>
-              </Button>
               <Button asChild size="lg" variant="outline">
                 <Link href="/packages">View All Packages</Link>
               </Button>

@@ -74,7 +74,7 @@ export default function GrowPage() {
       </section>
 
       <img
-        src="/about/fur.jpg"
+        src="/about/fur.webp"
         alt="Stephanie Rose in a fur coat inside a stone hall"
         className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
       />

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import SiteImage from "@/components/SiteImage";
 import {
   FOUNDER_NAME,
   FOUNDER_ONE_LINE,
@@ -128,8 +129,8 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <img
-              src="/about/chair.jpg"
+            <SiteImage
+              src="/about/chair.webp"
               alt="Stephanie Rose seated in a black chair"
               className="aspect-[3/2] w-full object-cover object-center md:sticky md:top-24"
             />
@@ -137,19 +138,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <img
-        src="/about/cactus.jpg"
+      <SiteImage
+        src="/about/cactus.webp"
         alt="Stephanie Rose and another woman beside a cactus"
         className="aspect-[3/2] w-full object-cover object-center"
       />
       <div className="mx-auto grid max-w-5xl md:grid-cols-2">
-        <img
-          src="/about/tree.jpg"
+        <SiteImage
+          src="/about/tree.webp"
           alt="Stephanie Rose and another woman standing under a tree"
           className="aspect-[2/3] w-full object-cover object-center"
         />
-        <img
-          src="/about/wall.jpg"
+        <SiteImage
+          src="/about/wall.webp"
           alt="Stephanie Rose and another woman looking at prints on a wall"
           className="aspect-[2/3] w-full object-cover object-center"
         />

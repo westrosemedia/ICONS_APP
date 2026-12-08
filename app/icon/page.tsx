@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { iconCopy } from "@/content/icon";
+import SiteImage from "@/components/SiteImage";
 
 export const metadata: Metadata = {
   title: "ICON Brand Partnership | West Rose Media",
@@ -29,8 +30,8 @@ export default function IconPage() {
             Apply for ICON
           </a>
         </div>
-        <img
-          src="https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Mastermind%2F_VWR6863.jpg?alt=media&token=749b0527-f85a-4f9c-8133-0d31d25306ef"
+        <SiteImage
+          src="/icon/partnership.webp"
           alt="ICON Brand Partnership"
           className="h-auto w-full"
         />

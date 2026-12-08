@@ -15,7 +15,7 @@ export default function HowItWorksPage() {
   return (
     <main className="min-h-screen bg-[#f7f4ef] text-black">
       <img
-        src="/about/roof-jacket.jpg"
+        src="/about/roof-jacket.webp"
         alt="Stephanie Rose with a jacket over one shoulder on a rooftop"
         className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
       />

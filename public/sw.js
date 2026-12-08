@@ -1,7 +1,6 @@
 const CACHE_NAME = 'icons-app-v5';
 const urlsToCache = [
   '/',
-  '/quiz',
   '/dashboard',
   '/login',
   '/settings',

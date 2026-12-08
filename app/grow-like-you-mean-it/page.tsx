@@ -73,15 +73,15 @@ const testimonials = [
 
 const proofScreenshots = [
   {
-    src: "/courses/proof/views-111k.png",
+    src: "/courses/proof/views-111k.webp",
     alt: "Client reel insights showing 111,388 views and 48,527 accounts reached",
   },
   {
-    src: "/courses/proof/views-41k.png",
+    src: "/courses/proof/views-41k.webp",
     alt: "Client reel insights showing 41,815 views and 10,908 accounts reached",
   },
   {
-    src: "/courses/proof/chat-hooks.png",
+    src: "/courses/proof/chat-hooks.webp",
     alt: "Client message about testing hooks and growing their audience",
   },
 ];

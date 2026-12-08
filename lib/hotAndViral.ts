@@ -35,7 +35,7 @@ export const WAITLIST_COLLECTION = "hot_and_viral_waitlist";
 export const NEXT_ROUND_COLLECTION = "hot_and_viral_next_round";
 
 export const HERO_IMAGE = {
-  src: "/hot-and-viral/stephanie-suit.jpg",
+  src: "/hot-and-viral/stephanie-suit.webp",
   alt: "Stephanie Rose, founder of West Rose Media",
   width: 2000,
   height: 1333,
@@ -43,11 +43,11 @@ export const HERO_IMAGE = {
 
 export const HERO_VIDEO = {
   src: "/hot-and-viral/wrm-web.mp4",
-  poster: "/hot-and-viral/wrm-web-poster.jpg",
+  poster: "/hot-and-viral/wrm-web-poster.webp",
 };
 
 export const COACH_IMAGE = {
-  src: "/hot-and-viral/stephanie-camera.jpg",
+  src: "/hot-and-viral/stephanie-camera.webp",
   alt: "Stephanie Rose photographing in a hall",
   width: 1400,
   height: 2099,
@@ -90,19 +90,19 @@ export type CopycatPair = {
 export const copycatPairs: CopycatPair[] = [
   {
     mine: {
-      src: "/hot-and-viral/copycat-mine.jpg",
+      src: "/hot-and-viral/copycat-mine.webp",
       alt: "Stephanie Rose's original reel, filmed on a rooftop while holding a camera",
       width: 900,
       height: 1507,
     },
     theirs: {
-      src: "/hot-and-viral/copycat-theirs.jpg",
+      src: "/hot-and-viral/copycat-theirs.webp",
       alt: "The copied reel. The other account's name is covered.",
       width: 900,
       height: 1651,
     },
     note: {
-      src: "/hot-and-viral/copycat-message.jpg",
+      src: "/hot-and-viral/copycat-message.webp",
       alt: "A message about the copied reel. The other account's name is covered.",
       width: 900,
       height: 1321,
@@ -114,13 +114,13 @@ export const copycatPairs: CopycatPair[] = [
 
 export const cammyShots: { before: HotAndViralImage | null; after: HotAndViralImage | null } = {
   before: {
-    src: "/hot-and-viral/cammy-before-grid.jpg",
+    src: "/hot-and-viral/cammy-before-grid.webp",
     alt: "Cammy's reels when the view counts were landing between about 300 and 600",
     width: 1206,
     height: 1583,
   },
   after: {
-    src: "/hot-and-viral/cammy-after-1-4m.jpg",
+    src: "/hot-and-viral/cammy-after-1-4m.webp",
     alt: "Cammy's reel insights showing 1,417,529 views",
     width: 900,
     height: 1407,
@@ -129,25 +129,25 @@ export const cammyShots: { before: HotAndViralImage | null; after: HotAndViralIm
 
 export const cammyMore: HotAndViralImage[] = [
   {
-    src: "/hot-and-viral/cammy-reel-420k.jpg",
+    src: "/hot-and-viral/cammy-reel-420k.webp",
     alt: "Cammy's reel insights showing 419,979 views",
     width: 900,
     height: 1536,
   },
   {
-    src: "/hot-and-viral/cammy-reel-157k.jpg",
+    src: "/hot-and-viral/cammy-reel-157k.webp",
     alt: "Cammy's reel insights showing 156,993 views",
     width: 900,
     height: 1528,
   },
   {
-    src: "/hot-and-viral/cammy-reel-68k.jpg",
+    src: "/hot-and-viral/cammy-reel-68k.webp",
     alt: "Cammy's reel insights showing 68,305 views",
     width: 900,
     height: 1408,
   },
   {
-    src: "/hot-and-viral/cammy-90-days.jpg",
+    src: "/hot-and-viral/cammy-90-days.webp",
     alt: "Cammy's 90-day summary with 1,388,924 views and 978 followers",
     width: 1200,
     height: 860,
@@ -165,25 +165,25 @@ export const memberResults: MemberResult[] = [
       "One reel reached 5,258 VIEWS, and her account generated 94,337 VIEWS OVER 90 DAYS.",
     ],
     before: {
-      src: "/hot-and-viral/erin-before.jpg",
+      src: "/hot-and-viral/erin-before.webp",
       alt: "Erin's earlier reels, with view counts of 591, 283, 286, 789, 454, 323, 723, 474 and 515",
       width: 1158,
       height: 2048,
     },
     after: {
-      src: "/hot-and-viral/erin-after.jpg",
+      src: "/hot-and-viral/erin-after.webp",
       alt: "Erin's later reels, with view counts of 4,552, 774, 3,471, 2,850, 5,258, 3,807, 925, 1,514 and 852",
       width: 1160,
       height: 2048,
     },
     summary: {
-      src: "/hot-and-viral/erin-summary.jpg",
+      src: "/hot-and-viral/erin-summary.webp",
       alt: "90-day summary from August 11 to November 8, with 94,337 views, up 483.6% versus August 10, 602 followers, up 18.3%, and 93 net followers",
       width: 1200,
       height: 1000,
     },
     profile: {
-      src: "/hot-and-viral/erin-profile.jpg",
+      src: "/hot-and-viral/erin-profile.webp",
       alt: "Profile for Erin- Tap Into Sunshine, she/her, with 108 posts, 602 followers and 553 following. Bio: Simple taping and mindfulness tools for raising regulated kids and confident caregivers.",
       width: 1200,
       height: 711,
@@ -193,97 +193,97 @@ export const memberResults: MemberResult[] = [
 
 export const winShots: HotAndViralImage[] = [
   {
-    src: "/hot-and-viral/views-4-9-million.jpg",
+    src: "/hot-and-viral/views-4-9-million.webp",
     alt: "Account summary with 4,940,292 views and 34,711 followers",
     width: 900,
     height: 601,
   },
   {
-    src: "/hot-and-viral/views-2-2-million.jpg",
+    src: "/hot-and-viral/views-2-2-million.webp",
     alt: "30-day insights with 2,243,099 views and 10,977 new followers",
     width: 900,
     height: 1201,
   },
   {
-    src: "/hot-and-viral/views-1-9-million-week.jpg",
+    src: "/hot-and-viral/views-1-9-million-week.webp",
     alt: "7-day insights with 1,905,912 views and 12,994 new followers",
     width: 900,
     height: 1957,
   },
   {
-    src: "/hot-and-viral/reel-401k-follows.jpg",
+    src: "/hot-and-viral/reel-401k-follows.webp",
     alt: "Stephanie Rose reel insights with 401,794 views and 12,157 follows",
     width: 900,
     height: 1957,
   },
   {
-    src: "/hot-and-viral/video-views-417k.jpg",
+    src: "/hot-and-viral/video-views-417k.webp",
     alt: "Video analytics with 417,100 views and 9,900 new followers",
     width: 900,
     height: 591,
   },
   {
-    src: "/hot-and-viral/reel-355k.jpg",
+    src: "/hot-and-viral/reel-355k.webp",
     alt: "Trial reel insights with 355,523 views",
     width: 900,
     height: 855,
   },
   {
-    src: "/hot-and-viral/reel-304k.jpg",
+    src: "/hot-and-viral/reel-304k.webp",
     alt: "Trial reel insights with 304,081 views and 768 follows",
     width: 900,
     height: 870,
   },
   {
-    src: "/hot-and-viral/viewers-579k-week.jpg",
+    src: "/hot-and-viral/viewers-579k-week.webp",
     alt: "7-day analytics with 579,400 total viewers and 511,800 new viewers",
     width: 900,
     height: 1207,
   },
   {
-    src: "/hot-and-viral/record-200k.jpg",
+    src: "/hot-and-viral/record-200k.webp",
     alt: "A message celebrating a record, beside a dashboard with 200,435 views",
     width: 900,
     height: 652,
   },
   {
-    src: "/hot-and-viral/reel-171k.jpg",
+    src: "/hot-and-viral/reel-171k.webp",
     alt: "Trial reel insights with 171,473 views and a 21 second average watch",
     width: 900,
     height: 849,
   },
   {
-    src: "/hot-and-viral/reel-95k.jpg",
+    src: "/hot-and-viral/reel-95k.webp",
     alt: "Reel insights with 95,849 views and 4,006 follows",
     width: 900,
     height: 1060,
   },
   {
-    src: "/hot-and-viral/reel-69k.jpg",
+    src: "/hot-and-viral/reel-69k.webp",
     alt: "Reel insights with 69,711 views and 2,785 follows",
     width: 900,
     height: 433,
   },
   {
-    src: "/hot-and-viral/dashboard-62k.jpg",
+    src: "/hot-and-viral/dashboard-62k.webp",
     alt: "30-day dashboard with 62,901 views and 1,804 followers",
     width: 900,
     height: 620,
   },
   {
-    src: "/hot-and-viral/reel-57k.jpg",
+    src: "/hot-and-viral/reel-57k.webp",
     alt: "Reel insights with 57,148 views, climbing from September 25 to October 16",
     width: 900,
     height: 1599,
   },
   {
-    src: "/hot-and-viral/message-20k.jpg",
+    src: "/hot-and-viral/message-20k.webp",
     alt: "A message celebrating 20,000 followers",
     width: 900,
     height: 352,
   },
   {
-    src: "/hot-and-viral/reel-10k.jpg",
+    src: "/hot-and-viral/reel-10k.webp",
     alt: "Trial reel insights with 10,128 views and 417 comments",
     width: 900,
     height: 853,

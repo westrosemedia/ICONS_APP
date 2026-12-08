@@ -1,4 +1,6 @@
 import { homePageFaqItems } from "@/data/homePageFaq";
+import InViewVideo from "@/components/InViewVideo";
+import SiteImage from "@/components/SiteImage";
 
 const BOOK_URL = "https://westrosemedia.sproutstudio.com/book/64f0d4124d2469.52916980";
 const LEAD_URL = "https://westrosemedia.sproutstudio.com/lead/sprout6aa1d6124e8a56.13706570";
@@ -49,56 +51,30 @@ const steps = [
 ];
 
 const work = [
-  { name: "Cammy", src: "/hot-and-viral/cammy-reel-157k.jpg", alt: "Cammy reel" },
+  { name: "Cammy", src: "/hot-and-viral/cammy-reel-157k.webp", alt: "Cammy reel" },
   {
     name: "Jen",
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Jen%20Hangar%20Reel%203.mp4?alt=media&token=06dd7da2-7b42-4bfc-b618-9e7685c85b6d",
+    src: "/homepage/jen-hangar-reel.mp4",
+    poster: "/homepage/jen-hangar-poster.webp",
     alt: "Jen event reel",
     video: true,
   },
-  { name: "Erin", src: "/hot-and-viral/erin-after.jpg", alt: "Erin brand content" },
-  { name: "Jackie", src: "/agency/_VWR6644.jpg", alt: "Jackie event photograph" },
-  { name: "Cammy", src: "/hot-and-viral/cammy-reel-68k.jpg", alt: "Cammy reel" },
-  { name: "Jen", src: "/agency/_VWR0384-2.jpg", alt: "Jen in the hangar" },
+  { name: "Erin", src: "/hot-and-viral/erin-after.webp", alt: "Erin brand content" },
+  { name: "Jackie", src: "/agency/_VWR6644.webp", alt: "Jackie event photograph" },
+  { name: "Cammy", src: "/hot-and-viral/cammy-reel-68k.webp", alt: "Cammy reel" },
+  { name: "Jen", src: "/agency/_VWR0384-2.webp", alt: "Jen in the hangar" },
 ];
 
 const testimonials = [
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(1).jpeg?alt=media&token=c17b8e4c-05e2-4744-8ac9-5c3b112062e9",
-    alt: "Client testimonial screenshot",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(2).jpeg?alt=media&token=27c43f96-0a78-42d1-af35-a24ea01ca2b9",
-    alt: "Client testimonial screenshot",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(3).jpeg?alt=media&token=c0792cfe-167d-4c64-a899-b51f9dc4acb7",
-    alt: "Client testimonial screenshot",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(4).jpeg?alt=media&token=2295164d-6ccb-4273-9025-f2c68e150e4b",
-    alt: "Client testimonial screenshot",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(5).jpeg?alt=media&token=3fb6f859-33bb-439a-82b8-167301e222fa",
-    alt: "Client testimonial screenshot",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(6).jpeg?alt=media&token=88ae2dd6-5643-445c-97ed-3e5a0846eb70",
-    alt: "Client testimonial screenshot",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(8).jpeg?alt=media&token=4a26683b-4e4d-46dc-90e1-37b72eaa5ed7",
-    alt: "Client testimonial screenshot",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.54%20(1).jpeg?alt=media&token=0ca23b52-3cc0-40d3-9470-5b7d1037d277",
-    alt: "Client testimonial screenshot",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.54%20(4).jpeg?alt=media&token=c9c13882-771d-4519-81ba-940a815a8650",
-    alt: "Client testimonial screenshot",
-  },
+  { src: "/homepage/testimonials/01.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/02.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/03.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/04.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/05.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/06.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/07.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/08.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/09.webp", alt: "Client testimonial screenshot" },
 ];
 
 export default function HomePageClient() {
@@ -108,7 +84,7 @@ export default function HomePageClient() {
         <video
           className="absolute inset-0 h-full w-full object-cover"
           src="/homepage/hero.mp4"
-          poster="/homepage/hero-poster.jpg"
+          poster="/homepage/hero-poster.webp"
           autoPlay
           muted
           loop
@@ -165,7 +141,7 @@ export default function HomePageClient() {
             </p>
             <p>You built a business that can afford a team. It&apos;s time your content had one.</p>
           </div>
-          <img src="/about/stool.jpg" alt="Stephanie Rose seated on a stool" className="mx-auto mt-10 h-auto w-full max-w-md" />
+          <SiteImage src="/about/stool.webp" alt="Stephanie Rose seated on a stool" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
@@ -182,7 +158,7 @@ export default function HomePageClient() {
             </p>
             <p>Each of those fixed one piece. Your content needs all of them working together.</p>
           </div>
-          <img src="/about/coat.jpg" alt="Stephanie Rose in a coat outdoors" className="mx-auto mt-10 h-auto w-full max-w-md" />
+          <SiteImage src="/about/coat.webp" alt="Stephanie Rose in a coat outdoors" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
@@ -196,8 +172,8 @@ export default function HomePageClient() {
             deciding what we make next.
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            <img src="/about/warehouse.jpg" alt="Stephanie Rose photographing in a warehouse" className="h-auto w-full" />
-            <img src="/about/road.jpg" alt="Stephanie Rose standing on a highway with a briefcase" className="h-auto w-full" />
+            <SiteImage src="/about/warehouse.webp" alt="Stephanie Rose photographing in a warehouse" className="h-auto w-full" />
+            <SiteImage src="/about/road.webp" alt="Stephanie Rose standing on a highway with a briefcase" className="h-auto w-full" />
           </div>
         </div>
       </section>
@@ -218,7 +194,7 @@ export default function HomePageClient() {
           <a href="/apply" className={`${solidButton} mt-8`}>
             Apply for ICON
           </a>
-          <img src="/about/crouch.jpg" alt="Stephanie Rose crouching on a briefcase at the roadside" className="mx-auto mt-10 h-auto w-full max-w-md" />
+          <SiteImage src="/about/crouch.webp" alt="Stephanie Rose crouching on a briefcase at the roadside" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
@@ -230,7 +206,7 @@ export default function HomePageClient() {
             Every month we sit down together and set the strategy. You see everything planned in a shared content
             calendar. We learn how you talk and write your captions in your voice. Nothing goes live until you say yes.
           </p>
-          <img src="/about/window.jpg" alt="Stephanie Rose seated by a window" className="mx-auto mt-10 h-auto w-full max-w-md" />
+          <SiteImage src="/about/window.webp" alt="Stephanie Rose seated by a window" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
@@ -244,17 +220,14 @@ export default function HomePageClient() {
             <figure key={`${item.name}-${item.src}`} className="w-[72vw] max-w-[280px] shrink-0 snap-start">
               <div className="flex aspect-[9/16] items-center justify-center bg-[#111315]">
                 {item.video ? (
-                  <video
+                  <InViewVideo
                     className="max-h-full max-w-full object-contain"
                     src={item.src}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    aria-label={item.alt}
+                    poster={item.poster ?? "/homepage/jen-hangar-poster.webp"}
+                    label={item.alt}
                   />
                 ) : (
-                  <img src={item.src} alt={item.alt} className="max-h-full max-w-full object-contain" />
+                  <SiteImage src={item.src} alt={item.alt} className="max-h-full max-w-full object-contain" />
                 )}
               </div>
               <figcaption className="mt-3 text-[11px] uppercase tracking-[0.22em] text-[#CCCCCE]">{item.name}</figcaption>
@@ -293,7 +266,7 @@ export default function HomePageClient() {
           <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             {testimonials.map((shot) => (
               <li key={shot.src} className="bg-[#111315]">
-                <img src={shot.src} alt={shot.alt} className="h-auto w-full" />
+                <SiteImage src={shot.src} alt={shot.alt} className="h-auto w-full" />
               </li>
             ))}
           </ul>
@@ -330,14 +303,14 @@ export default function HomePageClient() {
           <a href={BOOK_URL} className={`${solidButton} mt-8`} target="_blank" rel="noopener noreferrer">
             Book 1:1 Coaching
           </a>
-          <img src="/about/roof-walk.jpg" alt="Stephanie Rose walking across a rooftop with a briefcase" className="mx-auto mt-10 h-auto w-full max-w-md" />
+          <SiteImage src="/about/roof-walk.webp" alt="Stephanie Rose walking across a rooftop with a briefcase" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
       </section>
 
       <section className={sectionPad}>
         <div className="mx-auto grid w-full max-w-5xl items-start gap-10 px-6 md:grid-cols-2">
-          <img
-            src="/about/blazer.jpg"
+          <SiteImage
+            src="/about/blazer.webp"
             alt="Stephanie Rose standing against a white wall in a blazer"
             className="h-auto w-full"
           />

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import SiteImage from "@/components/SiteImage";
 import { Metadata } from "next";
 import Parser from "rss-parser";
 import PodcastStructuredData from "@/components/PodcastStructuredData";
@@ -94,7 +95,7 @@ export default async function PodcastPage() {
       {/* Hero Section with Image */}
       <section className="relative min-h-[60vh] w-full flex items-center justify-center overflow-hidden">
         <Image
-          src="https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/KR_SR_080.jpg?alt=media&token=d485b703-9e16-48e0-baeb-09c3e7dc0f35"
+          src="/podcast/hero.webp"
           alt="ICONS by West Rose Media Podcast"
           fill
           className="object-cover"
@@ -111,8 +112,8 @@ export default async function PodcastPage() {
         </div>
       </section>
 
-      <img
-        src="/about/pair.jpg"
+      <SiteImage
+        src="/about/pair.webp"
         alt="Stephanie Rose and another woman against a black backdrop"
         className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
       />

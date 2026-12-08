@@ -41,10 +41,10 @@ const pillLight = `${pill} bg-white text-black hover:bg-neutral-100 focus-visibl
 const GOOGLE_REVIEWS_SHARE_URL = "https://share.google/O5Gl6uzN8JRq35a59";
 
 const FEATURED_WIN_SRCS = [
-  "/hot-and-viral/views-4-9-million.jpg",
-  "/hot-and-viral/video-views-417k.jpg",
-  "/hot-and-viral/record-200k.jpg",
-  "/hot-and-viral/dashboard-62k.jpg",
+  "/hot-and-viral/views-4-9-million.webp",
+  "/hot-and-viral/video-views-417k.webp",
+  "/hot-and-viral/record-200k.webp",
+  "/hot-and-viral/dashboard-62k.webp",
 ];
 
 function useTrustedNow(initialNowMs: number) {
