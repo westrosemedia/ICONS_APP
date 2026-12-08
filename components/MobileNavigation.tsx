@@ -30,6 +30,13 @@ export default function MobileNavigation() {
             >
               About
             </Link>
+            <Link
+              href="/grow"
+              className="text-gray-600 hover:text-black transition-colors duration-200 py-2"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Stephanie and Jackie
+            </Link>
             <Link 
               href="/packages" 
               className="text-gray-600 hover:text-black transition-colors duration-200 py-2"
