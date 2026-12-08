@@ -1,5 +1,5 @@
 /**
- * Identity used on the About page, Press page, and Person / Organization schema.
+ * Identity used on the About page and Person / Organization schema.
  * The name, headshot, and social URLs are the ones already published on the site.
  */
 
@@ -19,9 +19,6 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 /** Main headshot already used for Open Graph and the About page. Adult only. */
 export const HEADSHOT_URL =
   "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_040.jpg?alt=media&token=74762637-c9c9-4191-8e9b-359b293c0cc7";
-
-/** Same photo, saved for a same-origin press download. */
-export const HEADSHOT_DOWNLOAD_PATH = "/press/stephanie-rose-headshot.jpg";
 
 export const HOT_AND_VIRAL_URL = "https://westrosemedia.com/hot-and-viral";
 
@@ -74,9 +71,6 @@ export const aboutFaqItems = [
     answer: followAnswer,
   },
 ] as const;
-
-export const MEDIA_BIO =
-  "Stephanie Rose is the founder of West Rose Media. She helps women make more money so they never get trapped. Raised in a religious community, she left with almost no income, came out, and built her business to multi six figures by sharing her story honestly.";
 
 if (FOUNDER_ONE_LINE.length > 160) {
   throw new Error(`Founder description is ${FOUNDER_ONE_LINE.length} characters`);
