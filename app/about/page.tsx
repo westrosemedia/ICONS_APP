@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import {
@@ -96,47 +95,6 @@ export const metadata: Metadata = {
   },
 };
 
-function AboutStill({
-  src,
-  alt,
-  priority = false,
-}: {
-  src: string;
-  alt: string;
-  priority?: boolean;
-}) {
-  return (
-    <div className="relative h-[70vh] min-h-[420px] overflow-hidden">
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        className="object-cover"
-        priority={priority}
-        sizes="100vw"
-        quality={90}
-      />
-    </div>
-  );
-}
-
-const aboutPortraits = [
-  { src: "/about/counter.jpg", alt: "Stephanie Rose seated on a kitchen counter beside a camera" },
-  { src: "/about/warehouse.jpg", alt: "Stephanie Rose photographing in a warehouse" },
-  { src: "/about/wall.jpg", alt: "Stephanie Rose and another woman looking at prints on a wall" },
-  { src: "/about/pair.jpg", alt: "Stephanie Rose and another woman against a black backdrop" },
-  { src: "/about/road.jpg", alt: "Stephanie Rose standing on a highway with a briefcase" },
-  { src: "/about/fur.jpg", alt: "Stephanie Rose in a fur coat inside a stone hall" },
-  { src: "/about/crouch.jpg", alt: "Stephanie Rose crouching on a briefcase at the roadside" },
-  { src: "/about/roof-seat.jpg", alt: "Stephanie Rose seated on a rooftop above the city" },
-  { src: "/about/roof-stand.jpg", alt: "Stephanie Rose standing on a rooftop above the city" },
-  { src: "/about/roof-walk.jpg", alt: "Stephanie Rose walking across a rooftop with a briefcase" },
-  { src: "/about/roof-jacket.jpg", alt: "Stephanie Rose with a jacket over one shoulder on a rooftop" },
-  { src: "/about/window.jpg", alt: "Stephanie Rose seated by a window" },
-  { src: "/about/tree.jpg", alt: "Stephanie Rose and another woman standing under a tree" },
-  { src: "/about/blazer.jpg", alt: "Stephanie Rose standing against a white wall in a blazer" },
-];
-
 function AboutClip({ src, label }: { src: string; label: string }) {
   return (
     <video
@@ -172,39 +130,32 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="relative h-[70vh] min-h-[420px] overflow-hidden md:sticky md:top-24">
-              <Image
-                src="/about/chair.jpg"
-                alt="Stephanie Rose seated in a black chair"
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                quality={90}
-              />
-            </div>
+            <img
+              src="/about/chair.jpg"
+              alt="Stephanie Rose seated in a black chair"
+              className="aspect-[3/2] w-full object-cover object-center md:sticky md:top-24"
+            />
           </div>
         </div>
       </section>
 
-      <AboutStill src="/about/stool.jpg" alt="Stephanie Rose seated on a stool" />
-      <AboutStill src="/about/coat.jpg" alt="Stephanie Rose in a coat outdoors" />
-      <AboutStill src="/about/cactus.jpg" alt="Stephanie Rose and another woman beside a cactus" />
-
-      <section className="grid grid-cols-1 md:grid-cols-2">
-        {aboutPortraits.map((photo) => (
-          <div key={photo.src} className="relative aspect-[3/4] overflow-hidden">
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              quality={90}
-            />
-          </div>
-        ))}
-      </section>
+      <img
+        src="/about/cactus.jpg"
+        alt="Stephanie Rose and another woman beside a cactus"
+        className="aspect-[3/2] w-full object-cover object-center"
+      />
+      <div className="mx-auto grid max-w-5xl md:grid-cols-2">
+        <img
+          src="/about/tree.jpg"
+          alt="Stephanie Rose and another woman standing under a tree"
+          className="aspect-[2/3] w-full object-cover object-center"
+        />
+        <img
+          src="/about/wall.jpg"
+          alt="Stephanie Rose and another woman looking at prints on a wall"
+          className="aspect-[2/3] w-full object-cover object-center"
+        />
+      </div>
 
       <section className="bg-black">
         <div className="mx-auto grid max-w-6xl gap-px bg-black md:grid-cols-3">

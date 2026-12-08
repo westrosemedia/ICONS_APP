@@ -17,13 +17,6 @@ const VIP_BOOK_URL =
 
 const WILDLY_WEALTHY_URL = "https://wildlywealthywomanlive.com";
 
-const proofPhotos = [
-  { src: "/homepage/lake.jpg", alt: "Brand portrait beside a mountain lake" },
-  { src: "/homepage/brick.jpg", alt: "A founder seated against a brick wall" },
-  { src: "/homepage/wall.jpg", alt: "A founder standing against a white wall" },
-  { src: "/homepage/counter.jpg", alt: "A founder seated on a curved counter" },
-] as const;
-
 const proofStats = [
   "2.7M views in 30 days",
   "One client reel: 1.4M views",
@@ -120,14 +113,10 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <section className="relative section-padding overflow-hidden bg-black text-white">
-        <img
-          src="/homepage/bridge.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-black/55" aria-hidden />
-        <div className="container-elegant relative z-10">
+      <section className="bg-black text-white">
+        <div className="grid items-center lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="section-padding">
+        <div className="container-elegant">
           <div className="max-w-2xl text-left">
             <h2 className="text-display mb-6 text-balance text-white sm:mb-8">
               Your business works. Your calendar is the problem.
@@ -145,13 +134,21 @@ export default function HomePageClient() {
             </div>
           </div>
         </div>
+        </div>
+        <img
+          src="/about/stool.jpg"
+          alt="Stephanie Rose seated on a stool"
+          className="aspect-[2/3] w-full object-cover object-center"
+        />
+        </div>
       </section>
 
       <section className="bg-white">
+        <div className="grid items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <img
-          src="/homepage/bar.jpg"
-          alt="A founder standing at a bar"
-          className="h-[70vh] min-h-[420px] w-full object-cover"
+          src="/about/coat.jpg"
+          alt="Stephanie Rose in a coat outdoors"
+          className="aspect-[2/3] w-full object-cover object-center"
         />
         <div className="section-padding">
         <div className="container-elegant">
@@ -169,15 +166,21 @@ export default function HomePageClient() {
           </div>
         </div>
         </div>
+        </div>
       </section>
 
       <section className="bg-black text-white">
-        <div className="grid grid-cols-2 lg:grid-cols-4">
-          {proofPhotos.map((photo) => (
-            <div key={photo.src} className="relative aspect-[3/4] overflow-hidden">
-              <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover" />
-            </div>
-          ))}
+        <div className="grid md:grid-cols-2">
+          <img
+            src="/about/warehouse.jpg"
+            alt="Stephanie Rose photographing in a warehouse"
+            className="aspect-[2/3] w-full object-cover object-center"
+          />
+          <img
+            src="/about/road.jpg"
+            alt="Stephanie Rose standing on a highway with a briefcase"
+            className="aspect-[2/3] w-full object-cover object-center"
+          />
         </div>
         <div className="container-elegant py-20 md:py-28">
           <h2 className="text-hero text-white max-w-5xl mb-16 md:mb-24">Posts the algorithm pushes.</h2>
@@ -201,10 +204,11 @@ export default function HomePageClient() {
       </section>
 
       <section className="bg-black text-white">
+        <div className="grid items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <img
-          src="/homepage/camera.jpg"
-          alt="Stephanie Rose seated with a camera"
-          className="h-[70vh] min-h-[420px] w-full object-cover"
+          src="/about/crouch.jpg"
+          alt="Stephanie Rose crouching on a briefcase at the roadside"
+          className="aspect-[2/3] w-full object-cover object-center"
         />
         <div className="section-padding">
         <div className="container-elegant">
@@ -230,16 +234,17 @@ export default function HomePageClient() {
           </div>
         </div>
         </div>
+        </div>
       </section>
 
-      <section className="relative section-padding overflow-hidden">
+      <section className="bg-black text-white">
+        <div className="grid items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <img
-          src="/homepage/circle.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
+          src="/about/window.jpg"
+          alt="Stephanie Rose seated by a window"
+          className="aspect-[2/3] w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-black/60" aria-hidden />
-        <div className="relative z-10 container-elegant text-center">
+        <div className="section-padding px-6 text-center md:px-16">
           <p className="mb-4 text-sm uppercase tracking-[0.28em] text-white/80">Grow with Stephanie and Jackie</p>
           <h2 className="text-hero text-white mb-8 max-w-5xl mx-auto">
             A year for the woman running a business and a household at the same time.
@@ -263,6 +268,7 @@ export default function HomePageClient() {
           <OfferCta href="/grow" className="bg-white text-black hover:bg-gray-100">
             See the three ways to join
           </OfferCta>
+        </div>
         </div>
       </section>
 
@@ -337,14 +343,12 @@ export default function HomePageClient() {
       </section>
 
       <section className="bg-white">
-        <div className="grid lg:grid-cols-2 min-h-[70vh]">
-          <div className="relative min-h-[40vh]">
-            <img
-              src="/homepage/blazer.jpg"
-              alt="Stephanie Rose in a cream blazer"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </div>
+        <div className="grid items-center lg:grid-cols-2">
+          <img
+            src="/about/blazer.jpg"
+            alt="Stephanie Rose standing against a white wall in a blazer"
+            className="aspect-[3/2] w-full object-cover object-center"
+          />
           <div className="flex items-center section-padding px-6 md:px-16">
             <div className="max-w-xl">
               <h2 className="text-display text-black mb-6">Stephanie Rose, founder and creative director</h2>
@@ -364,10 +368,14 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <section className="relative section-padding overflow-hidden bg-black text-white">
-        <img src="/homepage/city.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-black/55" aria-hidden />
-        <div className="container-elegant relative z-10 text-center">
+      <section className="bg-black text-white">
+        <div className="grid items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <img
+          src="/about/roof-walk.jpg"
+          alt="Stephanie Rose walking across a rooftop with a briefcase"
+          className="aspect-[2/3] w-full object-cover object-center"
+        />
+        <div className="section-padding px-6 text-center md:px-16">
           <h2 className="text-hero text-white mb-6">Wildly Wealthy Woman LIVE</h2>
           <div className="max-w-3xl mx-auto space-y-6 text-editorial text-white/90 mb-10">
             <p>March 4 to 6, 2027. Fairmont Banff Springs.</p>
@@ -383,6 +391,7 @@ export default function HomePageClient() {
           <OfferCta href={WILDLY_WEALTHY_URL} external className="bg-white text-black hover:bg-gray-100">
             Get your ticket
           </OfferCta>
+        </div>
         </div>
       </section>
 
