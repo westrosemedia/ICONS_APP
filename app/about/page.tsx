@@ -96,20 +96,40 @@ export const metadata: Metadata = {
   },
 };
 
-function StoryPhoto({ className }: { className?: string }) {
+function AboutStill({
+  src,
+  alt,
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  priority?: boolean;
+}) {
   return (
-    <div className={className}>
+    <div className="relative h-[70vh] min-h-[420px] overflow-hidden">
       <Image
-        src={HEADSHOT_URL}
-        alt={FOUNDER_NAME}
+        src={src}
+        alt={alt}
         fill
         className="object-cover"
-        title={FOUNDER_NAME}
-        priority
-        sizes="(max-width: 768px) 100vw, 50vw"
+        priority={priority}
+        sizes="100vw"
         quality={90}
       />
     </div>
+  );
+}
+
+function AboutClip({ src, label }: { src: string; label: string }) {
+  return (
+    <video
+      className="aspect-[9/16] w-full bg-black object-cover md:aspect-video"
+      src={src}
+      controls
+      playsInline
+      preload="metadata"
+      aria-label={label}
+    />
   );
 }
 
@@ -127,10 +147,6 @@ export default function AboutPage() {
               </h1>
               <p className="text-xl text-gray-600 leading-relaxed">{FOUNDER_ONE_LINE}</p>
 
-              <div className="relative mt-10 h-96 overflow-hidden rounded-2xl md:hidden">
-                <StoryPhoto className="absolute inset-0" />
-              </div>
-
               <h2 className="mt-12 text-4xl font-bold text-black">My Story</h2>
               <div className="mt-8 space-y-6 text-lg text-gray-700 leading-relaxed">
                 {storyParagraphs.map((paragraph) => (
@@ -139,10 +155,30 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="relative hidden h-[500px] overflow-hidden rounded-2xl md:sticky md:top-24 md:block">
-              <StoryPhoto className="absolute inset-0" />
+            <div className="relative h-[70vh] min-h-[420px] overflow-hidden md:sticky md:top-24">
+              <Image
+                src="/about/chair.jpg"
+                alt="Stephanie Rose seated in a black chair"
+                fill
+                className="object-cover"
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={90}
+              />
             </div>
           </div>
+        </div>
+      </section>
+
+      <AboutStill src="/about/stool.jpg" alt="Stephanie Rose seated on a stool" />
+      <AboutStill src="/about/coat.jpg" alt="Stephanie Rose in a coat outdoors" />
+      <AboutStill src="/about/cactus.jpg" alt="Stephanie Rose and another woman beside a cactus" />
+
+      <section className="bg-black">
+        <div className="mx-auto grid max-w-6xl gap-px bg-black md:grid-cols-3">
+          <AboutClip src="/about/jackie.mp4" label="Jackie in the studio" />
+          <AboutClip src="/about/drone.mp4" label="Two adults beside a red car" />
+          <AboutClip src="/about/november.mp4" label="An empty studio bench" />
         </div>
       </section>
 
