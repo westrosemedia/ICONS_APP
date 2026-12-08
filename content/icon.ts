@@ -9,9 +9,7 @@ export const iconCopy = {
   bullets: [
     "Monthly strategy intensives and a working roadmap",
     "Full content execution with a trusted thought partner",
-    "Publishing and analytics that drive real decisions",
-    "Exclusive access to The Vault - your private content creation suite",
-    "Free access to ICON Society while you are active"
+    "Publishing and analytics that drive real decisions"
   ],
   beliefShift:
     "This is not about posting more. This is about becoming the face of your category. You cannot lead a market with average content and scattered delivery.",

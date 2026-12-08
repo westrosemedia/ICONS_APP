@@ -552,7 +552,6 @@ export default function HotAndViralPage({ preview, initialNowMs }: HotAndViralPa
   const erin = memberResults.find((member) => member.name === "Erin") ?? null;
   const erinFrames = [
     erin?.before ? { image: erin.before, label: "Before" } : null,
-    erin?.after ? { image: erin.after, label: "After" } : null,
   ].filter((frame): frame is { image: HotAndViralImage; label: string } => Boolean(frame));
   const erinPlates = [erin?.summary, erin?.profile].filter((plate): plate is HotAndViralImage => Boolean(plate));
 

@@ -31,11 +31,11 @@ export default function MobileNavigation() {
               About
             </Link>
             <Link
-              href="/grow"
+              href="/coaching"
               className="text-gray-600 hover:text-black transition-colors duration-200 py-2"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Stephanie and Jackie
+              1:1 Coaching
             </Link>
             <Link 
               href="/packages" 

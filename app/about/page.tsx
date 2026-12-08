@@ -4,7 +4,6 @@ import {
   FOUNDER_NAME,
   FOUNDER_ONE_LINE,
   HEADSHOT_URL,
-  HOT_AND_VIRAL_URL,
   SOCIAL_PROFILES,
   aboutFaqItems,
 } from "@/lib/founderProfile";
@@ -31,11 +30,10 @@ const offerings = [
     linkLabel: "West Rose Media",
   },
   {
-    title: "Grow with Stephanie and Jackie",
-    description:
-      "A year-long program with Jackie McDonald for ambitious women building a business and a household at the same time.",
-    href: "/grow",
-    linkLabel: "Grow with Stephanie and Jackie",
+    title: "1:1 Coaching",
+    description: "My strategy, applied to your account and your next launch.",
+    href: "/coaching",
+    linkLabel: "1:1 Coaching",
   },
   {
     title: "Brand photography",
@@ -51,7 +49,7 @@ export const metadata: Metadata = {
   title: aboutTitle,
   description: FOUNDER_ONE_LINE,
   keywords:
-    "Stephanie Rose, founder of West Rose Media, Hot & Viral, brand photography, social media management",
+    "Stephanie Rose, founder of West Rose Media, brand photography, social media management",
   authors: [{ name: FOUNDER_NAME, url: "https://westrosemedia.com" }],
   creator: FOUNDER_NAME,
   publisher: "West Rose Media",
@@ -240,9 +238,8 @@ export default function AboutPage() {
                   </ul>
                 ) : item.question === "How can I work with you?" ? (
                   <p className="mt-4 text-lg text-gray-700 leading-relaxed">
-                    The best place to start is Hot & Viral:{" "}
-                    <a href={HOT_AND_VIRAL_URL} className="underline underline-offset-4">
-                      {HOT_AND_VIRAL_URL}
+                    <a href="/coaching" className="underline underline-offset-4">
+                      1:1 Coaching: My strategy, applied to your account and your next launch.
                     </a>
                   </p>
                 ) : (

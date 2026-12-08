@@ -156,12 +156,6 @@ export default function HowItWorksPage() {
                       When she makes a decision, the team moves on it. Ideas translate into shoots, content, and assets fast enough that every campaign feels new. Every idea ships while it is still hot. Every launch looks fresh because the work is being made in real time. This is the part most agencies cannot do, and it is the part that makes ICON members compound results across both the founder and the audience at once.
                     </p>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-black">The Collective.</h4>
-                    <p>
-                      ICON is a small room. Members get access to the rest of the room: mastermind-style dinners, joint content days where members shoot alongside each other, and an annual in-person intensive. The conversations, referrals, and relationships that come out of this room are part of what membership delivers.
-                    </p>
-                  </div>
                 </div>
               </div>
             </section>
@@ -188,7 +182,7 @@ export default function HowItWorksPage() {
           <section className="mt-16 rounded-3xl border border-black/10 bg-white p-8 sm:p-10 text-center shadow-sm">
             <h2 className="text-2xl font-semibold mb-4 text-black">Next steps</h2>
             <p className="text-editorial text-gray-700 mb-8">
-              Applications for the ICON Brand Partnership are reviewed carefully. If the partnership is aligned, you will hear from us with next steps. For Spotlight or Immersion, start on the packages page.
+              Applications for the ICON Brand Partnership are reviewed carefully. If the partnership is aligned, you will hear from us with next steps.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="group">

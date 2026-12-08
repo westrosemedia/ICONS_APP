@@ -60,11 +60,11 @@ export const aboutFaqItems = [
   {
     question: "What does West Rose Media do?",
     answer:
-      "West Rose Media offers social media management, brand photography, and Hot & Viral, my program that teaches women to grow and sell through social media.",
+      "West Rose Media offers social media management and brand photography.",
   },
   {
     question: "How can I work with you?",
-    answer: `The best place to start is Hot & Viral: ${HOT_AND_VIRAL_URL}`,
+    answer: "1:1 Coaching: My strategy, applied to your account and your next launch.",
   },
   {
     question: "Where can I follow you?",

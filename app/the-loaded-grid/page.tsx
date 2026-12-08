@@ -18,45 +18,6 @@ const IMAGES = {
     "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FKAY_8499-2.jpg?alt=media&token=394ead07-896a-43a1-86d9-634f25477d90",
 };
 
-const SOCIAL_PROOF = [
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(1).jpeg?alt=media&token=c17b8e4c-05e2-4744-8ac9-5c3b112062e9",
-    alt: "Loaded Grid social proof screenshot 1",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(2).jpeg?alt=media&token=27c43f96-0a78-42d1-af35-a24ea01ca2b9",
-    alt: "Loaded Grid social proof screenshot 2",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(3).jpeg?alt=media&token=c0792cfe-167d-4c64-a899-b51f9dc4acb7",
-    alt: "Loaded Grid social proof screenshot 3",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(4).jpeg?alt=media&token=2295164d-6ccb-4273-9025-f2c68e150e4b",
-    alt: "Loaded Grid social proof screenshot 4",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(5).jpeg?alt=media&token=3fb6f859-33bb-439a-82b8-167301e222fa",
-    alt: "Loaded Grid social proof screenshot 5",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(6).jpeg?alt=media&token=88ae2dd6-5643-445c-97ed-3e5a0846eb70",
-    alt: "Loaded Grid social proof screenshot 6",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(8).jpeg?alt=media&token=4a26683b-4e4d-46dc-90e1-37b72eaa5ed7",
-    alt: "Loaded Grid social proof screenshot 7",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.54%20(1).jpeg?alt=media&token=0ca23b52-3cc0-40d3-9470-5b7d1037d277",
-    alt: "Loaded Grid social proof screenshot 8",
-  },
-  {
-    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.54%20(4).jpeg?alt=media&token=c9c13882-771d-4519-81ba-940a815a8650",
-    alt: "Loaded Grid social proof screenshot 9",
-  },
-];
-
 const META = {
   title: "The Loaded Grid | Weekly Visibility Membership | West Rose Media",
   description:
@@ -430,28 +391,7 @@ export default function TheLoadedGridPage() {
           ))}
         </div>
 
-        <p className="text-center text-sm uppercase tracking-[0.2em] text-[#9C8E82] mb-8">
-          Real results
-        </p>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SOCIAL_PROOF.map((shot) => (
-            <div
-              key={shot.src}
-              className="w-full overflow-hidden border border-[#C9B99A]/30 bg-white"
-            >
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                width={900}
-                height={1200}
-                className="h-auto w-full"
-                sizes="(max-width: 768px) 90vw, 30vw"
-              />
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-10 text-center">
+        <p className="text-center">
           <a
             href={GOOGLE_MAPS_REVIEWS_URL}
             target="_blank"
@@ -511,8 +451,7 @@ export default function TheLoadedGridPage() {
             </p>
             <p className="text-lg text-[#FAF7F2]/90 mb-12">
               Not a one-off. It&apos;s the weekly room inside the wider West Rose
-              Media system, same one behind Hot and Rich Mastermind and Grow Like You
-              Mean It. Outgrow the group room, the Mastermind&apos;s next. Not
+              Media system. Not
               required. Some people just stay.
             </p>
 
