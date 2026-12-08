@@ -213,6 +213,21 @@ const nextConfig = {
         destination: '/apply',
         permanent: true,
       },
+      {
+        source: '/grow',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/case-studies',
+        destination: '/the-work',
+        permanent: true,
+      },
+      {
+        source: '/case-studies/:path*',
+        destination: '/the-work',
+        permanent: true,
+      },
     ];
   },
   

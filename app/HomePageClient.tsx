@@ -1,454 +1,387 @@
-"use client";
-
-import React, { useState } from "react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronDown } from "lucide-react";
 import { homePageFaqItems } from "@/data/homePageFaq";
-import { STRATEGY_BOOK_URL } from "@/lib/workWithUsLinks";
 
-const FREE_VIDEO_URL =
-  "https://westrosemedia.sproutstudio.com/lead/sprout6aa1d6124e8a56.13706570";
+const BOOK_URL = "https://westrosemedia.sproutstudio.com/book/64f0d4124d2469.52916980";
+const LEAD_URL = "https://westrosemedia.sproutstudio.com/lead/sprout6aa1d6124e8a56.13706570";
 
-const HOT_AND_RICH_CHECKOUT = "/hot-and-rich#pricing";
+const column = "mx-auto w-full max-w-[720px] px-6 text-left";
+const sectionPad = "py-20 md:py-28";
+const eyebrow = "mb-4 text-[11px] font-medium uppercase tracking-[0.28em] text-[#CCCCCE]";
+const heading =
+  "font-[family-name:var(--font-wrm-display)] text-[clamp(2.4rem,5vw,3.5rem)] leading-[1.05] tracking-[-0.03em] text-[#F4F4F4]";
+const body = "mt-6 space-y-6 text-lg leading-[1.75] text-[#CCCCCE]";
 
-const VIP_BOOK_URL =
-  "https://westrosemedia.sproutstudio.com/book/67883caf9df9e7.28270695";
+const solidButton =
+  "inline-flex items-center justify-center bg-[#F4F4F4] px-7 py-3.5 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-[#020405] hover:bg-[#CCCCCE]";
+const lineButton =
+  "inline-flex items-center justify-center border border-[#F4F4F4] bg-transparent px-7 py-3.5 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-[#F4F4F4] hover:bg-[#F4F4F4] hover:text-[#020405]";
+const textLink = "text-[11px] font-medium uppercase tracking-[0.18em] text-[#F4F4F4] underline underline-offset-4";
 
-const WILDLY_WEALTHY_URL = "https://wildlywealthywomanlive.com";
+const proof = [
+  { number: "2.7M", caption: "views in the last 30 days across the accounts we run" },
+  { number: "86k", caption: "followers across our own Instagram and TikTok" },
+  { number: "1,000+", caption: "founders photographed" },
+  { number: "10 years", caption: "in business" },
+];
 
-const proofStats = [
-  "2.7M views in 30 days",
-  "One client reel: 1.4M views",
-  "12,157 new followers from one post",
-  "One client's views grew 483.6% from August to November",
-  "86k followers across Instagram and TikTok",
-  "More than 1,000 founders photographed",
-  "10 years in business",
-  "Every post built for views, saves and shares",
-] as const;
+const results = [
+  {
+    number: "1.4M",
+    label: "CAMMY",
+    story: "Six months of posting averaged 200 views. Two months after we fixed her messaging, one reel hit 1.4 million.",
+  },
+  {
+    number: "94,337",
+    label: "ERIN",
+    story: "Views on a single reel for her tapping business for kids.",
+  },
+  {
+    number: "483.6%",
+    label: "FOUR MONTHS",
+    story: "Growth in one client's views from August to November.",
+  },
+];
 
-function OfferCta({
-  href,
-  children,
-  variant = "default",
-  className,
-  external = false,
-}: {
-  href: string;
-  children: React.ReactNode;
-  variant?: "default" | "outline";
-  className?: string;
-  external?: boolean;
-}) {
-  const content = (
-    <>
-      {children}
-      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-    </>
-  );
+const steps = [
+  { num: "01", title: "Strategy.", text: "We map your goals, your offers and what your audience needs to see before they buy." },
+  { num: "02", title: "Shoot.", text: "We plan the concepts and run your photo and video shoot days." },
+  { num: "03", title: "Publish.", text: "We write, edit, schedule and post across Instagram, TikTok, LinkedIn and more." },
+  { num: "04", title: "Report.", text: "Every month you see what worked and what we're making next." },
+];
 
-  return (
-    <Button asChild size="lg" variant={variant} className={`group ${className ?? ""}`}>
-      {external ? (
-        <a href={href} target="_blank" rel="noopener noreferrer">
-          {content}
-        </a>
-      ) : (
-        <Link href={href}>{content}</Link>
-      )}
-    </Button>
-  );
-}
+const work = [
+  { name: "Cammy", src: "/hot-and-viral/cammy-reel-157k.jpg", alt: "Cammy reel" },
+  {
+    name: "Jen",
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Jen%20Hangar%20Reel%203.mp4?alt=media&token=06dd7da2-7b42-4bfc-b618-9e7685c85b6d",
+    alt: "Jen event reel",
+    video: true,
+  },
+  { name: "Erin", src: "/hot-and-viral/erin-after.jpg", alt: "Erin brand content" },
+  { name: "Jackie", src: "/agency/_VWR6644.jpg", alt: "Jackie event photograph" },
+  { name: "Cammy", src: "/hot-and-viral/cammy-reel-68k.jpg", alt: "Cammy reel" },
+  { name: "Jen", src: "/agency/_VWR0384-2.jpg", alt: "Jen in the hangar" },
+];
+
+const testimonials = [
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(1).jpeg?alt=media&token=c17b8e4c-05e2-4744-8ac9-5c3b112062e9",
+    alt: "Client testimonial screenshot",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(2).jpeg?alt=media&token=27c43f96-0a78-42d1-af35-a24ea01ca2b9",
+    alt: "Client testimonial screenshot",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(3).jpeg?alt=media&token=c0792cfe-167d-4c64-a899-b51f9dc4acb7",
+    alt: "Client testimonial screenshot",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(4).jpeg?alt=media&token=2295164d-6ccb-4273-9025-f2c68e150e4b",
+    alt: "Client testimonial screenshot",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(5).jpeg?alt=media&token=3fb6f859-33bb-439a-82b8-167301e222fa",
+    alt: "Client testimonial screenshot",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(6).jpeg?alt=media&token=88ae2dd6-5643-445c-97ed-3e5a0846eb70",
+    alt: "Client testimonial screenshot",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.53%20(8).jpeg?alt=media&token=4a26683b-4e4d-46dc-90e1-37b72eaa5ed7",
+    alt: "Client testimonial screenshot",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.54%20(1).jpeg?alt=media&token=0ca23b52-3cc0-40d3-9470-5b7d1037d277",
+    alt: "Client testimonial screenshot",
+  },
+  {
+    src: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/the%20loaded%20grid%2FWhatsApp%20Image%202026-08-12%20at%2010.06.54%20(4).jpeg?alt=media&token=c9c13882-771d-4519-81ba-940a815a8650",
+    alt: "Client testimonial screenshot",
+  },
+];
 
 export default function HomePageClient() {
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
-
   return (
-    <main className="w-full bg-white text-black">
-      <section className="w-full">
-        <div className="relative min-h-[80vh] w-full overflow-hidden">
-          <video
-            className="absolute inset-0 w-full h-full object-cover z-0"
-            src="/homepage/hero.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            poster="/homepage/hero-poster.jpg"
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center center",
-            }}
-          />
-          <div className="absolute inset-0 bg-black/50 z-10 pointer-events-none" />
-          <div className="relative z-20 flex min-h-[80vh] items-center">
-            <div className="container-elegant w-full py-16">
-              <div className="max-w-xl text-left">
-                <h1 className="text-display mb-6 text-white">
-                  The art of being impossible to ignore.
-                </h1>
-                <p className="mb-8 max-w-lg text-lg leading-[1.75] text-white/90">
-                  We build you and your brand the social capital that opens doors, with luxury content and strategy.
+    <div className="bg-[#020405] text-[#CCCCCE]">
+      <section className="relative min-h-[100svh] bg-[#020405]">
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src="/homepage/hero.mp4"
+          poster="/homepage/hero-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        />
+        <div className="relative z-10 flex min-h-[100svh] items-end bg-gradient-to-t from-[#020405] via-[#020405]/35 to-transparent">
+          <div className="w-full max-w-xl px-6 py-16 text-left sm:px-10 lg:px-16">
+            <h1 className="font-[family-name:var(--font-wrm-display)] text-[clamp(3.2rem,7vw,5.4rem)] leading-[0.95] tracking-[-0.03em] text-[#F4F4F4]">
+              The art of being impossible to ignore.
+            </h1>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-[#F4F4F4]">
+              We build you and your brand the social capital that opens doors, with luxury content and strategy.
+            </p>
+            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
+              <a href="/apply" className={solidButton}>
+                Apply for ICON
+              </a>
+              <a href={BOOK_URL} className={lineButton} target="_blank" rel="noopener noreferrer">
+                Book 1:1 Coaching
+              </a>
+            </div>
+            <a href={LEAD_URL} className={`${textLink} mt-6 inline-block`} target="_blank" rel="noopener noreferrer">
+              Or start with the free video
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <ul className="grid grid-cols-2 gap-x-8 gap-y-10">
+            {proof.map((item) => (
+              <li key={item.number}>
+                <p className="font-[family-name:var(--font-wrm-display)] text-[clamp(2.6rem,5vw,4rem)] leading-none text-[#F4F4F4]">
+                  {item.number}
                 </p>
-                <div className="flex flex-col items-start gap-4">
-                  <OfferCta href="/apply" className="bg-white text-black hover:bg-gray-100">
-                    Apply for ICON
-                  </OfferCta>
-                  <a
-                    href={FREE_VIDEO_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white underline underline-offset-4 text-base hover:text-white/80"
-                  >
-                    Or start with the free video
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-black text-white">
-        <div className="grid items-center lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div className="section-padding">
-        <div className="container-elegant">
-          <div className="max-w-2xl text-left">
-            <h2 className="text-display mb-6 text-balance text-white sm:mb-8">
-              Your business works. Your calendar is the problem.
-            </h2>
-            <div className="space-y-6 text-lg leading-[1.75] text-white/90">
-              <p>
-                You&apos;ve hit the revenue goal, the clients keep coming, and you&apos;re still the one filming reels in
-                the car between meetings and writing captions at 11pm after everyone else is asleep. Every week, social
-                media takes the hours you meant to spend on the bigger offer, the book, or a Saturday with your phone in
-                your bag.
-              </p>
-              <p className="font-semibold text-white">
-                You built a business that can afford a team. It&apos;s time your content had one.
-              </p>
-            </div>
-          </div>
-        </div>
-        </div>
-        <img
-          src="/about/stool.jpg"
-          alt="Stephanie Rose seated on a stool"
-          className="aspect-[2/3] w-full object-cover object-center"
-        />
-        </div>
-      </section>
-
-      <section className="bg-white">
-        <div className="grid items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <img
-          src="/about/coat.jpg"
-          alt="Stephanie Rose in a coat outdoors"
-          className="aspect-[2/3] w-full object-cover object-center"
-        />
-        <div className="section-padding">
-        <div className="container-elegant">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-display text-black mb-8 text-center">What social capital buys you.</h2>
-            <div className="space-y-6 text-editorial text-gray-700">
-              <p>
-                It gets you on stages. People ask you to collaborate. People come to you for advice. Your industry sees
-                you as the authority.
-              </p>
-              <p>
-                That&apos;s what happens when your brand looks like the business you actually run. We build that for you.
-              </p>
-            </div>
-          </div>
-        </div>
-        </div>
-        </div>
-      </section>
-
-      <section className="bg-black text-white">
-        <div className="grid md:grid-cols-2">
-          <img
-            src="/about/warehouse.jpg"
-            alt="Stephanie Rose photographing in a warehouse"
-            className="aspect-[2/3] w-full object-cover object-center"
-          />
-          <img
-            src="/about/road.jpg"
-            alt="Stephanie Rose standing on a highway with a briefcase"
-            className="aspect-[2/3] w-full object-cover object-center"
-          />
-        </div>
-        <div className="container-elegant py-20 md:py-28">
-          <h2 className="text-hero text-white max-w-5xl mb-16 md:mb-24">Posts the algorithm pushes.</h2>
-          <div className="grid md:grid-cols-2 gap-x-16 gap-y-10 md:gap-y-14 max-w-5xl">
-            {proofStats.map((stat) => (
-              <p
-                key={stat}
-                className="text-white border-t border-white/30 pt-5"
-                style={{
-                  fontFamily: "var(--font-cormorant-garamond), Georgia, serif",
-                  fontSize: "clamp(1.85rem, 3.2vw, 3.15rem)",
-                  lineHeight: 1.08,
-                  fontWeight: 500,
-                }}
-              >
-                {stat}
-              </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#CCCCCE]">{item.caption}</p>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-black text-white">
-        <div className="grid items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <img
-          src="/about/crouch.jpg"
-          alt="Stephanie Rose crouching on a briefcase at the roadside"
-          className="aspect-[2/3] w-full object-cover object-center"
-        />
-        <div className="section-padding">
-        <div className="container-elegant">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="mb-4 text-sm uppercase tracking-[0.28em] text-white/70">The full agency</p>
-            <h2 className="text-display text-white mb-8">ICON Brand Partnership</h2>
-            <div className="space-y-6 text-editorial text-white/90 mb-10 text-left md:text-center">
-              <p>You get your time back to build the legacy you want, because our team handles your social media.</p>
-              <p>
-                Right now, content takes the hours that should go to growing your business. With ICON, that whole job
-                leaves your plate. Our strategists, photographers, videographers and social producers plan it, shoot it,
-                write it, edit it and post it. You show up to your shoot day, approve your content, and go back to the
-                work only you can do.
-              </p>
-              <p>
-                That&apos;s the book, the bigger offer, the stage, and a full weekend off. Your brand keeps showing up,
-                and the right women keep finding you.
-              </p>
-            </div>
-            <OfferCta href="/apply" className="bg-white text-black hover:bg-gray-100">
-              Apply for ICON
-            </OfferCta>
-          </div>
-        </div>
-        </div>
-        </div>
-      </section>
-
-      <section className="bg-black text-white">
-        <div className="grid items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <img
-          src="/about/window.jpg"
-          alt="Stephanie Rose seated by a window"
-          className="aspect-[2/3] w-full object-cover object-center"
-        />
-        <div className="section-padding px-6 text-center md:px-16">
-          <p className="mb-4 text-sm uppercase tracking-[0.28em] text-white/80">Grow with Stephanie and Jackie</p>
-          <h2 className="text-hero text-white mb-8 max-w-5xl mx-auto">
-            A year for the woman running a business and a household at the same time.
-          </h2>
-          <div className="max-w-3xl mx-auto space-y-6 mb-10 text-editorial text-white/90">
-            <p>
-              West Rose Media has partnered with Jackie McDonald, a tapping and somatic coach, on a year-long program
-              for ambitious women who want to grow inside the life they already have. It comes in three levels, runs
-              for twelve months, and puts you in a room of accomplished women who are going places.
-            </p>
-            <p>
-              We bring the outer work: positioning, content, and the visibility that gets you seen. Jackie brings the
-              inner work: money blocks, the fear of being seen, sales confidence, and the nervous system that has to
-              catch up every time your business grows.
-            </p>
-            <p>
-              You get the visibility, and you can hold it. You get the sales, and you keep them. You get the big stages,
-              and you can handle everything that comes with them.
-            </p>
-          </div>
-          <OfferCta href="/grow" className="bg-white text-black hover:bg-gray-100">
-            See the three ways to join
-          </OfferCta>
-        </div>
-        </div>
-      </section>
-
-      <section className="section-padding bg-white">
-        <div className="container-elegant max-w-5xl">
-          <h2 className="text-display text-black mb-6">Want to run it yourself?</h2>
-          <p className="mb-10 max-w-3xl text-lg leading-[1.75] text-gray-700">
-            Some founders want the keys. Our strategy team shows you exactly what to post, how to film it, and how to
-            turn views into launches, so every post you make works as hard as the ones we make for our partners.
-          </p>
-          <ul className="border-t border-black/15">
-            <li className="border-b border-black/15 py-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <h3
-                  className="text-black"
-                  style={{
-                    fontFamily: "var(--font-cormorant-garamond), Georgia, serif",
-                    fontSize: "clamp(2rem, 4vw, 3.25rem)",
-                    lineHeight: 1.05,
-                  }}
-                >
-                  The Hot & Rich Mastermind
-                </h3>
-                <p className="mt-3 text-lg text-gray-700">
-                  Four months of turning your views into launches and offers.
-                </p>
-              </div>
-              <OfferCta href={HOT_AND_RICH_CHECKOUT}>Join The Hot & Rich Mastermind</OfferCta>
-            </li>
-            <li className="border-b border-black/15 py-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <h3
-                  className="text-black"
-                  style={{
-                    fontFamily: "var(--font-cormorant-garamond), Georgia, serif",
-                    fontSize: "clamp(2rem, 4vw, 3.25rem)",
-                    lineHeight: 1.05,
-                  }}
-                >
-                  1:1 Strategy
-                </h3>
-                <p className="mt-3 text-lg text-gray-700">
-                  Our strategy, applied to your business, on your timeline.
-                </p>
-              </div>
-              <OfferCta href={STRATEGY_BOOK_URL} external>
-                Book 1:1 Strategy
-              </OfferCta>
-            </li>
-            <li className="border-b border-black/15 py-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <h3
-                  className="text-black"
-                  style={{
-                    fontFamily: "var(--font-cormorant-garamond), Georgia, serif",
-                    fontSize: "clamp(2rem, 4vw, 3.25rem)",
-                    lineHeight: 1.05,
-                  }}
-                >
-                  VIP Day and VIP Weekend
-                </h3>
-                <p className="mt-3 text-lg text-gray-700">
-                  Your strategy and your shoot, done in person in one or two days.
-                </p>
-              </div>
-              <OfferCta href={VIP_BOOK_URL} external variant="outline">
-                Book your VIP
-              </OfferCta>
-            </li>
           </ul>
         </div>
       </section>
 
-      <section className="bg-white">
-        <div className="grid items-center lg:grid-cols-2">
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>Where you are</p>
+          <h2 className={heading}>Your business works. Your calendar is the problem.</h2>
+          <div className={body}>
+            <p>
+              You&apos;ve hit the revenue goal, the clients keep coming, and you&apos;re still the one filming reels in the
+              car between meetings and writing captions at 11pm after everyone else is asleep. Every week, social media
+              takes the hours you meant to spend on the bigger offer, the book, or a Saturday with your phone in your bag.
+            </p>
+            <p>You built a business that can afford a team. It&apos;s time your content had one.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>What you&apos;ve tried</p>
+          <h2 className={heading}>You&apos;ve already tried to fix this.</h2>
+          <div className={body}>
+            <p>
+              You paid a coach who told you to post more and couldn&apos;t tell you what to post. You talked to an agency
+              and got content so polished and corporate it could have been anyone&apos;s. You booked a photographer, loved
+              the photos, and they&apos;re still sitting in a Dropbox folder. You batched content on Sundays until a launch
+              ate your Sundays.
+            </p>
+            <p>Each of those fixed one piece. Your content needs all of them working together.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>Why it hasn&apos;t worked</p>
+          <h2 className={heading}>Content that sells takes five jobs done well.</h2>
+          <p className={body}>
+            Strategy, photography, video, writing and publishing. Most founders hire one of them and do the other four at
+            11pm. West Rose Media does all five under one roof, with one strategist reading your numbers every month and
+            deciding what we make next.
+          </p>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>The full agency</p>
+          <h2 className={heading}>ICON Brand Partnership</h2>
+          <div className={body}>
+            <p>You get your time back to build the legacy you want, because our team handles your social media.</p>
+            <p>
+              With ICON, that whole job leaves your plate. Our strategists, photographers, videographers and social
+              producers plan it, shoot it, write it, edit it and post it. You show up to your shoot day, approve your
+              content, and go back to the work only you can do.
+            </p>
+            <p>We make content that goes viral, looks sexy, and matches the woman it&apos;s for.</p>
+          </div>
+          <a href="/apply" className={`${solidButton} mt-8`}>
+            Apply for ICON
+          </a>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>You stay in control</p>
+          <h2 className={heading}>It sounds like you, because you approve all of it.</h2>
+          <p className={body}>
+            Every month we sit down together and set the strategy. You see everything planned in a shared content
+            calendar. We learn how you talk and write your captions in your voice. Nothing goes live until you say yes.
+          </p>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>The work</p>
+          <h2 className={heading}>Content that looks like the business you run.</h2>
+        </div>
+        <div className="mt-10 flex gap-4 overflow-x-auto px-6 pb-2 snap-x snap-mandatory">
+          {work.map((item) => (
+            <figure key={`${item.name}-${item.src}`} className="w-[72vw] max-w-[280px] shrink-0 snap-start">
+              <div className="flex aspect-[9/16] items-center justify-center bg-[#111315]">
+                {item.video ? (
+                  <video
+                    className="max-h-full max-w-full object-contain"
+                    src={item.src}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-label={item.alt}
+                  />
+                ) : (
+                  <img src={item.src} alt={item.alt} className="max-h-full max-w-full object-contain" />
+                )}
+              </div>
+              <figcaption className="mt-3 text-[11px] uppercase tracking-[0.22em] text-[#CCCCCE]">{item.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className={`${column} mt-8`}>
+          <a href="/the-work" className={textLink}>
+            See all the work
+          </a>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>Client results</p>
+          <h2 className={heading}>What happens when the content is right.</h2>
+          <ul className="mt-10 grid gap-12 md:grid-cols-3">
+            {results.map((item) => (
+              <li key={item.label}>
+                <p className="font-[family-name:var(--font-wrm-display)] text-[clamp(2.4rem,4vw,3.4rem)] leading-none text-[#F4F4F4]">
+                  {item.number}
+                </p>
+                <p className="mt-4 text-[11px] uppercase tracking-[0.22em] text-[#CCCCCE]">{item.label}</p>
+                <p className="mt-3 text-base leading-relaxed">{item.story}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>In their words</p>
+          <h2 className={heading}>The women who stopped doing it alone.</h2>
+          <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {testimonials.map((shot) => (
+              <li key={shot.src} className="bg-[#111315]">
+                <img src={shot.src} alt={shot.alt} className="h-auto w-full" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>How it works</p>
+          <h2 className={heading}>Four steps, every month.</h2>
+          <ol className="mt-10 grid gap-8 md:grid-cols-4">
+            {steps.map((step) => (
+              <li key={step.num}>
+                <p className="font-[family-name:var(--font-wrm-display)] text-3xl text-[#F4F4F4]">{step.num}</p>
+                <p className="mt-3 text-[#F4F4F4]">{step.title}</p>
+                <p className="mt-2 text-sm leading-relaxed">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <a href="/apply" className={`${solidButton} mt-10`}>
+            Apply for ICON
+          </a>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>1:1 Coaching</p>
+          <h2 className={heading}>Want the strategy and to run it yourself?</h2>
+          <p className={body}>
+            Book 1:1 coaching with Stephanie. She looks at your account, tells you exactly what to fix, and builds the
+            plan for your next launch with you. Book a single call, or keep her in your corner every month.
+          </p>
+          <a href={BOOK_URL} className={`${solidButton} mt-8`} target="_blank" rel="noopener noreferrer">
+            Book 1:1 Coaching
+          </a>
+        </div>
+      </section>
+
+      <section className={sectionPad}>
+        <div className="mx-auto grid w-full max-w-5xl items-start gap-10 px-6 md:grid-cols-2">
           <img
             src="/about/blazer.jpg"
             alt="Stephanie Rose standing against a white wall in a blazer"
-            className="aspect-[3/2] w-full object-cover object-center"
+            className="h-auto w-full"
           />
-          <div className="flex items-center section-padding px-6 md:px-16">
-            <div className="max-w-xl">
-              <h2 className="text-display text-black mb-6">Stephanie Rose, founder and creative director</h2>
-              <div className="space-y-6 text-editorial text-gray-700 mb-8">
-                <p>
-                  I built West Rose Media while leaving religion, getting divorced, coming out, and raising three kids
-                  on my own. Later, I met my partner and built a life that finally fits me. Through every one of those
-                  years, the business kept paying the bills.
-                </p>
-                <p>Today my team and I build brands for women who have outgrown the way they&apos;re being seen.</p>
-              </div>
-              <OfferCta href="/about" variant="outline">
-                Read the full story
-              </OfferCta>
+          <div className="max-w-[720px] text-left">
+            <p className={eyebrow}>Who runs it</p>
+            <h2 className={heading}>Stephanie Rose, founder and creative director</h2>
+            <div className={body}>
+              <p>
+                I built West Rose Media while leaving religion, getting divorced, coming out, and raising three kids on
+                my own. Ten years and more than 1,000 founders later, I lead the strategy and creative direction for
+                every client we take on.
+              </p>
+              <p>I can look at your account and know right away what to fix. My team makes sure it gets fixed, every single week.</p>
             </div>
+            <a href="/about" className={`${textLink} mt-8 inline-block`}>
+              Read the full story
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="bg-black text-white">
-        <div className="grid items-center lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <img
-          src="/about/roof-walk.jpg"
-          alt="Stephanie Rose walking across a rooftop with a briefcase"
-          className="aspect-[2/3] w-full object-cover object-center"
-        />
-        <div className="section-padding px-6 text-center md:px-16">
-          <h2 className="text-hero text-white mb-6">Wildly Wealthy Woman LIVE</h2>
-          <div className="max-w-3xl mx-auto space-y-6 text-editorial text-white/90 mb-10">
-            <p>March 4 to 6, 2027. Fairmont Banff Springs.</p>
-            <p>
-              Three days in the mountains on building generational wealth as a woman in business. The money you make
-              this year should still be working for your grandchildren.
-            </p>
-            <p>
-              Co-created by Stephanie Rose and Jackie McDonald. Members of The Collective, The Woman to Watch and The
-              Household Name get their ticket included.
-            </p>
-          </div>
-          <OfferCta href={WILDLY_WEALTHY_URL} external className="bg-white text-black hover:bg-gray-100">
-            Get your ticket
-          </OfferCta>
-        </div>
-        </div>
-      </section>
-
-      <section className="section-padding bg-white border-t border-black/10">
-        <div className="container-elegant text-center">
-          <h2 className="text-display text-black mb-6">Start here.</h2>
-          <p className="mx-auto mb-8 max-w-2xl text-lg leading-[1.75] text-gray-700">
-            The free video shows you what to change about your social media to get more views, more followers and more
-            opportunities, starting with your next post.
+      <section className={sectionPad}>
+        <div className={column}>
+          <p className={eyebrow}>Your next step</p>
+          <h2 className={heading}>Your business already earned a team.</h2>
+          <p className={body}>
+            ICON is by application, and Stephanie reviews every one personally. Want to start with strategy? Book a 1:1
+            call this week.
           </p>
-          <OfferCta href={FREE_VIDEO_URL} external>
-            Send me the video
-          </OfferCta>
+          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
+            <a href="/apply" className={solidButton}>
+              Apply for ICON
+            </a>
+            <a href={BOOK_URL} className={lineButton} target="_blank" rel="noopener noreferrer">
+              Book 1:1 Coaching
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="section-padding bg-white border-t border-gray-200">
-        <div className="container-elegant max-w-3xl mx-auto">
-          <h2 className="text-display text-black mb-12 text-center">Frequently asked questions</h2>
-          <dl className="border-y border-gray-200 divide-y divide-gray-200">
-            {homePageFaqItems.map((item, index) => {
-              const isOpen = openFaqIndex === index;
-              const panelId = `faq-panel-${index}`;
-              const triggerId = `faq-trigger-${index}`;
-              return (
-                <div key={item.question}>
-                  <dt className="m-0">
-                    <button
-                      type="button"
-                      id={triggerId}
-                      className="flex w-full items-center justify-between gap-4 py-5 text-left font-semibold text-black text-lg hover:text-gray-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
-                      onClick={() => setOpenFaqIndex((prev) => (prev === index ? null : index))}
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                    >
-                      <span className="pr-2">{item.question}</span>
-                      <ChevronDown
-                        className={`h-5 w-5 shrink-0 text-gray-500 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                        aria-hidden
-                      />
-                    </button>
-                  </dt>
-                  <dd
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={triggerId}
-                    hidden={!isOpen}
-                    className="pb-5 pl-0 pr-10 text-editorial text-gray-700 -mt-1"
-                  >
-                    {item.answer}
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
+      <section className={sectionPad}>
+        <div className={column}>
+          <h2 className={heading}>FAQ</h2>
+          <div className="mt-10 divide-y divide-[#CCCCCE]/20 border-y border-[#CCCCCE]/20">
+            {homePageFaqItems.map((item) => (
+              <details key={item.question} className="py-5">
+                <summary className="cursor-pointer text-lg text-[#F4F4F4]">{item.question}</summary>
+                <p className="mt-4 leading-[1.75]">{item.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

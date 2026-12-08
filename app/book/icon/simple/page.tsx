@@ -120,7 +120,6 @@ export default function IconSimplePage() {
               <h3 className="text-elegant text-2xl text-black mb-6">Exclusive Access</h3>
               <ul className="space-y-4">
                 {[
-                  "ICON Society membership",
                   "Private networking events",
                   "Industry insider insights",
                   "Collaboration opportunities",

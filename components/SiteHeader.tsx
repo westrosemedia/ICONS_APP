@@ -1,44 +1,91 @@
-import Link from "next/link";
-import MobileNavigation from "@/components/MobileNavigation";
+"use client";
 
-const SHOW_NAV = true;
-const PHOTO_GALLERIES_URL = "https://westrosemedia.sproutstudio.com/galleries";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+const nav = [
+  { href: "/the-work", label: "The Work" },
+  { href: "/icon", label: "ICON" },
+  { href: "/coaching", label: "1:1 Coaching" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+const linkClass =
+  "text-[11px] font-medium uppercase tracking-[0.18em] text-[#CCCCCE] transition-colors hover:text-[#F4F4F4]";
 
 export default function SiteHeader() {
-  if (!SHOW_NAV) return null;
+  const pathname = usePathname() || "/";
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header className="w-full border-b border-gray-200 bg-white/95 backdrop-blur-sm sticky top-0 z-40">
-      <div className="container-elegant py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group">
-          <span className="text-elegant text-xl tracking-wide">West Rose Media</span>
+    <header className="sticky top-0 z-50 border-b border-[#CCCCCE]/15 bg-[#020405]">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-14">
+        <Link
+          href="/"
+          className="font-[family-name:var(--font-wrm-display)] text-[1.7rem] leading-none tracking-[-0.03em] text-[#F4F4F4]"
+        >
+          West Rose Media
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
-          <Link href="/about" className="text-gray-600 hover:text-black transition-colors duration-200">
-            About
-          </Link>
-          <Link href="/grow" className="text-gray-600 hover:text-black transition-colors duration-200">
-            Stephanie and Jackie
-          </Link>
-          <Link href="/packages" className="text-gray-600 hover:text-black transition-colors duration-200">
-            Packages
-          </Link>
-          <Link href="/cadence" className="text-gray-600 hover:text-black transition-colors duration-200">
-            Cadence
-          </Link>
-          <a
-            href={PHOTO_GALLERIES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg bg-black px-5 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-gray-800"
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
+          {nav.map((item) => (
+            <Link key={item.href} href={item.href} className={linkClass}>
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="/apply"
+            className="inline-flex items-center justify-center bg-[#F4F4F4] px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#020405] hover:bg-[#CCCCCE]"
           >
-            View Photo Galleries
-          </a>
+            Apply for ICON
+          </Link>
         </nav>
 
-        <MobileNavigation />
+        <button
+          type="button"
+          className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#CCCCCE] xl:hidden"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
+
+      {open ? (
+        <div id="site-menu" className="fixed inset-0 top-[65px] z-40 overflow-y-auto bg-[#020405] xl:hidden">
+          <nav className="flex flex-col px-6 py-8" aria-label="Mobile">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/apply"
+              className="mt-8 inline-flex w-fit items-center justify-center bg-[#F4F4F4] px-6 py-4 text-[11px] font-medium uppercase tracking-[0.18em] text-[#020405]"
+            >
+              Apply for ICON
+            </Link>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }
