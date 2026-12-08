@@ -12,6 +12,7 @@ const EXACT: Record<string, string> = {
   "/how-it-works": "/apply",
   "/quiz": "/",
   "/hot&rich": "/hot-and-rich",
+  "/contact-us": "/contact",
 };
 
 export function middleware(request: NextRequest) {
@@ -39,5 +40,6 @@ export const config = {
     "/book/immersion",
     "/book/immersion/:path*",
     "/hot&rich",
+    "/contact-us",
   ],
 };
