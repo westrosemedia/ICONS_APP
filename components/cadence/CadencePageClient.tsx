@@ -321,7 +321,7 @@ export default function CadencePageClient() {
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
 
   return (
-    <div className="bg-[#f4f1eb] text-[#141414]">
+    <div className="on-light bg-[#f4f1eb] text-[#141414]">
       <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f4f1eb]/90 backdrop-blur-md">
         <div className="container-elegant flex items-center justify-between gap-3 py-3 md:py-4">
           <CadenceLogo variant="dark" href="#top" compact />
