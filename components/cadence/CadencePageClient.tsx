@@ -16,7 +16,7 @@ import {
   Share2,
 } from "lucide-react";
 import { CadenceLogo } from "@/components/cadence/CadenceLogo";
-import { CADENCE_APP, CADENCE_STRIPE, CADENCE_IMAGES } from "@/lib/cadence";
+import { CADENCE_APP, CADENCE_IMAGES } from "@/lib/cadence";
 
 const CHARCOAL = "#141414";
 const DISPLAY =
@@ -204,8 +204,8 @@ const PRICING = [
     monthlyUsd: 29,
     annualUsd: 290,
     saveUsd: 58,
-    monthlyUrl: CADENCE_STRIPE.entrepreneur.monthly,
-    annualUrl: CADENCE_STRIPE.entrepreneur.annual,
+    monthlyUrl: CADENCE_APP.register,
+    annualUrl: CADENCE_APP.register,
     for: "Solo business owners and creators managing their own presence.",
     includes: [
       "Complete ManyChat replacement",
@@ -224,8 +224,8 @@ const PRICING = [
     monthlyUsd: 45,
     annualUsd: 450,
     saveUsd: 90,
-    monthlyUrl: CADENCE_STRIPE.founder.monthly,
-    annualUrl: CADENCE_STRIPE.founder.annual,
+    monthlyUrl: CADENCE_APP.register,
+    annualUrl: CADENCE_APP.register,
     for: "Growing businesses managing multiple accounts or working with a small team.",
     includes: [
       "Complete ManyChat replacement",
@@ -244,8 +244,8 @@ const PRICING = [
     monthlyUsd: 99,
     annualUsd: 990,
     saveUsd: 198,
-    monthlyUrl: CADENCE_STRIPE.promoter.monthly,
-    annualUrl: CADENCE_STRIPE.promoter.annual,
+    monthlyUrl: CADENCE_APP.register,
+    annualUrl: CADENCE_APP.register,
     for: "Agencies and teams managing content across multiple brands at scale.",
     includes: [
       "Complete ManyChat replacement",
@@ -770,7 +770,7 @@ export default function CadencePageClient() {
                     size="lg"
                   >
                     <a href={href} target="_blank" rel="noopener noreferrer">
-                      Get started
+                      Start now
                     </a>
                   </Button>
                 </div>
@@ -839,18 +839,18 @@ export default function CadencePageClient() {
           </p>
           <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
             <Button asChild variant="outline" className="rounded-none border-white/40 text-[11px] uppercase tracking-[0.16em] text-[#f4f1eb] hover:translate-y-0 hover:border-[#f4f1eb] hover:bg-[#f4f1eb] hover:text-[#141414] hover:shadow-none">
-              <a href={CADENCE_STRIPE.entrepreneur.monthly} target="_blank" rel="noopener noreferrer">
-                Entrepreneur, $29
+              <a href={CADENCE_APP.register} target="_blank" rel="noopener noreferrer">
+                Start now
               </a>
             </Button>
             <Button asChild variant="outline" className="rounded-none border-white/40 text-[11px] uppercase tracking-[0.16em] text-[#f4f1eb] hover:translate-y-0 hover:border-[#f4f1eb] hover:bg-[#f4f1eb] hover:text-[#141414] hover:shadow-none">
-              <a href={CADENCE_STRIPE.founder.monthly} target="_blank" rel="noopener noreferrer">
-                Founder, $45
+              <a href={CADENCE_APP.register} target="_blank" rel="noopener noreferrer">
+                Start now
               </a>
             </Button>
             <Button asChild variant="outline" className="rounded-none border-white/40 text-[11px] uppercase tracking-[0.16em] text-[#f4f1eb] hover:translate-y-0 hover:border-[#f4f1eb] hover:bg-[#f4f1eb] hover:text-[#141414] hover:shadow-none">
-              <a href={CADENCE_STRIPE.promoter.monthly} target="_blank" rel="noopener noreferrer">
-                Promoter, $99
+              <a href={CADENCE_APP.register} target="_blank" rel="noopener noreferrer">
+                Start now
               </a>
             </Button>
           </div>
