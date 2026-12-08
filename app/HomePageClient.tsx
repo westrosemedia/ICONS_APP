@@ -2,11 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { homePageFaqItems } from "@/data/homePageFaq";
-import { homePageAssets } from "@/lib/homePageAssets";
 import { STRATEGY_BOOK_URL } from "@/lib/workWithUsLinks";
 
 const FREE_VIDEO_URL =
@@ -19,12 +17,12 @@ const VIP_BOOK_URL =
 
 const WILDLY_WEALTHY_URL = "https://wildlywealthywomanlive.com";
 
-/** Adult brand photographs that are not shown on any other page. */
-const POSTS_PHOTO =
-  "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5775.jpg?alt=media&token=30d2adca-c45d-46b1-9972-30b87c4f27d4";
-
-const GROW_PHOTO =
-  "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5303.jpg?alt=media&token=7e4aad5b-45a7-4f6e-a3d2-70ff74515c62";
+const proofPhotos = [
+  { src: "/homepage/lake.jpg", alt: "Brand portrait beside a mountain lake" },
+  { src: "/homepage/brick.jpg", alt: "A founder seated against a brick wall" },
+  { src: "/homepage/wall.jpg", alt: "A founder standing against a white wall" },
+  { src: "/homepage/counter.jpg", alt: "A founder seated on a curved counter" },
+] as const;
 
 const proofStats = [
   "2.7M views in 30 days",
@@ -79,13 +77,13 @@ export default function HomePageClient() {
         <div className="relative min-h-[80vh] w-full overflow-hidden">
           <video
             className="absolute inset-0 w-full h-full object-cover z-0"
-            src={homePageAssets.topVideo}
+            src="/homepage/hero.mp4"
             autoPlay
             loop
             muted
             playsInline
-            preload="metadata"
-            poster={homePageAssets.topVideoStill}
+            preload="auto"
+            poster="/homepage/hero-poster.jpg"
             style={{
               width: "100%",
               height: "100%",
@@ -122,8 +120,14 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <section className="section-padding bg-black text-white">
-        <div className="container-elegant">
+      <section className="relative section-padding overflow-hidden bg-black text-white">
+        <img
+          src="/homepage/bridge.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/55" aria-hidden />
+        <div className="container-elegant relative z-10">
           <div className="max-w-2xl text-left">
             <h2 className="text-display mb-6 text-balance text-white sm:mb-8">
               Your business works. Your calendar is the problem.
@@ -143,7 +147,13 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="bg-white">
+        <img
+          src="/homepage/bar.jpg"
+          alt="A founder standing at a bar"
+          className="h-[70vh] min-h-[420px] w-full object-cover"
+        />
+        <div className="section-padding">
         <div className="container-elegant">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-display text-black mb-8 text-center">What social capital buys you.</h2>
@@ -158,23 +168,16 @@ export default function HomePageClient() {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       <section className="bg-black text-white">
         <div className="grid grid-cols-2 lg:grid-cols-4">
-          <div className="relative aspect-[3/4] overflow-hidden">
-            <Image
-              src={POSTS_PHOTO}
-              alt="Brand portrait beside a mountain lake"
-              fill
-              className="object-cover"
-              style={{ objectPosition: "50% 26%" }}
-              sizes="(max-width: 1024px) 50vw, 25vw"
-            />
-          </div>
-          <div className="aspect-[3/4] bg-neutral-950" aria-hidden />
-          <div className="aspect-[3/4] bg-neutral-950" aria-hidden />
-          <div className="aspect-[3/4] bg-neutral-950" aria-hidden />
+          {proofPhotos.map((photo) => (
+            <div key={photo.src} className="relative aspect-[3/4] overflow-hidden">
+              <img src={photo.src} alt={photo.alt} className="absolute inset-0 h-full w-full object-cover" />
+            </div>
+          ))}
         </div>
         <div className="container-elegant py-20 md:py-28">
           <h2 className="text-hero text-white max-w-5xl mb-16 md:mb-24">Posts the algorithm pushes.</h2>
@@ -197,7 +200,13 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <section className="section-padding bg-black text-white">
+      <section className="bg-black text-white">
+        <img
+          src="/homepage/camera.jpg"
+          alt="Stephanie Rose seated with a camera"
+          className="h-[70vh] min-h-[420px] w-full object-cover"
+        />
+        <div className="section-padding">
         <div className="container-elegant">
           <div className="max-w-3xl mx-auto text-center">
             <p className="mb-4 text-sm uppercase tracking-[0.28em] text-white/70">The full agency</p>
@@ -220,18 +229,16 @@ export default function HomePageClient() {
             </OfferCta>
           </div>
         </div>
+        </div>
       </section>
 
       <section className="relative section-padding overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-no-repeat"
-          style={{
-            backgroundImage: `url('${GROW_PHOTO}')`,
-            backgroundPosition: "50% 40%",
-          }}
-          aria-hidden
+        <img
+          src="/homepage/circle.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/75" aria-hidden />
+        <div className="absolute inset-0 bg-black/60" aria-hidden />
         <div className="relative z-10 container-elegant text-center">
           <p className="mb-4 text-sm uppercase tracking-[0.28em] text-white/80">Grow with Stephanie and Jackie</p>
           <h2 className="text-hero text-white mb-8 max-w-5xl mx-auto">
@@ -331,7 +338,13 @@ export default function HomePageClient() {
 
       <section className="bg-white">
         <div className="grid lg:grid-cols-2 min-h-[70vh]">
-          <div className="min-h-[40vh] bg-neutral-100" aria-hidden />
+          <div className="relative min-h-[40vh]">
+            <img
+              src="/homepage/blazer.jpg"
+              alt="Stephanie Rose in a cream blazer"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
           <div className="flex items-center section-padding px-6 md:px-16">
             <div className="max-w-xl">
               <h2 className="text-display text-black mb-6">Stephanie Rose, founder and creative director</h2>
@@ -351,8 +364,10 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <section className="section-padding bg-black text-white">
-        <div className="container-elegant text-center">
+      <section className="relative section-padding overflow-hidden bg-black text-white">
+        <img src="/homepage/city.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-black/55" aria-hidden />
+        <div className="container-elegant relative z-10 text-center">
           <h2 className="text-hero text-white mb-6">Wildly Wealthy Woman LIVE</h2>
           <div className="max-w-3xl mx-auto space-y-6 text-editorial text-white/90 mb-10">
             <p>March 4 to 6, 2027. Fairmont Banff Springs.</p>
