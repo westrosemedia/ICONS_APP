@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import AboutStructuredData from "@/components/AboutStructuredData";
 import {
   FOUNDER_NAME,
   FOUNDER_ONE_LINE,
@@ -33,10 +32,11 @@ const offerings = [
     linkLabel: "West Rose Media",
   },
   {
-    title: "Hot & Viral",
-    description: "My program that teaches women to grow and sell through social media.",
-    href: "/hot-and-viral",
-    linkLabel: "Hot & Viral",
+    title: "Grow with Stephanie and Jackie",
+    description:
+      "A year-long program with Jackie McDonald for ambitious women building a business and a household at the same time.",
+    href: "/grow",
+    linkLabel: "Grow with Stephanie and Jackie",
   },
   {
     title: "Brand photography",
@@ -230,14 +230,6 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
-            <a
-              href={HOT_AND_VIRAL_URL}
-              className="inline-block bg-black text-white px-8 py-4 rounded-xl text-lg font-medium hover:bg-gray-800 transition-colors"
-            >
-              Hot & Viral
-            </a>
-          </div>
         </div>
       </section>
 
@@ -311,7 +303,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <AboutStructuredData />
     </div>
   );
 }

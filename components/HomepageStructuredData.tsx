@@ -2,6 +2,7 @@ import { homePageFaqItems } from "@/data/homePageFaq";
 import { founderPersonJsonLd, organizationJsonLd } from "@/lib/founderProfile";
 
 export default function HomepageStructuredData() {
+  return null;
   const graph = {
     "@context": "https://schema.org",
     "@graph": [

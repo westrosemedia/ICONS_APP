@@ -50,24 +50,9 @@ const growFaq = [
   },
 ] as const;
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: growFaq.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
-};
-
 export default function GrowPage() {
   return (
     <main className="w-full bg-white text-black">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-
       <section className="section-padding bg-black text-white">
         <div className="container-elegant max-w-4xl">
           <p className="mb-4 text-sm uppercase tracking-[0.28em] text-white/70">Grow with Stephanie and Jackie</p>
@@ -133,13 +118,19 @@ export default function GrowPage() {
               Belonging and growth. You build your business, expand your capacity, and spend the year around women who
               are going places.
             </p>
-            <p className="text-editorial text-gray-700 mb-6">
-              What&apos;s included: An annual business and revenue planning session. Quarterly growth reviews. Two
-              business and marketing implementation calls every month. Weekly group tapping with Jackie. A curated
-              networking experience every month. A matched accountability or tapping partner. A private community for
-              collaborations and referrals. Two in-person community experiences. Access to Tap With Jackie. A ticket to
-              Wildly Wealthy Woman LIVE 2027.
-            </p>
+            <p className="text-editorial text-gray-700 mb-3">What&apos;s included:</p>
+            <ul className="mb-6 list-disc space-y-2 pl-6 text-editorial text-gray-700">
+              <li>An annual business and revenue planning session.</li>
+              <li>Quarterly growth reviews.</li>
+              <li>Two business and marketing implementation calls every month.</li>
+              <li>Weekly group tapping with Jackie.</li>
+              <li>A curated networking experience every month.</li>
+              <li>A matched accountability or tapping partner.</li>
+              <li>A private community for collaborations and referrals.</li>
+              <li>Two in-person community experiences.</li>
+              <li>Access to Tap With Jackie.</li>
+              <li>A ticket to Wildly Wealthy Woman LIVE 2027.</li>
+            </ul>
             <p className="text-lg text-black">$12,000 USD for the year, or $1,000 USD a month for 12 months</p>
           </article>
 
@@ -149,10 +140,13 @@ export default function GrowPage() {
               Authority and recognition. You become the name people in your industry bring up, with private mentorship
               from both of us.
             </p>
-            <p className="text-editorial text-gray-700 mb-6">
-              What&apos;s included: Everything in The Collective. A private 1:1 call with Stephanie every month. A
-              private 1:1 call with Jackie every month. Cadence scheduling, Entrepreneur plan.
-            </p>
+            <p className="text-editorial text-gray-700 mb-3">What&apos;s included:</p>
+            <ul className="mb-6 list-disc space-y-2 pl-6 text-editorial text-gray-700">
+              <li>Everything in The Collective.</li>
+              <li>A private 1:1 call with Stephanie every month.</li>
+              <li>A private 1:1 call with Jackie every month.</li>
+              <li>Cadence scheduling, Entrepreneur plan.</li>
+            </ul>
             <p className="text-lg text-black">$30,000 USD for the year, or $2,500 USD a month for 12 months</p>
           </article>
 
@@ -162,10 +156,12 @@ export default function GrowPage() {
               Expansion and execution. You build a recognizable brand and movement, and our team carries it out with
               you.
             </p>
-            <p className="text-editorial text-gray-700 mb-6">
-              What&apos;s included: Everything in The Woman to Watch. ICON Brand Partnership: our team plans, shoots,
-              writes, edits and posts your content all year. Cadence scheduling, Entrepreneur plan.
-            </p>
+            <p className="text-editorial text-gray-700 mb-3">What&apos;s included:</p>
+            <ul className="mb-6 list-disc space-y-2 pl-6 text-editorial text-gray-700">
+              <li>Everything in The Woman to Watch.</li>
+              <li>ICON Brand Partnership: our team plans, shoots, writes, edits and posts your content all year.</li>
+              <li>Cadence scheduling, Entrepreneur plan.</li>
+            </ul>
             <p className="text-lg text-black">
               $85,000 USD for the year, or $7,083.33 USD a month for 12 months. By application.
             </p>

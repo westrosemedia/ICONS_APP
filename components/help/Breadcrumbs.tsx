@@ -1,21 +1,8 @@
 import Link from "next/link";
-import { helpSiteBaseUrl } from "@/lib/help/site-base";
 
 export type BreadcrumbItem = { name: string; href?: string };
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
-  const base = helpSiteBaseUrl();
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: it.name,
-      ...(it.href ? { item: `${base}${it.href}` } : {}),
-    })),
-  };
-
   return (
     <div className="mb-8">
       <nav aria-label="Breadcrumb">
@@ -35,11 +22,6 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           ))}
         </ol>
       </nav>
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
     </div>
   );
 }

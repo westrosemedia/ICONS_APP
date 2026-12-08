@@ -1,4 +1,5 @@
 export default function PackagesStructuredData() {
+  return null;
   const provider = {
     "@type": "Organization",
     name: "West Rose Media",

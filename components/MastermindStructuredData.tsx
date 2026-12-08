@@ -1,4 +1,5 @@
 export default function MastermindStructuredData() {
+  return null;
   const eventSchema = {
     "@context": "https://schema.org",
     "@type": "Event",

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import HomePageClient from "./HomePageClient";
-import HomepageStructuredData from "@/components/HomepageStructuredData";
 
 const title = "West Rose Media | Social Media Agency and Brand Photography for Women Founders";
 const description =
@@ -41,7 +40,6 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HomepageStructuredData />
       <HomePageClient />
     </>
   );

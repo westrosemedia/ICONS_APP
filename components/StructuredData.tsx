@@ -1,6 +1,7 @@
 import { FOUNDER_ID, FOUNDER_JOB_TITLE, FOUNDER_NAME, FOUNDER_ONE_LINE, HEADSHOT_URL, ORGANIZATION_ID, SITE_URL, SOCIAL_PROFILE_URLS } from "@/lib/founderProfile";
 
 export default function StructuredData() {
+  return null;
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
