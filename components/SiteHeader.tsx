@@ -18,6 +18,9 @@ export default function SiteHeader() {
           <Link href="/about" className="text-gray-600 hover:text-black transition-colors duration-200">
             About
           </Link>
+          <Link href="/grow" className="text-gray-600 hover:text-black transition-colors duration-200">
+            Stephanie and Jackie
+          </Link>
           <Link href="/packages" className="text-gray-600 hover:text-black transition-colors duration-200">
             Packages
           </Link>

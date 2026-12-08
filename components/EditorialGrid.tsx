@@ -26,20 +26,6 @@ const editorialItems: EditorialItem[] = [
     imageUrl: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5932.jpg?alt=media&token=980dbfd2-d3d7-4517-9830-686f3a9b53d0",
     focalPoint: { x: 0.5, y: 0.28 }
   },
-  {
-    id: "location-stories",
-    title: "Location based stories",
-    tagline: "Every setting tells a story",
-    imageUrl: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5775.jpg?alt=media&token=30d2adca-c45d-46b1-9972-30b87c4f27d4",
-    focalPoint: { x: 0.5, y: 0.26 }
-  },
-  {
-    id: "premium-presence",
-    title: "Premium presence",
-    tagline: "Elevating your authority through visuals",
-    imageUrl: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/_VWR5303.jpg?alt=media&token=7e4aad5b-45a7-4f6e-a3d2-70ff74515c62",
-    focalPoint: { x: 0.5, y: 0.55 }
-  }
 ];
 
 export default function EditorialGrid() {
