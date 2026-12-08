@@ -90,42 +90,42 @@ const WORKSPACE = [
 
 const SHOTS = [
   {
-    src: "/cadence/growth.png",
+    src: "/cadence/growth.webp",
     width: 2704,
     height: 1490,
     alt: "Cadence growth across accounts, with total followers, follower growth, and posts published.",
     caption: "Progress and growth across every platform",
   },
   {
-    src: "/cadence/accounts.png",
+    src: "/cadence/accounts.webp",
     width: 2698,
     height: 1110,
     alt: "Cadence account leaderboard and follower distribution across Instagram, TikTok, Facebook, YouTube, Pinterest, and LinkedIn.",
     caption: "Which account is moving",
   },
   {
-    src: "/cadence/account-growth.png",
+    src: "/cadence/account-growth.webp",
     width: 2700,
     height: 1486,
     alt: "Cadence audience chart for a connected Instagram account.",
     caption: "Audience over time",
   },
   {
-    src: "/cadence/sequence.png",
+    src: "/cadence/sequence.webp",
     width: 3284,
     height: 1840,
     alt: "A Cadence sequence that replies to a comment, sends a direct message, and tags the lead.",
     caption: "A full sequence, from the comment to the lead",
   },
   {
-    src: "/cadence/sequence-leads.png",
+    src: "/cadence/sequence-leads.webp",
     width: 2676,
     height: 1052,
     alt: "A Cadence sequence that replies to a comment, sends a message, tags the person, and ends the flow.",
     caption: "Reply, message, and tag",
   },
   {
-    src: "/cadence/calendar.png",
+    src: "/cadence/calendar.webp",
     width: 3798,
     height: 1968,
     alt: "The Cadence content calendar with scheduled posts across the month.",

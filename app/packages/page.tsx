@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { PACKAGE_SUMMARIES } from "@/data/packages";
 import PackageCard from "@/components/PackageCard";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import PackagesStructuredData from "@/components/PackagesStructuredData";
 
 export default function PackagesPage() {
@@ -31,7 +30,7 @@ export default function PackagesPage() {
       </section>
 
       <img
-        src="/about/counter.jpg"
+        src="/about/counter.webp"
         alt="Stephanie Rose seated on a kitchen counter beside a camera"
         className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
       />
@@ -92,12 +91,6 @@ export default function PackagesPage() {
             <p className="text-editorial max-w-2xl mx-auto mb-12">
               Your brand deserves content that matches your ambition. Let's create something that turns heads and drives results.
             </p>
-            <Button asChild size="lg" variant="accent" className="group">
-              <Link href="/quiz">
-                Find Your Perfect Package
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </Button>
           </motion.div>
         </div>
       </section>

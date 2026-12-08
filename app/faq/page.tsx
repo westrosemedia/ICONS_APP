@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: "FAQ | West Rose Media" },
+};
+
 export default function FaqPage() {
   return (
     <main className="min-h-screen bg-white text-black">

@@ -1,10 +1,16 @@
 import SproutStudioLeadForm from "@/components/SproutStudioLeadForm";
+import SiteImage from "@/components/SiteImage";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: "Apply | West Rose Media" },
+};
  
  export default function ApplyPage() {
    return (
      <main className="min-h-screen bg-white text-black">
-       <img
-         src="/about/roof-seat.jpg"
+       <SiteImage
+         src="/about/roof-seat.webp"
          alt="Stephanie Rose seated on a rooftop above the city"
          className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
        />
@@ -18,7 +24,7 @@ import SproutStudioLeadForm from "@/components/SproutStudioLeadForm";
             The partnership delivers a complete content team inside her business without her having to hire one. Stephanie Rose leads strategic creative direction, brand and offer building, and business coaching. The West Rose Media team handles ongoing photography, video, social content, and launch assets. Aligned execution turns her decisions into work fast enough that every idea ships while it is still hot.
           </p>
           <p className="text-editorial text-gray-700 mb-10">
-            ICON runs on a 6-month or 12-month commitment. Applications are reviewed carefully. Every applicant gets a response.
+            ICON runs on a six or twelve month commitment. Applications are reviewed carefully. Every applicant gets a response.
           </p>
 
           <div className="mb-10">

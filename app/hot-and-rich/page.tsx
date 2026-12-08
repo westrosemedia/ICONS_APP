@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import type { Metadata } from "next";
+import Image from "next/image";
 import InstagramReel from "@/components/InstagramReel";
 
 const STRIPE_PUBLISHABLE_KEY =
@@ -14,9 +15,9 @@ const SPOTS_LEFT = 2;
 const TICKET_CUTOFF = "January 1";
 
 const IMAGES = {
-  hero: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/car%2FS%26K_ENGAGEMENT_FINALS_47.jpg?alt=media&token=0596c414-5c23-483c-837c-54c3c79a51fd",
-  story: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/car%2FS%26K_ENGAGEMENT_FINALS_29.jpg?alt=media&token=f8526ad2-3e66-4dd4-a263-b5df4189e922",
-  inside: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/car%2FS%26K_ENGAGEMENT_FINALS_30.jpg?alt=media&token=aa72939d-a43c-4743-affc-05f4fd9e669d",
+  hero: "/hot-and-rich/hero.webp",
+  story: "/hot-and-rich/story.webp",
+  inside: "/hot-and-rich/inside.webp",
 };
 
 const META = {
@@ -30,11 +31,11 @@ export const metadata: Metadata = {
   title: META.title,
   description: META.description,
   metadataBase: new URL("https://westrosemedia.com"),
-  alternates: { canonical: "/hot&rich" },
+  alternates: { canonical: "/hot-and-rich" },
   openGraph: {
     title: META.title,
     description: META.description,
-    url: "https://westrosemedia.com/hot&rich",
+    url: "https://westrosemedia.com/hot-and-rich",
   },
 };
 
@@ -156,10 +157,8 @@ export default function HotAndRichPage() {
     <div className="bg-[#FAF7F2] text-[#1C1917] min-h-screen">
       <RunningTicker />
 
-      <section
-        className="relative min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat md:bg-fixed"
-        style={{ backgroundImage: `url('${IMAGES.hero}')` }}
-      >
+      <section className="relative min-h-screen flex items-center justify-center">
+        <Image src={IMAGES.hero} alt="" fill priority className="object-cover object-center" sizes="100vw" />
         <div className="absolute inset-0 bg-black/55" />
         <div className="relative z-10 text-center px-6 md:px-16 max-w-4xl mx-auto py-32">
           <h1 className="font-heading text-5xl md:text-7xl font-light leading-tight tracking-tight text-[#FAF7F2] mb-12">
@@ -227,14 +226,8 @@ export default function HotAndRichPage() {
         </div>
       </section>
 
-      <section
-        className="relative bg-cover bg-no-repeat md:bg-fixed"
-        style={{
-          backgroundImage: `url('${IMAGES.story}')`,
-          backgroundPosition: "center 33%",
-        }}
-        aria-labelledby="quit-listening-heading"
-      >
+      <section className="relative" aria-labelledby="quit-listening-heading">
+        <Image src={IMAGES.story} alt="" fill className="object-cover object-[center_33%]" sizes="100vw" />
         <div className="absolute inset-0 bg-black/65" />
         <div className="relative z-10 py-24 md:py-32 px-6 md:px-12 max-w-4xl mx-auto">
           <div className="max-w-2xl mx-auto space-y-6">
@@ -363,11 +356,8 @@ export default function HotAndRichPage() {
         </div>
       </section>
 
-      <section
-        className="relative bg-cover bg-center bg-no-repeat md:bg-fixed"
-        style={{ backgroundImage: `url('${IMAGES.inside}')` }}
-        aria-labelledby="inside-heading"
-      >
+      <section className="relative" aria-labelledby="inside-heading">
+        <Image src={IMAGES.inside} alt="" fill className="object-cover object-center" sizes="100vw" />
         <div className="absolute inset-0 bg-black/65" />
         <div className="relative z-10 py-24 md:py-32 px-6 md:px-12 max-w-4xl mx-auto">
           <div className="max-w-2xl mx-auto space-y-6">
@@ -480,9 +470,6 @@ export default function HotAndRichPage() {
           >
             This is the only way to work with me
           </h2>
-          <p className="text-lg text-[#FAF7F2]/90">
-            My 1:1 is full. Hot and Rich is the only way to work with me.
-          </p>
         </div>
       </section>
 

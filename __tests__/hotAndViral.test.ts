@@ -90,7 +90,7 @@ test("signup blocks empty and badly formed emails and keeps a clean address", ()
 
 test("the hero is the film with HOT and VIRAL over it", () => {
   expect(HERO_VIDEO.src).toBe("/hot-and-viral/wrm-web.mp4");
-  expect(HERO_VIDEO.poster).toBe("/hot-and-viral/wrm-web-poster.jpg");
+  expect(HERO_VIDEO.poster).toBe("/hot-and-viral/wrm-web-poster.webp");
   const page = fs.readFileSync(path.join(__dirname, "../components/hot-and-viral/HotAndViralPage.tsx"), "utf8");
   const hero = page.slice(page.indexOf("function HeroFilm"), page.indexOf("function pad"));
   expect(hero).toContain("HERO_VIDEO.src");
@@ -575,7 +575,7 @@ test("receipts section is Stephanie's exact words, after the right room and befo
   expect(page).not.toContain("Meet your coach");
   expect(page).not.toContain("I rebuilt from zero, in public.");
   expect(copySource).toContain("https://www.instagram.com/stephanie.the.rose/");
-  expect(copySource).toContain("/hot-and-viral/stephanie-camera.jpg");
+  expect(copySource).toContain("/hot-and-viral/stephanie-camera.webp");
   expect(copySource).not.toContain("Meet your coach");
   expect(copySource).not.toContain("I rebuilt from zero, in public.");
 });

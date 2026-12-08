@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CadencePageClient from "@/components/cadence/CadencePageClient";
+import SiteImage from "@/components/SiteImage";
 import CadenceStructuredData from "@/components/cadence/CadenceStructuredData";
 import { CADENCE_IMAGES } from "@/lib/cadence";
 
@@ -49,8 +50,8 @@ export default function CadencePage() {
   return (
     <>
       <CadenceStructuredData />
-      <img
-        src="/about/roof-stand.jpg"
+      <SiteImage
+        src="/about/roof-stand.webp"
         alt="Stephanie Rose standing on a rooftop above the city"
         className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
       />
