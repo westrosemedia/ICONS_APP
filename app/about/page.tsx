@@ -115,22 +115,25 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <img
-              src="/about/about-wedding.webp"
-              alt="Stephanie Rose and her wife on their wedding day"
-              width={1067}
-              height={1600}
-              className="h-auto w-full md:sticky md:top-24"
-            />
+            <div className="space-y-10">
+              <img
+                src="/about/about-main.webp"
+                alt="Stephanie Rose with her family"
+                width={682}
+                height={1024}
+                className="h-auto w-full"
+              />
+              <img
+                src="/about/about-wedding.webp"
+                alt="Stephanie Rose and her wife on their wedding day"
+                width={1067}
+                height={1600}
+                className="h-auto w-full"
+              />
+            </div>
           </div>
         </div>
       </section>
-
-      <div className="aspect-[3/2] w-full" aria-hidden="true" />
-      <div className="mx-auto grid max-w-5xl md:grid-cols-2">
-        <div className="aspect-[2/3] w-full" aria-hidden="true" />
-        <div className="aspect-[2/3] w-full" aria-hidden="true" />
-      </div>
 
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
