@@ -25,8 +25,6 @@ const META = {
   description: `${SPOTS_LEFT} spots left. $6,000 CAD for four months. Join before ${TICKET_CUTOFF} and you get a ticket to Wildly Wealthy Woman Live in Banff. Join after ${TICKET_CUTOFF} and you do not.`,
 };
 
-export const revalidate = 0;
-
 export const metadata: Metadata = {
   title: META.title,
   description: META.description,
