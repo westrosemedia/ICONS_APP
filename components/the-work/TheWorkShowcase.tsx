@@ -11,62 +11,46 @@ const filters: { id: Filter; label: string }[] = [
   { id: "photos", label: "Photos" },
 ];
 
-function Reel({ src, poster, label }: { src: string; poster: string; label: string }) {
+function NearVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const inView = useRef(false);
 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        inView.current = entry.isIntersecting;
-        if (!entry.isIntersecting) video.current?.pause();
+        const node = video.current;
+        if (!node) return;
+        if (entry.isIntersecting) {
+          if (!node.getAttribute("src")) {
+            node.preload = "metadata";
+            node.src = src;
+          }
+          node.play().catch(() => undefined);
+        } else {
+          node.pause();
+        }
       },
-      { threshold: 0.2 },
+      { rootMargin: "200px", threshold: 0.35 },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
-
-  function arm() {
-    const el = video.current;
-    if (!el || !inView.current || el.getAttribute("src")) return;
-    el.preload = "none";
-    el.src = src;
-  }
+  }, [src]);
 
   return (
-    <div ref={box} className="aspect-[9/16] w-[78vw] max-w-[280px] shrink-0 snap-start bg-[#111315] md:w-auto md:max-w-none">
+    <div ref={box} className="flex h-[min(70vh,760px)] w-[78vw] max-w-[420px] shrink-0 items-center justify-center bg-[#020405]">
       <video
         ref={video}
         className="h-full w-full object-contain"
         poster={poster}
-        controls
+        muted
+        loop
         playsInline
         preload="none"
         aria-label={label}
-        onPointerDown={arm}
       />
     </div>
-  );
-}
-
-function PhotoGrid({ client, onOpen }: { client: WorkClient; onOpen: (index: number) => void }) {
-  const photos = client.photos.length > 0 ? client.photos : [null];
-  return (
-    <ul className="grid grid-cols-3 gap-1 md:grid-cols-6">
-      {photos.map((photo, index) => (
-        <li key={photo?.src ?? `${client.name}-photo-slot`} className="aspect-square bg-[#111315]">
-          {photo ? (
-            <button type="button" className="h-full w-full" onClick={() => onOpen(index)}>
-              <img src={photo.src} alt={photo.alt} className="h-full w-full object-contain" />
-            </button>
-          ) : null}
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -131,18 +115,29 @@ function ClientBlock({
   filter: Filter;
   onOpen: (photos: WorkPhoto[], index: number) => void;
 }) {
-  const showVideos = filter !== "photos";
-  const showPhotos = filter !== "reels";
-  const videos = client.videos.length > 0 ? client.videos : [null];
+  const items: Array<{ key: string; video?: WorkClient["videos"][number]; photo?: WorkPhoto; photoIndex?: number }> = [];
+  if (filter !== "photos") {
+    client.videos.forEach((video, index) => {
+      items.push({ key: video.src, video });
+      const photo = filter === "all" ? client.photos[index] : undefined;
+      if (photo) items.push({ key: photo.src, photo, photoIndex: index });
+    });
+  }
+  const photoStart = filter === "all" ? client.videos.length : 0;
+  if (filter !== "reels") {
+    client.photos.slice(photoStart).forEach((photo, offset) => {
+      items.push({ key: photo.src, photo, photoIndex: photoStart + offset });
+    });
+  }
 
   return (
-    <section className="border-t border-[#CCCCCE]/15 py-16">
-      <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-14">
-        <h2 className="font-[family-name:var(--font-wrm-display)] text-[clamp(2.6rem,6vw,4.5rem)] leading-none tracking-[-0.03em] text-[#F4F4F4]">
+    <section className="flex min-h-[80vh] flex-col justify-center border-t border-[#CCCCCE]/15 py-[120px]">
+      <div className="mx-auto w-full max-w-[680px] px-6 text-center">
+        <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
           {client.name}
         </h2>
         {client.instagram.length > 0 ? (
-          <p className="mt-4 text-sm text-[#CCCCCE]">
+          <p className="mt-4 text-[20px] font-light leading-[1.6] text-[#CCCCCE]">
             {client.instagram.map((account, index) => (
               <span key={account.handle}>
                 {index > 0 ? " and " : null}
@@ -153,28 +148,24 @@ function ClientBlock({
             ))}
           </p>
         ) : null}
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#CCCCCE]">{client.result}</p>
+        <p className="mt-6 text-[20px] font-light leading-[1.6] text-[#CCCCCE]">{client.result}</p>
       </div>
-      {showVideos ? (
-        <div className="mx-auto mt-8 w-full max-w-[1440px] px-6 lg:px-14">
-          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible">
-            {videos.map((item) =>
-              item ? (
-                <Reel key={item.src} src={item.src} poster={item.poster} label={item.label} />
-              ) : (
-                <div
-                  key={`${client.name}-video-slot`}
-                  className="aspect-[9/16] w-[78vw] max-w-[280px] shrink-0 bg-[#111315] md:w-auto md:max-w-none"
-                  aria-hidden="true"
-                />
-              ),
-            )}
-          </div>
-        </div>
-      ) : null}
-      {showPhotos ? (
-        <div className="mx-auto mt-3 w-full max-w-[1440px] px-6 lg:px-14">
-          <PhotoGrid client={client} onOpen={(index) => onOpen(client.photos, index)} />
+      {items.length > 0 ? (
+        <div className="mt-12 flex w-full items-stretch overflow-x-auto">
+          {items.map((item) =>
+            item.video ? (
+              <NearVideo key={item.key} src={item.video.src} poster={item.video.poster} label={item.video.label} />
+            ) : item.photo ? (
+              <button
+                key={item.key}
+                type="button"
+                className="flex h-[min(70vh,760px)] w-[78vw] max-w-[420px] shrink-0 items-center justify-center bg-[#020405]"
+                onClick={() => onOpen(client.photos, item.photoIndex ?? 0)}
+              >
+                <img src={item.photo.src} alt={item.photo.alt} className="h-full w-full object-contain" />
+              </button>
+            ) : null,
+          )}
         </div>
       ) : null}
     </section>
@@ -187,12 +178,12 @@ export default function TheWorkShowcase() {
 
   return (
     <div className="bg-[#020405] text-[#CCCCCE]">
-      <header className="mx-auto w-full max-w-[1440px] px-6 pb-8 pt-16 lg:px-14">
-        <h1 className="font-[family-name:var(--font-wrm-display)] text-[clamp(3.4rem,8vw,6.5rem)] leading-none tracking-[-0.03em] text-[#F4F4F4]">
+      <header className="flex min-h-[80vh] items-center px-6 py-[120px]">
+        <h1 className="mx-auto font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
           The work.
         </h1>
       </header>
-      <div className="sticky top-[60px] z-40 border-y border-[#CCCCCE]/15 bg-[#020405] xl:top-[77px]">
+      <div className="sticky top-[72px] z-40 border-y border-[#CCCCCE]/15 bg-[#020405]">
         <div className="mx-auto flex w-full max-w-[1440px] gap-6 px-6 py-3 lg:px-14">
           {filters.map((item) => (
             <button
@@ -215,12 +206,12 @@ export default function TheWorkShowcase() {
           onOpen={(photos, index) => setOpen({ photos, index })}
         />
       ))}
-      <section className="border-t border-[#CCCCCE]/15 py-20">
-        <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-14">
-          <h2 className="font-[family-name:var(--font-wrm-display)] text-[clamp(2.6rem,6vw,4.5rem)] leading-none tracking-[-0.03em] text-[#F4F4F4]">
+      <section className="flex min-h-[80vh] items-center border-t border-[#CCCCCE]/15 px-6 py-[120px]">
+        <div className="mx-auto w-full max-w-[680px] text-center">
+          <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
             Your turn.
           </h2>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a
               href="/apply"
               className="inline-flex bg-[#F4F4F4] px-7 py-3.5 text-sm text-[#020405]"

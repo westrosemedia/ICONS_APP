@@ -10,10 +10,11 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="bg-[#020405] text-[#CCCCCE]">
-      <div className="mx-auto grid w-full max-w-[1440px] gap-16 px-6 py-16 lg:grid-cols-2 lg:px-14">
-        <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.28em]">Contact</p>
-          <h1 className="mt-4 font-[family-name:var(--font-wrm-display)] text-[clamp(3rem,6vw,5rem)] leading-[0.95] text-[#F4F4F4]">
+      <div className="grid min-h-[80vh] w-full grid-cols-1 md:grid-cols-2">
+        <div className="flex items-center px-6 py-[120px] md:px-16">
+          <div className="mx-auto w-full max-w-[680px] text-center">
+          <p className="text-[13px] uppercase tracking-[0.25em]">Contact</p>
+          <h1 className="mt-4 font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
             Contact
           </h1>
           <p className="mt-8">
@@ -23,15 +24,18 @@ export default function ContactPage() {
           </p>
           <a
             href="/apply"
-            className="mt-10 inline-flex bg-[#F4F4F4] px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#020405]"
+            className="mt-10 inline-flex rounded-full border border-[#F4F4F4] px-10 py-[18px] text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4]"
           >
             Apply for ICON
           </a>
+          </div>
         </div>
-        <div>
-          <h2 className="font-[family-name:var(--font-wrm-display)] text-4xl text-[#F4F4F4]">ICON application</h2>
+        <div className="flex items-center bg-[#111315] px-6 py-[120px] md:px-16">
+          <div className="w-full">
+          <h2 className="text-center font-[family-name:var(--theme-font-display)] text-5xl text-[#F4F4F4]">ICON application</h2>
           <div className="mt-8 bg-[#F4F4F4] p-4 text-[#020405] sm:p-8">
             <SproutStudioLeadForm leadFormId="1860679" className="flex w-full justify-center" />
+          </div>
           </div>
         </div>
       </div>

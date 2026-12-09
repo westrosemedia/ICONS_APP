@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { iconCopy } from "@/content/icon";
-import SiteImage from "@/components/SiteImage";
+import { Bleed, Split } from "@/components/editorial/Frames";
+import { bodyClass, eyebrowClass, headlineClass, pillClass } from "@/lib/theme";
 
 export const metadata: Metadata = {
   title: "ICON Brand Partnership | West Rose Media",
@@ -15,57 +16,36 @@ const bullets = iconCopy.bullets.filter(
 export default function IconPage() {
   return (
     <div className="bg-[#020405] text-[#CCCCCE]">
-      <header className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-6 py-16 lg:grid-cols-2 lg:px-14 lg:py-24">
-        <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#CCCCCE]">ICON</p>
-          <h1 className="mt-4 font-[family-name:var(--font-wrm-display)] text-[clamp(3rem,6vw,5.4rem)] leading-[0.95] text-[#F4F4F4]">
-            {iconCopy.heroTitle}
-          </h1>
-          <p className="mt-6 max-w-xl text-2xl leading-snug text-[#F4F4F4]">{iconCopy.heroSubtitle}</p>
-          <p className="mt-6 max-w-xl text-[17px] leading-[1.75]">{iconCopy.intro}</p>
-          <a
-            href="/apply"
-            className="mt-8 inline-flex bg-[#F4F4F4] px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#020405]"
-          >
-            Apply for ICON
-          </a>
-        </div>
-        <SiteImage
-          src="/icon/partnership.webp"
-          alt="ICON Brand Partnership"
-          className="h-auto w-full"
-        />
-      </header>
-      <section className="bg-[#111315]">
-        <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-6 py-16 lg:grid-cols-2 lg:px-14">
-          <h2 className="font-[family-name:var(--font-wrm-display)] text-5xl text-[#F4F4F4]">{iconCopy.bulletsTitle}</h2>
+      <Split src="/icon/partnership.webp" alt="ICON Brand Partnership" photo="right">
+        <p className={eyebrowClass}>ICON</p>
+        <h1 className={headlineClass}>{iconCopy.heroTitle}</h1>
+        <p className={`${bodyClass} mt-6 text-[#F4F4F4]`}>{iconCopy.heroSubtitle}</p>
+        <p className={`${bodyClass} mt-6`}>{iconCopy.intro}</p>
+        <a href="/apply" className={`${pillClass} mt-8`}>
+          Apply for ICON
+        </a>
+      </Split>
+      <section className="flex min-h-[80vh] items-center bg-[#020405] px-6 py-[120px]">
+        <div className="mx-auto grid w-full max-w-[1100px] gap-10 md:grid-cols-2">
+          <h2 className={headlineClass}>{iconCopy.bulletsTitle}</h2>
           <ul>
             {bullets.map((bullet) => (
-              <li key={bullet} className="border-t border-[#CCCCCE]/25 py-5 text-lg">
+              <li key={bullet} className="border-t border-[#CCCCCE]/25 py-5 text-[20px] font-light leading-[1.6]">
                 {bullet}
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-14">
-        <img
-          src="/bts-wall.webp"
-          alt="Prints from a West Rose Media shoot on the studio wall"
-          width={1024}
-          height={682}
-          className="block h-auto w-full"
-        />
-      </div>
-      <section className="mx-auto w-full max-w-[1440px] px-6 py-16 lg:px-14">
-        <h2 className="font-[family-name:var(--font-wrm-display)] text-5xl text-[#F4F4F4]">{iconCopy.howTitle}</h2>
-        <ol className="mt-8 max-w-xl space-y-4">
+      <Bleed src="/bts-wall.webp" alt="Prints from a West Rose Media shoot on the studio wall" position="center center">
+        <h2 className={headlineClass}>{iconCopy.howTitle}</h2>
+        <ol className={`${bodyClass} mt-8 space-y-4 text-[#F4F4F4]`}>
           {iconCopy.howSteps.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
-        <p className="mt-8 max-w-xl leading-[1.75]">{iconCopy.bigPromise}</p>
-      </section>
+        <p className={`${bodyClass} mt-8 text-[#F4F4F4]`}>{iconCopy.bigPromise}</p>
+      </Bleed>
     </div>
   );
 }

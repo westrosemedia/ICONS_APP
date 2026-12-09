@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 export default function ProgramsPage() {
   return (
     <div className="bg-[#020405] text-[#CCCCCE]">
-      <section className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14 md:py-24">
-        <h1 className="font-[family-name:var(--font-wrm-display)] text-[clamp(3rem,6vw,5.4rem)] leading-[0.95] tracking-[-0.03em] text-[#F4F4F4]">
+      <section className="mx-auto flex min-h-[80vh] w-full max-w-[1440px] flex-col justify-center px-6 py-[120px]">
+        <h1 className="text-center font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
           Programs
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-[1.75] text-[#CCCCCE]">
+        <p className="mx-auto mt-6 max-w-[680px] text-center text-[20px] font-light leading-[1.6] text-[#CCCCCE]">
           Start today. Everything here you can buy on your own.
         </p>
         <div className="mt-12">

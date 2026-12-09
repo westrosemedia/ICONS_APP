@@ -45,11 +45,6 @@ export const workClients: WorkClient[] = [
     result: "Host of Wildly Wealthy Woman LIVE, the biggest women in business event of 2027.",
     videos: [
       {
-        src: "/homepage/jackie-reel.mp4",
-        poster: "/homepage/jackie-reel-poster.webp",
-        label: "Jackie reel",
-      },
-      {
         src: "/the-work/jackie-clip-08.mp4",
         poster: "/the-work/jackie-clip-08-poster.webp",
         label: "Jackie reel",
@@ -80,11 +75,6 @@ export const workClients: WorkClient[] = [
     result: "Host of Live Bigger with Monique. We took her podcast from an idea to a live show.",
     videos: [
       {
-        src: "/homepage/monique-reel.mp4",
-        poster: "/homepage/monique-reel-poster.webp",
-        label: "Monique reel",
-      },
-      {
         src: "/the-work/monique-show.mp4",
         poster: "/the-work/monique-show-poster.webp",
         label: "Monique reel",
@@ -114,12 +104,6 @@ export const workClients: WorkClient[] = [
       },
     ],
     photos: [
-      { src: "/hot-and-viral/cammy-before-grid.webp", alt: "Cammy reel" },
-      { src: "/hot-and-viral/cammy-after-1-4m.webp", alt: "Cammy insights" },
-      { src: "/hot-and-viral/cammy-reel-420k.webp", alt: "Cammy reel" },
-      { src: "/hot-and-viral/cammy-reel-157k.webp", alt: "Cammy reel" },
-      { src: "/hot-and-viral/cammy-reel-68k.webp", alt: "Cammy reel" },
-      { src: "/hot-and-viral/cammy-90-days.webp", alt: "Cammy insights" },
       { src: "/the-work/cammy-stairs.webp", alt: "Cammy" },
       { src: "/the-work/cammy-skyline.webp", alt: "Cammy" },
       { src: "/the-work/cammy-ivy.webp", alt: "Cammy" },
@@ -200,8 +184,6 @@ export const workClients: WorkClient[] = [
       },
     ],
     photos: [
-      { src: "/hot-and-viral/erin-summary.webp", alt: "Erin brand content" },
-      { src: "/hot-and-viral/erin-profile.webp", alt: "Erin brand content" },
       { src: "/the-work/erin-kitchen.webp", alt: "Erin" },
       { src: "/the-work/erin-balcony.webp", alt: "Erin" },
       { src: "/the-work/erin-side.webp", alt: "Erin" },

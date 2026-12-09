@@ -14,11 +14,12 @@ const nav = [
 ] as const;
 
 const linkClass =
-  "text-[11px] font-medium uppercase tracking-[0.18em] text-[#CCCCCE] transition-colors hover:text-[#F4F4F4]";
+  "text-[12px] font-medium uppercase tracking-[0.2em] text-[#CCCCCE] transition-colors hover:text-[#F4F4F4]";
 
 export default function SiteHeader() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
 
   useEffect(() => {
     setOpen(false);
@@ -31,8 +32,15 @@ export default function SiteHeader() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[#CCCCCE]/15 bg-[#020405]">
+    <header className={`fixed inset-x-0 top-0 z-50 ${solid || open ? "bg-[#020405]" : "bg-transparent"}`}>
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-14">
         <Link
           href="/"

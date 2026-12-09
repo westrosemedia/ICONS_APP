@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import {
   Check,
   X,
-  Menu,
   Palette,
   FolderOpen,
   Music2,
@@ -317,132 +316,74 @@ function PlatformIcon({ slug, label }: { slug: string; label: string }) {
 
 export default function CadencePageClient() {
   const [annual, setAnnual] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
 
   return (
     <div className="on-light bg-[#f4f1eb] text-[#141414]">
-      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f4f1eb]/90 backdrop-blur-md">
-        <div className="container-elegant flex items-center justify-between gap-3 py-3 md:py-4">
-          <CadenceLogo variant="dark" href="#top" compact />
-          <button
-            type="button"
-            className="p-1.5 text-[#141414] md:hidden"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((v) => !v)}
-          >
-            <Menu className="h-5 w-5" strokeWidth={1.5} />
-          </button>
-          <div className="hidden items-center gap-3 md:flex">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="rounded-none border-black/20 bg-transparent px-5 text-[11px] uppercase tracking-[0.18em] hover:translate-y-0 hover:shadow-none"
+      <section id="top" className="relative flex min-h-[100vh] w-full items-center justify-center overflow-hidden">
+        <img
+          src="/about/roof-stand.webp"
+          alt="Stephanie Rose on a Calgary rooftop"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: "center 40%" }}
+        />
+        <div className="absolute inset-0 bg-[var(--theme-overlay)]" />
+        <div className="relative z-10 w-full px-6 py-[120px] text-center">
+          <CadenceLogo variant="light" href="#top" priority className="mx-auto w-[280px]" />
+          <p className="mt-8 text-[13px] uppercase tracking-[0.25em] text-[#F4F4F4]">Cadence</p>
+          <h1 className="mx-auto mt-4 max-w-[16ch] font-[family-name:var(--font-cadence-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
+            Your content should be as consistent as your <span className="italic">work ethic.</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#F4F4F4]">
+            Cadence replaces ManyChat, the automation tool creators already use. That is included in every plan.
+          </p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={CADENCE_APP.login}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full border border-[#F4F4F4] px-10 py-[18px] text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4]"
             >
-              <a href={CADENCE_APP.login} target="_blank" rel="noopener noreferrer">
-                Log in
-              </a>
-            </Button>
-            <Button
-              asChild
-              size="sm"
-              className="rounded-none bg-[#141414] px-5 text-[11px] uppercase tracking-[0.18em] hover:translate-y-0 hover:bg-black hover:shadow-none"
+              Log in
+            </a>
+            <Link
+              href="/cadence#pricing"
+              scroll
+              className="inline-flex items-center justify-center rounded-full border border-[#F4F4F4] px-10 py-[18px] text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4]"
             >
-              <Link href="/cadence#pricing" scroll>
-                Choose a plan
-              </Link>
-            </Button>
+              Choose a plan
+            </Link>
           </div>
+          <p className="mx-auto mt-8 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#F4F4F4]">
+            Cadence is a professional social media scheduling platform built for business owners who are done letting inconsistency quietly undermine everything they have built. Schedule across 13 platforms. Stay visible. Show up with the same level of intention every single week.
+          </p>
+          <Link href="/" className="mt-8 inline-block text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4] underline underline-offset-4">
+            West Rose Media
+          </Link>
         </div>
-        {mobileOpen ? (
-          <div className="border-t border-black/10 bg-[#f4f1eb] px-4 pb-4 pt-3 md:hidden">
-            <nav className="flex flex-col gap-2">
-              <a
-                href={CADENCE_APP.login}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border border-black/15 py-3 text-center text-[11px] uppercase tracking-[0.18em]"
-                onClick={() => setMobileOpen(false)}
-              >
-                Log in
-              </a>
-              <Link
-                href="/cadence#pricing"
-                scroll
-                className="bg-[#141414] py-3 text-center text-[11px] uppercase tracking-[0.18em] text-[#f4f1eb]"
-                onClick={() => setMobileOpen(false)}
-              >
-                Choose a plan
-              </Link>
-              <Link
-                href="/"
-                className="py-2 text-center text-[11px] uppercase tracking-[0.18em] text-black/50"
-                onClick={() => setMobileOpen(false)}
-              >
-                West Rose Media
-              </Link>
-            </nav>
-          </div>
-        ) : null}
-      </header>
+      </section>
 
-      <div id="top" />
-
-      <section className="border-b border-black/10">
-        <div className="grid lg:min-h-[calc(100vh-4.75rem)] lg:grid-cols-2">
-          <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-14 lg:py-16">
-            <p className="text-[11px] uppercase tracking-[0.32em] text-black/45">Cadence</p>
-            <h1 className={`${DISPLAY} mt-5 text-[2.6rem] leading-[0.92] text-[#141414] sm:text-5xl lg:text-[4.15rem]`}>
-              Your content should be as consistent as your <span className="italic">work ethic.</span>
-            </h1>
-            <p className="mt-6 max-w-md text-base leading-[1.6] text-[#141414]">
-              Cadence replaces ManyChat, the automation tool creators already use. That is included in every plan.
-            </p>
-            <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-              <Button
-                asChild
-                size="lg"
-                className="rounded-none bg-[#141414] px-8 text-[11px] uppercase tracking-[0.2em] hover:translate-y-0 hover:bg-black hover:shadow-none"
-              >
-                <Link href="/cadence#pricing" scroll>
-                  Choose a plan
-                </Link>
-              </Button>
-              <a
-                href={CADENCE_APP.login}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[11px] uppercase tracking-[0.2em] underline underline-offset-[6px]"
-              >
-                Log in
-              </a>
-            </div>
-            <p className="mt-8 max-w-md text-sm leading-[1.65] text-black/60">
-              Cadence is a professional social media scheduling platform built for business owners who are done letting inconsistency quietly undermine everything they have built. Schedule across 13 platforms. Stay visible. Show up with the same level of intention every single week.
-            </p>
-          </div>
-          <div className="relative min-h-[78vw] sm:min-h-[520px] lg:min-h-0">
-            <Image
-              src={CADENCE_IMAGES.hero}
-              alt="West Rose Media campaign still"
-              fill
-              priority
-              className="object-cover object-[center_20%]"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
+      <section className="grid min-h-[80vh] w-full grid-cols-1 md:grid-cols-2">
+        <div className="relative min-h-[70vh] md:min-h-full">
+          <img
+            src={CADENCE_IMAGES.hero}
+            alt="West Rose Media campaign still"
+            className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+          />
+        </div>
+        <div className="flex items-center bg-[#f4f1eb] px-6 py-[120px] md:px-16">
+          <div>
+            <p className="text-[13px] uppercase tracking-[0.25em] text-black/45">The creator tool</p>
+            <h2 id="manychat-heading" className={`${DISPLAY} mt-4 text-[length:var(--theme-headline)] leading-none text-[#141414]`}>
+              Replace ManyChat, LinkTree, Buffer and Hootsuite with one tool, and for a third of the price.
+            </h2>
           </div>
         </div>
       </section>
 
       <section className="border-b border-black/10" aria-labelledby="manychat-heading">
         <div className="container-elegant py-16 md:py-20">
-          <p className="text-[11px] uppercase tracking-[0.32em] text-black/45">The creator tool</p>
-          <h2 id="manychat-heading" className={`${DISPLAY} mt-4 max-w-3xl text-4xl leading-[0.98] sm:text-5xl`}>
-            Replace ManyChat, LinkTree, Buffer and Hootsuite with one tool, and for a third of the price.
-          </h2>
-          <div className="mt-10 grid border border-black/10 md:grid-cols-2">
+          <div className="grid border border-black/10 md:grid-cols-2">
             <div className="bg-white p-8 md:p-12">
               <p className="text-[11px] uppercase tracking-[0.28em] text-black/45">ManyChat</p>
               <h3 className={`${DISPLAY} mt-4 text-3xl leading-none sm:text-4xl`}>Comment to DM.</h3>
