@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import SiteImage from "@/components/SiteImage";
 import { Metadata } from "next";
 import Parser from "rss-parser";
 import PodcastStructuredData from "@/components/PodcastStructuredData";
@@ -111,12 +110,6 @@ export default async function PodcastPage() {
           </p>
         </div>
       </section>
-
-      <SiteImage
-        src="/about/pair.webp"
-        alt="Stephanie Rose and another woman against a black backdrop"
-        className="mx-auto aspect-[2/3] w-full max-w-md object-cover object-center"
-      />
 
       {/* Latest Episode Player */}
       <section className="section-padding border-b border-gray-200">
