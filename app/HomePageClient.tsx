@@ -151,15 +151,18 @@ export default function HomePageClient() {
           <h2 className={heading}>You&apos;ve already tried to fix this.</h2>
           <div className={body}>
             <p>
-              You paid a coach who told you to post more and couldn&apos;t tell you what to post. You talked to an agency
+              You paid a coach who told you to post more, but could NOT tell you what to post to get more views, and more sales. You talked to an agency
               and got content so polished and corporate it could have been anyone&apos;s. You booked a photographer, loved
-              the photos, and they&apos;re still sitting in a Dropbox folder. You batched content on Sundays until a launch
-              ate your Sundays.
+              the photos, and they&apos;re still sitting in a Dropbox folder. You batched content once on a Sunday, and never did it again.
             </p>
             <p>Each of those fixed one piece. Your content needs all of them working together.</p>
           </div>
-          <SiteImage src="/about/coat.webp" alt="Stephanie Rose in a coat outdoors" className="mx-auto mt-10 h-auto w-full max-w-md" />
         </div>
+        <SiteImage
+          src="/about/coat.webp"
+          alt="Stephanie Rose in a coat outdoors"
+          className="mx-auto mt-10 h-auto w-full max-w-md md:max-w-none"
+        />
       </section>
 
       <section className={sectionPad}>
