@@ -113,15 +113,6 @@ const nextConfig = {
         ],
       },
       {
-        source: '/hot-and-rich',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'no-store, no-cache, must-revalidate, proxy-revalidate',
-          },
-        ],
-      },
-      {
         source: '/the-loaded-grid',
         headers: [
           {
