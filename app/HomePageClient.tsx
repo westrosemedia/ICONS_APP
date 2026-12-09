@@ -51,7 +51,14 @@ const steps = [
 ];
 
 const work = [
-  { name: "Cammy", src: "/hot-and-viral/cammy-reel-157k.webp", alt: "Cammy reel" },
+  { name: "Cammy", src: "/homepage/cammy-insights.webp", alt: "Cammy insights" },
+  {
+    name: "Jackie",
+    src: "/homepage/jackie-reel.mp4",
+    poster: "/homepage/jackie-reel-poster.webp",
+    alt: "Jackie reel",
+    video: true,
+  },
   {
     name: "Jen",
     src: "/homepage/jen-hangar-reel.mp4",
@@ -60,9 +67,16 @@ const work = [
     video: true,
   },
   { name: "Erin", src: "/hot-and-viral/erin-after.webp", alt: "Erin brand content" },
+  {
+    name: "Monique",
+    src: "/homepage/monique-reel.mp4",
+    poster: "/homepage/monique-reel-poster.webp",
+    alt: "Monique reel",
+    video: true,
+  },
+  { name: "Cammy", src: "/hot-and-viral/cammy-reel-157k.webp", alt: "Cammy reel" },
   { name: "Jackie", src: "/agency/_VWR6644.webp", alt: "Jackie event photograph" },
   { name: "Cammy", src: "/hot-and-viral/cammy-reel-68k.webp", alt: "Cammy reel" },
-  { name: "Jen", src: "/agency/_VWR0384-2.webp", alt: "Jen in the hangar" },
 ];
 
 const testimonials = [
