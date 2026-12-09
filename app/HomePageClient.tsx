@@ -182,7 +182,7 @@ export default function HomePageClient() {
       <section className={sectionPad}>
         <div className={column}>
           <p className={eyebrow}>Why it hasn&apos;t worked</p>
-          <h2 className={heading}>Content that sells takes five jobs done well.</h2>
+          <h2 className={heading}>Content that sells takes a full team.</h2>
           <p className={body}>
             Strategy, photography, video, writing and publishing. Most founders hire one of them and do the other four at
             11pm. West Rose Media does all five under one roof, with one strategist reading your numbers every month and
