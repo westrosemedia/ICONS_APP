@@ -505,7 +505,11 @@ function ResultCase({
 
 export default function HotAndViralPage({ preview, initialNowMs }: HotAndViralPageProps) {
   const nowMs = useTrustedNow(initialNowMs);
-  const state = preview ?? getPageState(nowMs);
+  // The calendar window has closed, but the public page stays on the open offer
+  // so people can still buy at the existing Stripe price. ?preview=closed still
+  // shows the closed-window copy.
+  const calendarState = getPageState(nowMs);
+  const state = preview ?? (calendarState === "closed" ? "open" : calendarState);
   const [activeShot, setActiveShot] = useState<HotAndViralImage | null>(null);
   const featuredWins = FEATURED_WIN_SRCS.map((src) => winShots.find((shot) => shot.src === src)).filter(
     (shot): shot is HotAndViralImage => Boolean(shot),
