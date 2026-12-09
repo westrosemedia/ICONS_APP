@@ -347,6 +347,13 @@ export default function HotAndRichPage() {
               Cheryl, online coach
             </footer>
           </blockquote>
+          <img
+            src="/proof/priceless.webp"
+            alt="Client message that the advice was priceless"
+            width={1206}
+            height={1175}
+            className="mx-auto mb-12 block h-auto w-full max-w-md"
+          />
           <p className="text-lg text-[#3D3632]">
             Another client started with a brand-new account at zero followers. She&apos;s now
             sitting on consistent $10K months.

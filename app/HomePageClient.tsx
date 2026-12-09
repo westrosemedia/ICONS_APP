@@ -82,9 +82,11 @@ const work = [
 const testimonials = [
   { src: "/homepage/testimonials/01.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/02.webp", alt: "Client testimonial screenshot" },
+  { src: "/proof/blewup.webp", alt: "Client message that a reel blew up" },
   { src: "/homepage/testimonials/03.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/04.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/05.webp", alt: "Client testimonial screenshot" },
+  { src: "/proof/editing.webp", alt: "Client voice note about editing" },
   { src: "/homepage/testimonials/06.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/07.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/08.webp", alt: "Client testimonial screenshot" },
@@ -140,6 +142,13 @@ export default function HomePageClient() {
               </li>
             ))}
           </ul>
+          <img
+            src="/proof/shares.webp"
+            alt="Client message about shares and saves"
+            width={1051}
+            height={1024}
+            className="mx-auto mt-16 block h-auto w-full max-w-md"
+          />
         </div>
       </section>
 
@@ -290,7 +299,11 @@ export default function HomePageClient() {
           <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             {testimonials.map((shot) => (
               <li key={shot.src} className="bg-[#111315]">
-                <SiteImage src={shot.src} alt={shot.alt} className="h-auto w-full" />
+                {shot.src.startsWith("/proof/") ? (
+                  <img src={shot.src} alt={shot.alt} className="block h-auto w-full" />
+                ) : (
+                  <SiteImage src={shot.src} alt={shot.alt} className="h-auto w-full" />
+                )}
               </li>
             ))}
           </ul>

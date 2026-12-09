@@ -127,6 +127,14 @@ export default function AboutPage() {
       </section>
 
       <img
+        src="/proof/yahoo.webp"
+        alt="Client message about a Yahoo story"
+        width={1206}
+        height={1384}
+        className="mx-auto block h-auto w-full max-w-md"
+      />
+
+      <img
         src="/about/about-skate.webp"
         alt="Stephanie Rose and her wife on skateboards"
         width={1600}
@@ -177,6 +185,14 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <img
+        src="/proof/speaker.webp"
+        alt="Client voice note about becoming a speaker"
+        width={1206}
+        height={1639}
+        className="mx-auto block h-auto w-full max-w-md"
+      />
 
       <img
         src="/about/about-wedding.webp"
