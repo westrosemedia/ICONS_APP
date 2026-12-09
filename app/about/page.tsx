@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import SiteImage from "@/components/SiteImage";
 import {
   FOUNDER_NAME,
   FOUNDER_ONE_LINE,
@@ -94,19 +93,6 @@ export const metadata: Metadata = {
   },
 };
 
-function AboutClip({ src, label }: { src: string; label: string }) {
-  return (
-    <video
-      className="aspect-[9/16] w-full bg-black object-cover md:aspect-video"
-      src={src}
-      controls
-      playsInline
-      preload="metadata"
-      aria-label={label}
-    />
-  );
-}
-
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
@@ -129,40 +115,16 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <SiteImage
-              src="/about/chair.webp"
-              alt="Stephanie Rose seated in a black chair"
-              className="aspect-[3/2] w-full object-cover object-center md:sticky md:top-24"
-            />
+            <div className="aspect-[3/2] w-full md:sticky md:top-24" aria-hidden="true" />
           </div>
         </div>
       </section>
 
-      <SiteImage
-        src="/about/cactus.webp"
-        alt="Stephanie Rose and another woman beside a cactus"
-        className="aspect-[3/2] w-full object-cover object-center"
-      />
+      <div className="aspect-[3/2] w-full" aria-hidden="true" />
       <div className="mx-auto grid max-w-5xl md:grid-cols-2">
-        <SiteImage
-          src="/about/tree.webp"
-          alt="Stephanie Rose and another woman standing under a tree"
-          className="aspect-[2/3] w-full object-cover object-center"
-        />
-        <SiteImage
-          src="/about/wall.webp"
-          alt="Stephanie Rose and another woman looking at prints on a wall"
-          className="aspect-[2/3] w-full object-cover object-center"
-        />
+        <div className="aspect-[2/3] w-full" aria-hidden="true" />
+        <div className="aspect-[2/3] w-full" aria-hidden="true" />
       </div>
-
-      <section className="bg-black">
-        <div className="mx-auto grid max-w-6xl gap-px bg-black md:grid-cols-3">
-          <AboutClip src="/about/jackie.mp4" label="Jackie in the studio" />
-          <AboutClip src="/about/drone.mp4" label="Two adults beside a red car" />
-          <AboutClip src="/about/november.mp4" label="An empty studio bench" />
-        </div>
-      </section>
 
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
