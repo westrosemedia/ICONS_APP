@@ -144,8 +144,18 @@ export const workClients: WorkClient[] = [
         poster: "/homepage/monique-reel-poster.webp",
         label: "Monique reel",
       },
+      {
+        src: "/the-work/monique-show.mp4",
+        poster: "/the-work/monique-show-poster.webp",
+        label: "Monique reel",
+      },
     ],
-    photos: [],
+    photos: [
+      { src: "/the-work/monique-cabinet.webp", alt: "Monique" },
+      { src: "/the-work/monique-mantel.webp", alt: "Monique" },
+      { src: "/the-work/monique-shoe.webp", alt: "Monique" },
+      { src: "/the-work/monique-chair.webp", alt: "Monique" },
+    ],
   },
   {
     name: "Aditi Loveridge",
