@@ -1,33 +1,41 @@
 import type { Metadata } from "next";
-import SiteImage from "@/components/SiteImage";
+import TheWorkShowcase from "@/components/the-work/TheWorkShowcase";
+import { workClients } from "@/lib/theWork";
+
+const title = "The Work | Viral Reels and Brand Photography | West Rose Media";
+const description =
+  "Viral reels and brand photography for women founders across Canada and the US, including event planners, podcasters, designers and activists.";
 
 export const metadata: Metadata = {
-  title: "The Work | West Rose Media",
-  description: "Photographs from West Rose Media.",
+  title,
+  description,
   alternates: { canonical: "/the-work" },
+  openGraph: {
+    title,
+    description,
+    url: "https://westrosemedia.com/the-work",
+  },
 };
 
-const photos = [
-  { src: "/agency/_VWR0367.webp", alt: "Jen, event planner" },
-  { src: "/agency/_VWR0418.webp", alt: "Jen, event planner" },
-  { src: "/agency/_VWR0426.webp", alt: "Jen, event planner" },
-  { src: "/agency/_VWR5828.webp", alt: "Event photograph" },
-  { src: "/agency/_VWR5907.webp", alt: "Jen, event planner" },
-  { src: "/agency/_VWR6646.webp", alt: "Jackie event" },
-  { src: "/agency/_VWR8910.webp", alt: "Jackie event" },
-];
+const gallery = {
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  name: "The work",
+  url: "https://westrosemedia.com/the-work",
+  associatedMedia: workClients.map((client) => ({
+    "@type": "ImageObject",
+    name: client.name,
+    ...(client.photos[0]
+      ? { contentUrl: `https://westrosemedia.com${client.photos[0].src}` }
+      : {}),
+  })),
+};
 
 export default function TheWorkPage() {
   return (
-    <div className="bg-[#020405] text-[#F4F4F4]">
-      <h1 className="sr-only">The work</h1>
-      <section className="mx-auto grid max-w-[1440px] gap-3 px-3 py-3 sm:grid-cols-2 lg:grid-cols-3">
-        {photos.map((photo) => (
-          <figure key={photo.src} className="bg-[#111315]">
-            <SiteImage src={photo.src} alt={photo.alt} className="h-auto w-full" />
-          </figure>
-        ))}
-      </section>
-    </div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gallery) }} />
+      <TheWorkShowcase />
+    </>
   );
 }
