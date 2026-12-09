@@ -115,7 +115,13 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="aspect-[3/2] w-full md:sticky md:top-24" aria-hidden="true" />
+            <img
+              src="/about/about-wedding.webp"
+              alt="Stephanie Rose and her wife on their wedding day"
+              width={1067}
+              height={1600}
+              className="h-auto w-full md:sticky md:top-24"
+            />
           </div>
         </div>
       </section>
