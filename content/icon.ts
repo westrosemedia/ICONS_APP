@@ -2,7 +2,7 @@ export const iconCopy = {
   heroTitle: "ICON Brand Partnership",
   heroSubtitle: "Your vision stays alive without you chasing it.",
   intro:
-    "You built something real. Clients trust you. Referrals roll in. Your content is good, but it takes too much of your time and still is not matching the level of rooms and revenue you are ready for. Leaders scale faster when their content works harder than they do.",
+    "Your clients rave about you. Your referrals prove it. Clients trust you. Referrals roll in. Your content is good, but it takes too much of your time and still is not matching the level of rooms and revenue you are ready for. Leaders scale faster when their content works harder than they do.",
   bigPromise:
     "ICON turns your brand into a signal. Clear. Confident. Everywhere your clients look. We plan, film, write, edit, schedule, and measure so your presence matches your level. You stay in your lane. We run the machine.",
   bulletsTitle: "What you get",
