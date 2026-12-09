@@ -22,6 +22,16 @@ export const workClients: WorkClient[] = [
         poster: "/homepage/jen-hangar-poster.webp",
         label: "Jen reel",
       },
+      {
+        src: "/the-work/jen-gala.mp4",
+        poster: "/the-work/jen-gala-poster.webp",
+        label: "Jen gala reel",
+      },
+      {
+        src: "/the-work/jen-r3.mp4",
+        poster: "/the-work/jen-r3-poster.webp",
+        label: "Jen reel",
+      },
     ],
     photos: [
       { src: "/agency/_VWR0367.webp", alt: "Jen, event planner" },
@@ -29,13 +39,26 @@ export const workClients: WorkClient[] = [
       { src: "/agency/_VWR0426.webp", alt: "Jen, event planner" },
       { src: "/agency/_VWR5907.webp", alt: "Jen, event planner" },
       { src: "/agency/_VWR0384-2.webp", alt: "Jen, event planner" },
+      { src: "/the-work/jen-lobby.webp", alt: "Jen, event planner" },
+      { src: "/the-work/jen-bridge.webp", alt: "Jen, event planner" },
     ],
   },
   {
     name: "Cammy",
     instagram: [{ handle: "@cammy.de.speaks", href: "https://www.instagram.com/cammy.de.speaks/" }],
     result: "One reel. 1.4 million views.",
-    videos: [],
+    videos: [
+      {
+        src: "/the-work/cammy-broll-03.mp4",
+        poster: "/the-work/cammy-broll-03-poster.webp",
+        label: "Cammy reel",
+      },
+      {
+        src: "/the-work/cammy-broll-04.mp4",
+        poster: "/the-work/cammy-broll-04-poster.webp",
+        label: "Cammy reel",
+      },
+    ],
     photos: [
       { src: "/hot-and-viral/cammy-before-grid.webp", alt: "Cammy reel" },
       { src: "/hot-and-viral/cammy-after-1-4m.webp", alt: "Cammy insights" },
@@ -43,6 +66,11 @@ export const workClients: WorkClient[] = [
       { src: "/hot-and-viral/cammy-reel-157k.webp", alt: "Cammy reel" },
       { src: "/hot-and-viral/cammy-reel-68k.webp", alt: "Cammy reel" },
       { src: "/hot-and-viral/cammy-90-days.webp", alt: "Cammy insights" },
+      { src: "/the-work/cammy-stairs.webp", alt: "Cammy" },
+      { src: "/the-work/cammy-skyline.webp", alt: "Cammy" },
+      { src: "/the-work/cammy-ivy.webp", alt: "Cammy" },
+      { src: "/the-work/cammy-hall.webp", alt: "Cammy" },
+      { src: "/the-work/cammy-chair.webp", alt: "Cammy" },
     ],
   },
   {
@@ -55,20 +83,55 @@ export const workClients: WorkClient[] = [
         poster: "/homepage/jackie-reel-poster.webp",
         label: "Jackie reel",
       },
+      {
+        src: "/the-work/jackie-clip-08.mp4",
+        poster: "/the-work/jackie-clip-08-poster.webp",
+        label: "Jackie reel",
+      },
+      {
+        src: "/the-work/jackie-clip-01.mp4",
+        poster: "/the-work/jackie-clip-01-poster.webp",
+        label: "Jackie reel",
+      },
+      {
+        src: "/the-work/jackie-wwwl.mp4",
+        poster: "/the-work/jackie-wwwl-poster.webp",
+        label: "Jackie reel",
+      },
     ],
     photos: [
       { src: "/agency/_VWR6646.webp", alt: "Jackie event" },
       { src: "/agency/_VWR8910.webp", alt: "Jackie event" },
+      { src: "/the-work/jackie-chair.webp", alt: "Jackie" },
+      { src: "/the-work/jackie-pool.webp", alt: "Jackie" },
+      { src: "/the-work/jackie-pair.webp", alt: "Jackie" },
+      { src: "/the-work/jackie-sofa.webp", alt: "Jackie" },
     ],
   },
   {
     name: "Erin",
     instagram: [{ handle: "@tap.into.sunshine", href: "https://www.instagram.com/tap.into.sunshine/" }],
     result: "Tapping for kids. One reel. 94,337 views.",
-    videos: [],
+    videos: [
+      {
+        src: "/the-work/erin-chair-reel.mp4",
+        poster: "/the-work/erin-chair-reel-poster.webp",
+        label: "Erin reel",
+      },
+      {
+        src: "/the-work/erin-broll.mp4",
+        poster: "/the-work/erin-broll-poster.webp",
+        label: "Erin reel",
+      },
+    ],
     photos: [
       { src: "/hot-and-viral/erin-summary.webp", alt: "Erin brand content" },
       { src: "/hot-and-viral/erin-profile.webp", alt: "Erin brand content" },
+      { src: "/the-work/erin-kitchen.webp", alt: "Erin" },
+      { src: "/the-work/erin-balcony.webp", alt: "Erin" },
+      { src: "/the-work/erin-side.webp", alt: "Erin" },
+      { src: "/the-work/erin-rail.webp", alt: "Erin" },
+      { src: "/the-work/erin-chair.webp", alt: "Erin" },
     ],
   },
   {
