@@ -293,7 +293,7 @@ export default function HomePageClient() {
       <section className={sectionPad}>
         <div className={column}>
           <p className={eyebrow}>How it works</p>
-          <h2 className={heading}>Four steps, every month.</h2>
+          <h2 className={heading}>Four steps.</h2>
           <ol className="mt-10 grid gap-8 md:grid-cols-4">
             {steps.map((step) => (
               <li key={step.num}>
