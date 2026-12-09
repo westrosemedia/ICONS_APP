@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { Bleed, Split } from "@/components/editorial/Frames";
+import { bodyClass, headlineClass } from "@/lib/theme";
 import {
   FOUNDER_NAME,
   FOUNDER_ONE_LINE,
@@ -93,32 +95,23 @@ export const metadata: Metadata = {
   },
 };
 
+const inkHeadline =
+  "font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#141414]";
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
-      <section className="relative py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 text-black leading-tight">
-            <span className="text-orange-500" style={{ color: "#ff914d" }}>
-              {FOUNDER_NAME}
-            </span>
-          </h1>
-          <p className="text-xl text-gray-600 leading-relaxed">{FOUNDER_ONE_LINE}</p>
-        </div>
-      </section>
+      <Bleed src="/about/about-main.webp" alt="Stephanie Rose with her family" position="center 30%">
+        <h1 className={headlineClass}>
+          <span style={{ color: "#ff914d" }}>{FOUNDER_NAME}</span>
+        </h1>
+        <p className={`${bodyClass} mt-6 text-[#F4F4F4]`}>{FOUNDER_ONE_LINE}</p>
+      </Bleed>
 
-      <img
-        src="/about/about-main.webp"
-        alt="Stephanie Rose with her family"
-        width={682}
-        height={1024}
-        className="block h-auto w-full"
-      />
-
-      <section className="py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold text-black">My Story</h2>
-          <div className="mt-8 space-y-6 text-lg text-gray-700 leading-relaxed">
+      <section className="on-light flex min-h-[80vh] w-full items-center bg-white px-6 py-[120px]">
+        <div className="mx-auto w-full max-w-[680px] text-center">
+          <h2 className={inkHeadline}>My Story</h2>
+          <div className="mt-8 space-y-6 text-left text-[20px] font-light leading-[1.6] text-[#141414]">
             {storyParagraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
@@ -126,110 +119,75 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <img
-        src="/proof/yahoo.webp"
-        alt="Client message about a Yahoo story"
-        width={1206}
-        height={1384}
-        className="mx-auto block h-auto w-full max-w-md"
-      />
+      <Split src="/proof/yahoo.webp" alt="Client message about a Yahoo story" fit="contain" photo="left" panel="light">
+        <h2 className={inkHeadline}>Your story is really powerful.</h2>
+      </Split>
 
-      <img
-        src="/about/about-skate.webp"
-        alt="Stephanie Rose and her wife on skateboards"
-        width={1600}
-        height={1067}
-        className="block h-auto w-full"
-      />
-
-      <section className="py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-black">What I do now</h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {offerings.map((offering) => (
-              <div key={offering.title} className="text-center p-8 bg-white border border-gray-200 rounded-2xl">
-                <h3 className="text-2xl font-bold mb-4 text-black">{offering.title}</h3>
-                <p className="text-gray-600 mb-6">{offering.description}</p>
-                <Link href={offering.href} className="text-black underline underline-offset-4 font-medium">
-                  {offering.linkLabel}
-                </Link>
-              </div>
-            ))}
-          </div>
-
+      <section className="grid min-h-[80vh] w-full grid-cols-1 md:grid-cols-2">
+        <div className="relative min-h-[70vh] md:min-h-full">
+          <img
+            src="/about/about-skate.webp"
+            alt="Stephanie Rose and her wife on skateboards"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: "center center" }}
+          />
         </div>
-      </section>
-
-      <img
-        src="/about/about-stage.webp"
-        alt="Stephanie Rose speaking on stage"
-        width={681}
-        height={1024}
-        className="block h-auto w-full"
-      />
-
-      <section className="py-20 px-4 bg-black text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-12">My Philosophy</h2>
-
-          <div className="space-y-8 text-lg text-white/90 leading-relaxed">
-            <p>
-              When a founder’s online presence matches their real capability, the market responds faster. Better leads.
-              Better opportunities. Cleaner sales conversations.
-            </p>
-            <p>
-              West Rose Media is built for people who want to move. Clear direction, decisive execution, and content that
-              looks like leadership.
-            </p>
+        <div className="on-light flex items-center bg-white px-6 py-[120px] md:px-12">
+          <div className="w-full">
+            <h2 className={`${inkHeadline} text-center`}>What I do now</h2>
+            <div className="mt-10 grid gap-8">
+              {offerings.map((offering) => (
+                <div key={offering.title} className="text-center">
+                  <h3 className="font-[family-name:var(--theme-font-display)] text-4xl text-[#141414]">{offering.title}</h3>
+                  <p className="mb-6 mt-4 text-[20px] font-light leading-[1.6] text-[#141414]">{offering.description}</p>
+                  <Link href={offering.href} className="font-medium text-[#141414] underline underline-offset-4">
+                    {offering.linkLabel}
+                  </Link>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <img
-        src="/proof/speaker.webp"
-        alt="Client voice note about becoming a speaker"
-        width={1206}
-        height={1639}
-        className="mx-auto block h-auto w-full max-w-md"
-      />
-
-      <img
-        src="/about/about-wedding.webp"
-        alt="Stephanie Rose and her wife on their wedding day"
-        width={1067}
-        height={1600}
-        className="block h-auto w-full"
-      />
-
-      <section className="py-20 px-4 bg-gray-50">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-black">Today</h2>
-          <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
-            <p>
-              West Rose Media is based in Calgary and works with clients across Canada, including Vancouver and Toronto.
-              The work is designed for established entrepreneurs, consultants, and event-led brands who want their
-              presence to match their level.
-            </p>
-            <p>
-              Clients leave with assets that create demand now, and a content system that keeps working long after the
-              shoot.
-            </p>
-          </div>
+      <Bleed src="/about/about-stage.webp" alt="Stephanie Rose speaking on stage" position="center 28%">
+        <h2 className={headlineClass}>My Philosophy</h2>
+        <div className={`${bodyClass} mt-8 space-y-8 text-[#F4F4F4]`}>
+          <p>
+            When a founder’s online presence matches their real capability, the market responds faster. Better leads.
+            Better opportunities. Cleaner sales conversations.
+          </p>
+          <p>
+            West Rose Media is built for people who want to move. Clear direction, decisive execution, and content that
+            looks like leadership.
+          </p>
         </div>
-      </section>
+      </Bleed>
 
-      <img
-        src="/about/about-grass.webp"
-        alt="Stephanie Rose lying in the grass"
-        width={1024}
-        height={768}
-        className="block h-auto w-full"
-      />
+      <Split src="/proof/speaker.webp" alt="Client voice note about becoming a speaker" fit="contain" photo="right">
+        <h2 className={headlineClass}>Now I&apos;m a speaker without words.</h2>
+      </Split>
 
-      <section className="py-20 px-4" aria-labelledby="about-faq-heading">
+      <Bleed src="/about/about-wedding.webp" alt="Stephanie Rose and her wife on their wedding day" position="center 55%">
+        <h2 className={headlineClass}>Today</h2>
+        <div className={`${bodyClass} mt-8 space-y-6 text-[#F4F4F4]`}>
+          <p>
+            West Rose Media is based in Calgary and works with clients across Canada, including Vancouver and Toronto.
+            The work is designed for established entrepreneurs, consultants, and event-led brands who want their
+            presence to match their level.
+          </p>
+          <p>
+            Clients leave with assets that create demand now, and a content system that keeps working long after the
+            shoot.
+          </p>
+        </div>
+      </Bleed>
+
+      <section className="grid min-h-[80vh] w-full grid-cols-1 md:grid-cols-2">
+        <div className="on-light flex items-center bg-white px-6 py-[120px] md:order-1 md:px-12">
+          <div className="mx-auto w-full max-w-[680px]">
         <div className="max-w-4xl mx-auto">
-          <h2 id="about-faq-heading" className="text-4xl md:text-5xl font-bold text-center mb-16 text-black">
+          <h2 id="about-faq-heading" className={`${inkHeadline} mb-16 text-center`}>
             FAQ
           </h2>
           <div className="space-y-4">
@@ -259,6 +217,16 @@ export default function AboutPage() {
               </details>
             ))}
           </div>
+        </div>
+        </div>
+        </div>
+        <div className="relative min-h-[70vh] md:order-2 md:min-h-full">
+          <img
+            src="/about/about-grass.webp"
+            alt="Stephanie Rose lying in the grass"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: "center center" }}
+          />
         </div>
       </section>
 

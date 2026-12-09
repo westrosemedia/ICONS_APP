@@ -215,11 +215,23 @@
   color: #ccccce;
 }
 
+.wrm {
+  --theme-bg: #020405;
+  --theme-text: #ccccce;
+  --theme-text-strong: #f4f4f4;
+  --theme-ink: #141414;
+  --theme-paper: #f4f1eb;
+  --theme-font-display: var(--font-wrm-display), "Times New Roman", serif;
+  --theme-font-sans: var(--font-dm-sans), sans-serif;
+  --theme-headline: clamp(2.75rem, 2.2rem + 3.2vw, 6rem);
+  --theme-overlay: rgb(2 4 5 / 0.5);
+}
+
 .wrm :where(h1, h2, h3, h4) {
-  font-family: var(--font-wrm-display), "Times New Roman", serif;
+  font-family: var(--theme-font-display);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  color: #f4f4f4;
+  letter-spacing: -0.015em;
+  color: var(--theme-text-strong);
 }
 
 /* Cream and paper pages keep dark type. Dark bands inside them stay light. */
@@ -263,8 +275,13 @@
   color: #3d3632;
 }
 
+.wrm .on-light.bg-white,
 .wrm .on-light .bg-white {
   background-color: #ffffff;
+}
+
+.wrm > main > .on-light > section {
+  min-height: 80vh;
 }
 
 .wrm .on-light .text-black {
