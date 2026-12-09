@@ -16,7 +16,7 @@ import {
   Share2,
 } from "lucide-react";
 import { CadenceLogo } from "@/components/cadence/CadenceLogo";
-import { CADENCE_APP, CADENCE_IMAGES } from "@/lib/cadence";
+import { CADENCE_APP, CADENCE_IMAGES, CADENCE_STARTING_MONTHLY_USD } from "@/lib/cadence";
 
 const CHARCOAL = "#141414";
 const DISPLAY =
@@ -201,7 +201,7 @@ const PRICING = [
     id: "entrepreneur",
     label: "Entrepreneur",
     popular: false,
-    monthlyUsd: 29,
+    monthlyUsd: CADENCE_STARTING_MONTHLY_USD,
     annualUsd: 290,
     saveUsd: 58,
     monthlyUrl: CADENCE_APP.register,

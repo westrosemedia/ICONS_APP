@@ -528,6 +528,7 @@ export default function HotAndViralPage({ preview, initialNowMs }: HotAndViralPa
 
   if (state === "closed") {
     return (
+      <div className="on-light">
       <div className="overflow-x-clip bg-white text-black" data-state="closed">
         {preview ? <PreviewNote state="closed" /> : null}
         <section className="container-elegant py-24 md:py-32">
@@ -541,6 +542,7 @@ export default function HotAndViralPage({ preview, initialNowMs }: HotAndViralPa
           </div>
         </section>
         {activeShot ? <ShotLightbox image={activeShot} onClose={() => setActiveShot(null)} /> : null}
+      </div>
       </div>
     );
   }
@@ -556,6 +558,7 @@ export default function HotAndViralPage({ preview, initialNowMs }: HotAndViralPa
   const erinPlates = [erin?.summary, erin?.profile].filter((plate): plate is HotAndViralImage => Boolean(plate));
 
   return (
+    <div className="on-light">
     <div className="overflow-x-clip bg-white text-black" data-state={state}>
       {preview ? <PreviewNote state={state} /> : null}
       <HeroFilm />
@@ -1069,6 +1072,7 @@ export default function HotAndViralPage({ preview, initialNowMs }: HotAndViralPa
       </div>
 
       {activeShot ? <ShotLightbox image={activeShot} onClose={() => setActiveShot(null)} /> : null}
+    </div>
     </div>
   );
 }

@@ -4,7 +4,6 @@ import type { NextRequest } from "next/server";
 const EXACT: Record<string, string> = {
   "/mastermind": "/",
   "/influence": "/",
-  "/hot-and-viral": "/",
   "/the-loaded-grid": "/",
   "/grow-like-you-mean-it": "/",
   "/courses/grow-like-you-mean-it": "/",
@@ -30,7 +29,6 @@ export const config = {
   matcher: [
     "/mastermind",
     "/influence",
-    "/hot-and-viral",
     "/the-loaded-grid",
     "/grow-like-you-mean-it",
     "/courses/grow-like-you-mean-it",

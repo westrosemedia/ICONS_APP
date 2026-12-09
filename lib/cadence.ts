@@ -1,5 +1,8 @@
 /** Cadence by West Rose Media: sales page URLs and assets */
 
+/** Entrepreneur monthly price on the Cadence sales page. */
+export const CADENCE_STARTING_MONTHLY_USD = 29;
+
 export const CADENCE_APP = {
   register: "https://app.westrosemedia.com/os/register",
   login: "https://app.westrosemedia.com/os/login",

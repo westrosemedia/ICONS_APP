@@ -1,5 +1,6 @@
 import { homePageFaqItems } from "@/data/homePageFaq";
 import InViewVideo from "@/components/InViewVideo";
+import ProgramCards from "@/components/ProgramCards";
 import SiteImage from "@/components/SiteImage";
 
 const BOOK_URL = "https://westrosemedia.sproutstudio.com/book/64f0d4124d2469.52916980";
@@ -348,6 +349,18 @@ export default function HomePageClient() {
             Book 1:1 Coaching
           </a>
           <SiteImage src="/about/roof-walk.webp" alt="Stephanie Rose walking across a rooftop with a briefcase" className="mx-auto mt-10 h-auto w-full max-w-md" />
+        </div>
+      </section>
+
+      <section className="border-t border-[#CCCCCE]/15 py-12 md:py-16">
+        <div className="mx-auto w-full max-w-5xl px-6">
+          <h2 className={heading}>Start now.</h2>
+          <div className="mt-8">
+            <ProgramCards size="strip" />
+          </div>
+          <a href="/programs" className="mt-8 inline-block text-[#F4F4F4] underline underline-offset-4">
+            See all programs
+          </a>
         </div>
       </section>
 
