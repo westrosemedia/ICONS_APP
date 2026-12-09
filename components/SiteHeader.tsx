@@ -8,6 +8,7 @@ const nav = [
   { href: "/the-work", label: "The Work" },
   { href: "/icon", label: "ICON" },
   { href: "/coaching", label: "1:1 Coaching" },
+  { href: "/programs", label: "Programs" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
