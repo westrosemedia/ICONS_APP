@@ -12,65 +12,31 @@ export type WorkClient = {
 
 export const workClients: WorkClient[] = [
   {
-    name: "Jen",
-    instagram: [{ handle: "@r3eventsyyc", href: "https://www.instagram.com/r3eventsyyc/" }],
+    name: "Nicole",
+    instagram: [
+      { handle: "@carverconcierge", href: "https://www.instagram.com/carverconcierge/" },
+      { handle: "@wellsupportedwoman", href: "https://www.instagram.com/wellsupportedwoman/" },
+    ],
     result:
-      "Event planner, R3 Events. She came to us wanting more bookings. She now has more revenue booked for Q1 2027 than she made in all of 2026.",
+      "Founder of Carver Concierge, taking the mental load off high-achieving women. We helped her launch The Well Supported Woman, which changes how women feel about getting support.",
     videos: [
       {
-        src: "/homepage/jen-hangar-reel.mp4",
-        poster: "/homepage/jen-hangar-poster.webp",
-        label: "Jen reel",
+        src: "/the-work/nicole-arizona.mp4",
+        poster: "/the-work/nicole-arizona-poster.webp",
+        label: "Nicole reel",
       },
       {
-        src: "/the-work/jen-gala.mp4",
-        poster: "/the-work/jen-gala-poster.webp",
-        label: "Jen gala reel",
-      },
-      {
-        src: "/the-work/jen-r3.mp4",
-        poster: "/the-work/jen-r3-poster.webp",
-        label: "Jen reel",
+        src: "/the-work/nicole-01.mp4",
+        poster: "/the-work/nicole-01-poster.webp",
+        label: "Nicole reel",
       },
     ],
     photos: [
-      { src: "/agency/_VWR0367.webp", alt: "Jen, event planner" },
-      { src: "/agency/_VWR0418.webp", alt: "Jen, event planner" },
-      { src: "/agency/_VWR0426.webp", alt: "Jen, event planner" },
-      { src: "/agency/_VWR5907.webp", alt: "Jen, event planner" },
-      { src: "/agency/_VWR0384-2.webp", alt: "Jen, event planner" },
-      { src: "/the-work/jen-lobby.webp", alt: "Jen, event planner" },
-      { src: "/the-work/jen-bridge.webp", alt: "Jen, event planner" },
-    ],
-  },
-  {
-    name: "Cammy",
-    instagram: [{ handle: "@cammy.de.speaks", href: "https://www.instagram.com/cammy.de.speaks/" }],
-    result: "One reel. 1.4 million views.",
-    videos: [
-      {
-        src: "/the-work/cammy-broll-03.mp4",
-        poster: "/the-work/cammy-broll-03-poster.webp",
-        label: "Cammy reel",
-      },
-      {
-        src: "/the-work/cammy-broll-04.mp4",
-        poster: "/the-work/cammy-broll-04-poster.webp",
-        label: "Cammy reel",
-      },
-    ],
-    photos: [
-      { src: "/hot-and-viral/cammy-before-grid.webp", alt: "Cammy reel" },
-      { src: "/hot-and-viral/cammy-after-1-4m.webp", alt: "Cammy insights" },
-      { src: "/hot-and-viral/cammy-reel-420k.webp", alt: "Cammy reel" },
-      { src: "/hot-and-viral/cammy-reel-157k.webp", alt: "Cammy reel" },
-      { src: "/hot-and-viral/cammy-reel-68k.webp", alt: "Cammy reel" },
-      { src: "/hot-and-viral/cammy-90-days.webp", alt: "Cammy insights" },
-      { src: "/the-work/cammy-stairs.webp", alt: "Cammy" },
-      { src: "/the-work/cammy-skyline.webp", alt: "Cammy" },
-      { src: "/the-work/cammy-ivy.webp", alt: "Cammy" },
-      { src: "/the-work/cammy-hall.webp", alt: "Cammy" },
-      { src: "/the-work/cammy-chair.webp", alt: "Cammy" },
+      { src: "/the-work/nicole-door.webp", alt: "Nicole" },
+      { src: "/the-work/nicole-hall.webp", alt: "Nicole" },
+      { src: "/the-work/nicole-lean.webp", alt: "Nicole" },
+      { src: "/the-work/nicole-table.webp", alt: "Nicole" },
+      { src: "/the-work/nicole-black.webp", alt: "Nicole" },
     ],
   },
   {
@@ -109,6 +75,115 @@ export const workClients: WorkClient[] = [
     ],
   },
   {
+    name: "Monique",
+    instagram: [{ handle: "@livebiggerwithmonique", href: "https://www.instagram.com/livebiggerwithmonique/" }],
+    result: "Host of Live Bigger with Monique. We took her podcast from an idea to a live show.",
+    videos: [
+      {
+        src: "/homepage/monique-reel.mp4",
+        poster: "/homepage/monique-reel-poster.webp",
+        label: "Monique reel",
+      },
+      {
+        src: "/the-work/monique-show.mp4",
+        poster: "/the-work/monique-show-poster.webp",
+        label: "Monique reel",
+      },
+    ],
+    photos: [
+      { src: "/the-work/monique-cabinet.webp", alt: "Monique" },
+      { src: "/the-work/monique-mantel.webp", alt: "Monique" },
+      { src: "/the-work/monique-shoe.webp", alt: "Monique" },
+      { src: "/the-work/monique-chair.webp", alt: "Monique" },
+    ],
+  },
+  {
+    name: "Cammy",
+    instagram: [{ handle: "@cammy.de.speaks", href: "https://www.instagram.com/cammy.de.speaks/" }],
+    result: "One reel. 1.4 million views.",
+    videos: [
+      {
+        src: "/the-work/cammy-broll-03.mp4",
+        poster: "/the-work/cammy-broll-03-poster.webp",
+        label: "Cammy reel",
+      },
+      {
+        src: "/the-work/cammy-broll-04.mp4",
+        poster: "/the-work/cammy-broll-04-poster.webp",
+        label: "Cammy reel",
+      },
+    ],
+    photos: [
+      { src: "/hot-and-viral/cammy-before-grid.webp", alt: "Cammy reel" },
+      { src: "/hot-and-viral/cammy-after-1-4m.webp", alt: "Cammy insights" },
+      { src: "/hot-and-viral/cammy-reel-420k.webp", alt: "Cammy reel" },
+      { src: "/hot-and-viral/cammy-reel-157k.webp", alt: "Cammy reel" },
+      { src: "/hot-and-viral/cammy-reel-68k.webp", alt: "Cammy reel" },
+      { src: "/hot-and-viral/cammy-90-days.webp", alt: "Cammy insights" },
+      { src: "/the-work/cammy-stairs.webp", alt: "Cammy" },
+      { src: "/the-work/cammy-skyline.webp", alt: "Cammy" },
+      { src: "/the-work/cammy-ivy.webp", alt: "Cammy" },
+      { src: "/the-work/cammy-hall.webp", alt: "Cammy" },
+      { src: "/the-work/cammy-chair.webp", alt: "Cammy" },
+    ],
+  },
+  {
+    name: "Liz Wilde",
+    instagram: [{ handle: "@socialbylizwilde", href: "https://www.instagram.com/socialbylizwilde/" }],
+    result: "Private strategist to viral creators. We shoot her brand photos and video.",
+    videos: [
+      {
+        src: "/the-work/liz-27.mp4",
+        poster: "/the-work/liz-27-poster.webp",
+        label: "Liz reel",
+      },
+      {
+        src: "/the-work/liz-17.mp4",
+        poster: "/the-work/liz-17-poster.webp",
+        label: "Liz reel",
+      },
+    ],
+    photos: [
+      { src: "/the-work/liz-window.webp", alt: "Liz Wilde" },
+      { src: "/the-work/liz-street.webp", alt: "Liz Wilde" },
+      { src: "/the-work/liz-bag.webp", alt: "Liz Wilde" },
+      { src: "/the-work/liz-laugh.webp", alt: "Liz Wilde" },
+      { src: "/the-work/liz-bottle.webp", alt: "Liz Wilde" },
+    ],
+  },
+  {
+    name: "Jen",
+    instagram: [{ handle: "@r3eventsyyc", href: "https://www.instagram.com/r3eventsyyc/" }],
+    result:
+      "Event planner, R3 Events. She came to us wanting more bookings. She now has more revenue booked for Q1 2027 than she made in all of 2026.",
+    videos: [
+      {
+        src: "/homepage/jen-hangar-reel.mp4",
+        poster: "/homepage/jen-hangar-poster.webp",
+        label: "Jen reel",
+      },
+      {
+        src: "/the-work/jen-gala.mp4",
+        poster: "/the-work/jen-gala-poster.webp",
+        label: "Jen gala reel",
+      },
+      {
+        src: "/the-work/jen-r3.mp4",
+        poster: "/the-work/jen-r3-poster.webp",
+        label: "Jen reel",
+      },
+    ],
+    photos: [
+      { src: "/agency/_VWR0367.webp", alt: "Jen, event planner" },
+      { src: "/agency/_VWR0418.webp", alt: "Jen, event planner" },
+      { src: "/agency/_VWR0426.webp", alt: "Jen, event planner" },
+      { src: "/agency/_VWR5907.webp", alt: "Jen, event planner" },
+      { src: "/agency/_VWR0384-2.webp", alt: "Jen, event planner" },
+      { src: "/the-work/jen-lobby.webp", alt: "Jen, event planner" },
+      { src: "/the-work/jen-bridge.webp", alt: "Jen, event planner" },
+    ],
+  },
+  {
     name: "Erin",
     instagram: [{ handle: "@tap.into.sunshine", href: "https://www.instagram.com/tap.into.sunshine/" }],
     result: "Tapping for kids. One reel. 94,337 views.",
@@ -135,57 +210,22 @@ export const workClients: WorkClient[] = [
     ],
   },
   {
-    name: "Monique",
-    instagram: [{ handle: "@livebiggerwithmonique", href: "https://www.instagram.com/livebiggerwithmonique/" }],
-    result: "Host of Live Bigger with Monique. We took her podcast from an idea to a live show.",
-    videos: [
-      {
-        src: "/homepage/monique-reel.mp4",
-        poster: "/homepage/monique-reel-poster.webp",
-        label: "Monique reel",
-      },
-      {
-        src: "/the-work/monique-show.mp4",
-        poster: "/the-work/monique-show-poster.webp",
-        label: "Monique reel",
-      },
-    ],
+    name: "Jolene",
+    instagram: [],
+    result: "Interior designer, Vancouver.",
+    videos: [],
     photos: [
-      { src: "/the-work/monique-cabinet.webp", alt: "Monique" },
-      { src: "/the-work/monique-mantel.webp", alt: "Monique" },
-      { src: "/the-work/monique-shoe.webp", alt: "Monique" },
-      { src: "/the-work/monique-chair.webp", alt: "Monique" },
+      { src: "/the-work/jolene-sofa.webp", alt: "Jolene" },
+      { src: "/the-work/jolene-stairs.webp", alt: "Jolene" },
+      { src: "/the-work/jolene-lounge.webp", alt: "Jolene" },
+      { src: "/the-work/jolene-samples.webp", alt: "Jolene" },
+      { src: "/the-work/jolene-chair.webp", alt: "Jolene" },
     ],
   },
   {
     name: "Aditi Loveridge",
     instagram: [{ handle: "@aditiloveridge", href: "https://www.instagram.com/aditiloveridge/" }],
     result: "Social activist, opening an in-person coffee shop and event space for LGBTQIA+ and BIPOC people.",
-    videos: [],
-    photos: [],
-  },
-  {
-    name: "Nicole",
-    instagram: [
-      { handle: "@carverconcierge", href: "https://www.instagram.com/carverconcierge/" },
-      { handle: "@wellsupportedwoman", href: "https://www.instagram.com/wellsupportedwoman/" },
-    ],
-    result:
-      "Founder of Carver Concierge, taking the mental load off high-achieving women. We helped her launch The Well Supported Woman, which changes how women feel about getting support.",
-    videos: [],
-    photos: [],
-  },
-  {
-    name: "Liz Wilde",
-    instagram: [{ handle: "@socialbylizwilde", href: "https://www.instagram.com/socialbylizwilde/" }],
-    result: "Private strategist to viral creators. We shoot her brand photos and video.",
-    videos: [],
-    photos: [],
-  },
-  {
-    name: "Jolene",
-    instagram: [],
-    result: "Interior designer, Vancouver.",
     videos: [],
     photos: [],
   },

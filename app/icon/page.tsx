@@ -48,6 +48,15 @@ export default function IconPage() {
           </ul>
         </div>
       </section>
+      <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-14">
+        <img
+          src="/bts-wall.webp"
+          alt="Prints from a West Rose Media shoot on the studio wall"
+          width={1024}
+          height={682}
+          className="block h-auto w-full"
+        />
+      </div>
       <section className="mx-auto w-full max-w-[1440px] px-6 py-16 lg:px-14">
         <h2 className="font-[family-name:var(--font-wrm-display)] text-5xl text-[#F4F4F4]">{iconCopy.howTitle}</h2>
         <ol className="mt-8 max-w-xl space-y-4">

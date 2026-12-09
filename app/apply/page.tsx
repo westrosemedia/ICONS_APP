@@ -41,6 +41,14 @@ export const metadata: Metadata = {
             </div>
           </div>
 
+          <img
+            src="/bts-screen.webp"
+            alt="A camera during a West Rose Media shoot"
+            width={682}
+            height={1024}
+            className="mx-auto mb-10 block h-auto w-full max-w-md"
+          />
+
           <div className="mb-10">
             <h2 className="text-2xl font-semibold mb-4">Location and logistics</h2>
             <div className="space-y-4 text-gray-700">
@@ -53,6 +61,14 @@ export const metadata: Metadata = {
               <p>You do not need to live in the same city to apply.</p>
             </div>
           </div>
+
+          <img
+            src="/bts-counter.webp"
+            alt="Stephanie Rose on set between shots"
+            width={683}
+            height={1024}
+            className="mx-auto mb-10 block h-auto w-full max-w-md"
+          />
 
           <div className="mb-10">
             <h2 className="text-2xl font-semibold mb-4">The application process</h2>

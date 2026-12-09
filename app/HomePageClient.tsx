@@ -273,6 +273,13 @@ export default function HomePageClient() {
               </li>
             ))}
           </ul>
+          <img
+            src="/bts-gimbal.webp"
+            alt="Stephanie Rose filming a client on set"
+            width={682}
+            height={1024}
+            className="mx-auto mt-16 block h-auto w-full max-w-md"
+          />
         </div>
       </section>
 
@@ -306,6 +313,13 @@ export default function HomePageClient() {
           <a href="/apply" className={`${solidButton} mt-10`}>
             Apply for ICON
           </a>
+          <img
+            src="/bts-hallway.webp"
+            alt="Stephanie Rose photographing a client"
+            width={683}
+            height={1024}
+            className="mx-auto mt-16 block h-auto w-full max-w-md"
+          />
         </div>
       </section>
 
