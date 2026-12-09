@@ -98,42 +98,41 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white">
       <section className="relative py-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-start">
-            <div>
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 text-black leading-tight">
-                <span className="text-orange-500" style={{ color: "#ff914d" }}>
-                  {FOUNDER_NAME}
-                </span>
-              </h1>
-              <p className="text-xl text-gray-600 leading-relaxed">{FOUNDER_ONE_LINE}</p>
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 text-black leading-tight">
+            <span className="text-orange-500" style={{ color: "#ff914d" }}>
+              {FOUNDER_NAME}
+            </span>
+          </h1>
+          <p className="text-xl text-gray-600 leading-relaxed">{FOUNDER_ONE_LINE}</p>
+        </div>
+      </section>
 
-              <h2 className="mt-12 text-4xl font-bold text-black">My Story</h2>
-              <div className="mt-8 space-y-6 text-lg text-gray-700 leading-relaxed">
-                {storyParagraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
+      <img
+        src="/about/about-main.webp"
+        alt="Stephanie Rose with her family"
+        width={682}
+        height={1024}
+        className="block h-auto w-full"
+      />
 
-            <div className="space-y-10">
-              <img
-                src="/about/about-main.webp"
-                alt="Stephanie Rose with her family"
-                width={682}
-                height={1024}
-                className="h-auto w-full"
-              />
-              <img
-                src="/about/about-wedding.webp"
-                alt="Stephanie Rose and her wife on their wedding day"
-                width={1067}
-                height={1600}
-                className="h-auto w-full"
-              />
-            </div>
+      <section className="py-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold text-black">My Story</h2>
+          <div className="mt-8 space-y-6 text-lg text-gray-700 leading-relaxed">
+            {storyParagraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            ))}
           </div>
         </div>
       </section>
+
+      <img
+        src="/about/about-skate.webp"
+        alt="Stephanie Rose and her wife on skateboards"
+        width={1600}
+        height={1067}
+        className="block h-auto w-full"
+      />
 
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
@@ -154,6 +153,14 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <img
+        src="/about/about-stage.webp"
+        alt="Stephanie Rose speaking on stage"
+        width={681}
+        height={1024}
+        className="block h-auto w-full"
+      />
+
       <section className="py-20 px-4 bg-black text-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-12">My Philosophy</h2>
@@ -171,6 +178,14 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <img
+        src="/about/about-wedding.webp"
+        alt="Stephanie Rose and her wife on their wedding day"
+        width={1067}
+        height={1600}
+        className="block h-auto w-full"
+      />
+
       <section className="py-20 px-4 bg-gray-50">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-8 text-black">Today</h2>
@@ -187,6 +202,14 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <img
+        src="/about/about-grass.webp"
+        alt="Stephanie Rose lying in the grass"
+        width={1024}
+        height={768}
+        className="block h-auto w-full"
+      />
 
       <section className="py-20 px-4" aria-labelledby="about-faq-heading">
         <div className="max-w-4xl mx-auto">
