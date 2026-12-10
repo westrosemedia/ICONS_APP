@@ -13,7 +13,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   return (
     <div className={`wrm min-h-screen bg-[#020405] ${clearMobileOfferBar ? "pb-28 md:pb-0" : ""}`}>
       {!hideGlobalHeader && <SiteHeader />}
-      <main className={hideGlobalHeader || pathname === "/" || pathname === "/about" || pathname === "/icon" || pathname === "/hot-and-rich" || pathname === "/hot-and-viral" ? "w-full" : "w-full pt-[72px]"}>
+      <main className={hideGlobalHeader || pathname === "/" || pathname === "/about" || pathname === "/icon" || pathname === "/hot-and-rich" || pathname === "/hot-and-viral" || pathname === "/wwwl" ? "w-full" : "w-full pt-[72px]"}>
         {children}
       </main>
       <SiteFooter />

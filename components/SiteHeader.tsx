@@ -2,13 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const programs = [
+  { href: "/hot-and-viral", label: "Hot & Viral" },
+  { href: "/hot-and-rich", label: "Hot & Rich Mastermind" },
+  { href: "/cadence", label: "Cadence" },
+  { href: "/wwwl", label: "Wildly Wealthy Woman LIVE" },
+  { href: "/programs", label: "All programs" },
+] as const;
 
 const nav = [
   { href: "/the-work", label: "The Work" },
   { href: "/icon", label: "ICON" },
   { href: "/coaching", label: "1:1 Coaching" },
-  { href: "/programs", label: "Programs" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -20,9 +27,13 @@ export default function SiteHeader() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+  const [programsOpen, setProgramsOpen] = useState(false);
+  const programsRef = useRef<HTMLDivElement>(null);
+  const mobileProgramsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setOpen(false);
+    setProgramsOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -39,6 +50,16 @@ export default function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    function onPointer(event: MouseEvent) {
+      const target = event.target as Node;
+      if (programsRef.current?.contains(target) || mobileProgramsRef.current?.contains(target)) return;
+      setProgramsOpen(false);
+    }
+    document.addEventListener("mousedown", onPointer);
+    return () => document.removeEventListener("mousedown", onPointer);
+  }, []);
+
   return (
     <header className={`fixed inset-x-0 top-0 z-50 ${solid || open ? "bg-[#020405]" : "bg-transparent"}`}>
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-14">
@@ -50,7 +71,43 @@ export default function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
-          {nav.map((item) => (
+          <Link href="/the-work" className={linkClass}>
+            The Work
+          </Link>
+          <Link href="/icon" className={linkClass}>
+            ICON
+          </Link>
+          <Link href="/coaching" className={linkClass}>
+            1:1 Coaching
+          </Link>
+          <div className="relative" ref={programsRef}>
+            <button
+              type="button"
+              className={linkClass}
+              aria-expanded={programsOpen}
+              aria-controls="programs-menu"
+              onClick={() => setProgramsOpen((value) => !value)}
+            >
+              Programs
+            </button>
+            {programsOpen ? (
+              <div
+                id="programs-menu"
+                className="absolute left-0 top-full z-50 mt-3 w-[280px] border border-[#CCCCCE]/20 bg-[#020405] py-2"
+              >
+                {programs.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block px-4 py-3 text-[12px] font-medium uppercase tracking-[0.16em] text-[#CCCCCE] hover:text-[#F4F4F4]"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          {nav.slice(3).map((item) => (
             <Link key={item.href} href={item.href} className={linkClass}>
               {item.label}
             </Link>
@@ -77,15 +134,59 @@ export default function SiteHeader() {
       {open ? (
         <div id="site-menu" className="fixed inset-0 top-[65px] z-40 overflow-y-auto bg-[#020405] xl:hidden">
           <nav className="flex flex-col px-6 py-8" aria-label="Mobile">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+            <Link
+              href="/the-work"
+              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+            >
+              The Work
+            </Link>
+            <Link
+              href="/icon"
+              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+            >
+              ICON
+            </Link>
+            <Link
+              href="/coaching"
+              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+            >
+              1:1 Coaching
+            </Link>
+            <div className="border-b border-[#CCCCCE]/15" ref={mobileProgramsRef}>
+              <button
+                type="button"
+                className="w-full py-4 text-left font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+                aria-expanded={programsOpen}
+                onClick={() => setProgramsOpen((value) => !value)}
               >
-                {item.label}
-              </Link>
-            ))}
+                Programs
+              </button>
+              {programsOpen ? (
+                <div className="flex flex-col pb-4">
+                  {programs.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="py-2 pl-1 text-[18px] font-light leading-snug text-[#CCCCCE]"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+            <Link
+              href="/about"
+              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+            >
+              About
+            </Link>
+            <Link
+              href="/contact"
+              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+            >
+              Contact
+            </Link>
             <Link
               href="/apply"
               className="mt-8 inline-flex w-fit items-center justify-center bg-[#F4F4F4] px-6 py-4 text-[11px] font-medium uppercase tracking-[0.18em] text-[#020405]"
