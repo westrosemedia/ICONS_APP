@@ -63,25 +63,11 @@ const questions = [
   },
 ];
 
-function TicketLink({ className }: { className?: string }) {
-  return (
-    <a
-      href={WILDLY_WEALTHY_LIVE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-    >
-      Ticket to Wildly Wealthy Woman Live
-    </a>
-  );
-}
+const TICKER_LINE =
+  "Ticket to Wildly Wealthy Woman LIVE included with your mastermind purchase.";
 
 function RunningTicker() {
-  const phrases = [
-    `Only ${SPOTS_LEFT} spots left`,
-    `Ticket included before ${TICKET_CUTOFF}`,
-    `Not included after ${TICKET_CUTOFF}`,
-  ];
+  const repeats = [0, 1, 2, 3, 4, 5];
 
   return (
     <div className="sticky top-[73px] z-30 bg-[#1C1917] text-[#FAF7F2] border-b border-[#C9B99A]/40">
@@ -89,41 +75,20 @@ function RunningTicker() {
         <div className="flex w-max animate-marquee whitespace-nowrap py-3 hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex items-center" aria-hidden={copy === 1}>
-              {phrases.map((phrase) => (
+              {repeats.map((n) => (
                 <span
-                  key={`${copy}-${phrase}`}
-                  className="mx-5 md:mx-8 text-[11px] md:text-xs tracking-[0.22em] uppercase"
+                  key={`${copy}-${n}`}
+                  className="mx-5 md:mx-8 text-[11px] md:text-xs tracking-[0.08em]"
                 >
-                  {phrase}
-                  <span className="ml-5 md:ml-8 text-[#C9B99A]" aria-hidden>
-                    ·
-                  </span>
+                  {TICKER_LINE}
                 </span>
               ))}
-              <span className="mx-5 md:mx-8 text-[11px] md:text-xs tracking-[0.22em] uppercase">
-                {copy === 0 ? (
-                  <TicketLink className="underline underline-offset-4 hover:text-[#C9B99A]" />
-                ) : (
-                  <a
-                    href={WILDLY_WEALTHY_LIVE_URL}
-                    tabIndex={-1}
-                    className="underline underline-offset-4"
-                  >
-                    Ticket to Wildly Wealthy Woman Live
-                  </a>
-                )}
-                <span className="ml-5 md:ml-8 text-[#C9B99A]" aria-hidden>
-                  ·
-                </span>
-              </span>
             </div>
           ))}
         </div>
       </div>
       <p className="hidden motion-reduce:block px-4 py-3 text-center text-sm tracking-wide">
-        Only {SPOTS_LEFT} spots left. Ticket included before {TICKET_CUTOFF}. Not included
-        after {TICKET_CUTOFF}.{" "}
-        <TicketLink className="underline underline-offset-4 hover:text-[#C9B99A]" />.
+        {TICKER_LINE}
       </p>
     </div>
   );
