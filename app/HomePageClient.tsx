@@ -49,6 +49,13 @@ const steps = [
 const work = [
   { name: "Cammy", src: "/homepage/cammy-insights.webp", alt: "Cammy insights" },
   {
+    name: "Studio",
+    src: "/homepage/studio-rack-reel.mp4",
+    poster: "/homepage/studio-rack-reel-poster.webp",
+    alt: "A woman in a long black leather coat beside a clothing rack",
+    video: true,
+  },
+  {
     name: "Jackie",
     src: "/homepage/jackie-reel.mp4",
     poster: "/homepage/jackie-reel-poster.webp",
@@ -63,6 +70,13 @@ const work = [
     video: true,
   },
   { name: "Erin", src: "/hot-and-viral/erin-after.webp", alt: "Erin brand content" },
+  {
+    name: "Rooftop",
+    src: "/homepage/rooftop-reel.mp4",
+    poster: "/homepage/rooftop-reel-poster.webp",
+    alt: "A woman walking across a rooftop in a black top and wide-leg pants",
+    video: true,
+  },
   {
     name: "Monique",
     src: "/homepage/monique-reel.mp4",
