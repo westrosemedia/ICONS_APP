@@ -73,6 +73,8 @@ const work = [
     phone: true,
   },
   { name: "Erin", src: "/hot-and-viral/erin-after.webp", alt: "Erin brand content" },
+  { src: "/the-work/aditi-vwr2848.webp", alt: "Aditi in a pink blazer at a marble counter" },
+  { src: "/the-work/aditi-vwr3658.webp", alt: "Aditi in an olive jacket on a sidewalk" },
   {
     name: "Rooftop",
     src: "/homepage/rooftop-reel.mp4",

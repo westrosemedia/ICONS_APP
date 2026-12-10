@@ -79,7 +79,15 @@ export const workClients: WorkClient[] = [
     instagram: [{ handle: "@aditiloveridge", href: "https://www.instagram.com/aditiloveridge/" }],
     result: "Social activist, opening an in-person coffee shop and event space for LGBTQIA+ and BIPOC people.",
     videos: [],
-    photos: [],
+    photos: [
+      { src: "/the-work/aditi-vwr2848.webp", alt: "Aditi" },
+      { src: "/the-work/aditi-vwr3033.webp", alt: "Aditi" },
+      { src: "/the-work/aditi-vwr3438.webp", alt: "Aditi" },
+      { src: "/the-work/aditi-vwr3531.webp", alt: "Aditi" },
+      { src: "/the-work/aditi-vwr3658.webp", alt: "Aditi" },
+      { src: "/the-work/aditi-vwr3781.webp", alt: "Aditi" },
+      { src: "/the-work/aditi-vwr3803.webp", alt: "Aditi" },
+    ],
   },
   {
     name: "Monique",
