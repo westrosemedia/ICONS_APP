@@ -75,6 +75,13 @@ export const workClients: WorkClient[] = [
     ],
   },
   {
+    name: "Aditi Loveridge",
+    instagram: [{ handle: "@aditiloveridge", href: "https://www.instagram.com/aditiloveridge/" }],
+    result: "Social activist, opening an in-person coffee shop and event space for LGBTQIA+ and BIPOC people.",
+    videos: [],
+    photos: [],
+  },
+  {
     name: "Monique",
     instagram: [{ handle: "@livebiggerwithmonique", href: "https://www.instagram.com/livebiggerwithmonique/" }],
     result: "Host of Live Bigger with Monique. We took her podcast from an idea to a live show.",
@@ -209,12 +216,5 @@ export const workClients: WorkClient[] = [
       { src: "/the-work/jolene-samples.webp", alt: "Jolene" },
       { src: "/the-work/jolene-chair.webp", alt: "Jolene" },
     ],
-  },
-  {
-    name: "Aditi Loveridge",
-    instagram: [{ handle: "@aditiloveridge", href: "https://www.instagram.com/aditiloveridge/" }],
-    result: "Social activist, opening an in-person coffee shop and event space for LGBTQIA+ and BIPOC people.",
-    videos: [],
-    photos: [],
   },
 ];
