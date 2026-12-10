@@ -27,12 +27,12 @@ export const homePageFaqItems = [
   {
     question: "What is 1:1 coaching with Stephanie Rose?",
     answer:
-      "Stephanie looks at your account, tells you exactly what to fix, and builds your content and launch plan with you. Book a single 1:1 call for $350 CAD, Strategy Sessions at $1,500 CAD a month, or On Call at $2,500 CAD a month.",
+      "Stephanie looks at your account, tells you exactly what to fix, and builds your content and launch plan with you. Book a single 1:1 call, Strategy Sessions, or On Call.",
   },
   {
     question: "How much does it cost to work with West Rose Media?",
     answer:
-      "ICON Brand Partnership starts at $3,500 CAD per month on a six or twelve month commitment. 1:1 coaching starts at $350 CAD for a single call, with Strategy Sessions at $1,500 CAD a month and On Call at $2,500 CAD a month.",
+      "ICON Brand Partnership starts at $3,500 CAD per month on a six or twelve month commitment.",
   },
   {
     question: "How is this different from hiring a PR firm?",

@@ -1,12 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 import { blogPosts } from "@/data/blogPosts";
 
+const title = "Blog | West Rose Media";
+const description =
+  "Brand strategy, content, and positioning for established founders. Editorial insights from West Rose Media.";
+
 export const metadata: Metadata = {
-  title: "Blog | West Rose Media",
-  description:
-    "Brand strategy, content, and positioning for established founders. Editorial insights from West Rose Media.",
+  title,
+  description,
   alternates: { canonical: "/blog" },
+  openGraph: { title, description, images: [defaultShareImage] },
+  twitter: { card: "summary_large_image", title, description, images: [defaultShareImage.url] },
 };
 
 export default function BlogIndexPage() {

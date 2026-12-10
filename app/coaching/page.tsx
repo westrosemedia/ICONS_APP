@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 
 const BOOK_URL = "https://westrosemedia.sproutstudio.com/book/64f0d4124d2469.52916980";
 
+const title = "1:1 Coaching | West Rose Media";
+const description = "My strategy, applied to your account and your next launch.";
+
 export const metadata: Metadata = {
-  title: "1:1 Coaching | West Rose Media",
-  description: "My strategy, applied to your account and your next launch.",
+  title,
+  description,
   alternates: { canonical: "/coaching" },
+  openGraph: { title, description, images: [defaultShareImage] },
+  twitter: { card: "summary_large_image", title, description, images: [defaultShareImage.url] },
 };
 
 export default function CoachingPage() {

@@ -64,7 +64,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "body",
         paragraphs: [
-          "The Spotlight shoot is built for founders who are done with photos that look fine and do nothing. Before we shoot, we align on your positioning, your ideal client, and what your content needs to communicate. Every frame is intentional. The creative direction, the locations, the way you are positioned in each image are all chosen to speak directly to the person you are trying to attract.",
+          "A brand shoot is built for founders who are done with photos that look fine and do nothing. Before we shoot, we align on your positioning, your ideal client, and what your content needs to communicate. Every frame is intentional. The creative direction, the locations, the way you are positioned in each image are all chosen to speak directly to the person you are trying to attract.",
           "You walk away with a library of content that makes your authority visible before you say a word. Photos that stop the scroll. Images that make your ideal client feel like they found exactly who they were looking for.",
         ],
       },
@@ -77,8 +77,8 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     cta: {
-      headline: "Spotlight sessions are available now in Calgary, Vancouver, and Toronto.",
-      buttonLabel: "Book a Spotlight Shoot",
+      headline: "A brand shoot is available now in Calgary, Vancouver, and Toronto.",
+      buttonLabel: "Book a brand shoot",
       href: SPOTLIGHT_BOOK_URL,
     },
   },

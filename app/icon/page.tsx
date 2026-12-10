@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 import { iconCopy } from "@/content/icon";
 import SiteImage from "@/components/SiteImage";
 import { Bleed, Split } from "@/components/editorial/Frames";
 import { bodyClass, eyebrowClass, headlineClass, pillClass } from "@/lib/theme";
 
+const title = "ICON Brand Partnership | West Rose Media";
+const description = iconCopy.heroSubtitle;
+
 export const metadata: Metadata = {
-  title: "ICON Brand Partnership | West Rose Media",
-  description: iconCopy.heroSubtitle,
+  title,
+  description,
   alternates: { canonical: "/icon" },
+  openGraph: { title, description, images: [defaultShareImage] },
+  twitter: { card: "summary_large_image", title, description, images: [defaultShareImage.url] },
 };
 
 const bullets = iconCopy.bullets.filter(

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 import Image from "next/image";
 import InstagramReel from "@/components/InstagramReel";
 
@@ -34,6 +35,13 @@ export const metadata: Metadata = {
     title: META.title,
     description: META.description,
     url: "https://westrosemedia.com/hot-and-rich",
+    images: [defaultShareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: META.title,
+    description: META.description,
+    images: [defaultShareImage.url],
   },
 };
 

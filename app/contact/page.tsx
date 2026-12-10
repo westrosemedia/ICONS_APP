@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 import SproutStudioLeadForm from "@/components/SproutStudioLeadForm";
 
+const title = "Contact | West Rose Media";
+const description = "Contact West Rose Media.";
+
 export const metadata: Metadata = {
-  title: "Contact | West Rose Media",
-  description: "Contact West Rose Media.",
+  title,
+  description,
   alternates: { canonical: "/contact" },
+  openGraph: { title, description, images: [defaultShareImage] },
+  twitter: { card: "summary_large_image", title, description, images: [defaultShareImage.url] },
 };
 
 export default function ContactPage() {

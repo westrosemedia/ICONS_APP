@@ -40,9 +40,13 @@ async function getEpisodesFromRss(): Promise<{ number: number; title: string; da
   }
 }
 
+const podcastTitle = "ICONS by West Rose Media | Podcast for Entrepreneurs | Business & Branding";
+const podcastDescription =
+  "ICONS is a podcast for women in business who are ready to elevate their brand, grow their income, and become unforgettable online. Hosted by Stephanie Rose, founder of West Rose Media. Learn real strategies for building a powerful personal brand that attracts high-paying clients, builds authority, and turns visibility into profit.";
+
 export const metadata: Metadata = {
-  title: "ICONS by West Rose Media | Podcast for Entrepreneurs | Business & Branding",
-  description: "ICONS is a podcast for women in business who are ready to elevate their brand, grow their income, and become unforgettable online. Hosted by Stephanie Rose, founder of West Rose Media. Learn real strategies for building a powerful personal brand that attracts high-paying clients, builds authority, and turns visibility into profit.",
+  title: podcastTitle,
+  description: podcastDescription,
   keywords: "ICONS podcast, business podcast, branding podcast, entrepreneur podcast, West Rose Media podcast, personal branding, business coaching, social media strategy, brand strategy, entrepreneur advice, business growth podcast, female entrepreneur podcast, Calgary business podcast, Canadian entrepreneur podcast",
   authors: [{ name: "Stephanie Rose", url: "https://westrosemedia.com" }],
   creator: "Stephanie Rose",
@@ -52,8 +56,8 @@ export const metadata: Metadata = {
     canonical: '/podcast',
   },
   openGraph: {
-    title: "ICONS by West Rose Media | Podcast for Entrepreneurs",
-    description: "Icons is the podcast where bold entrepreneurs learn to look like money, lead with power, and turn their brand into influence that pays. Hosted by Stephanie Rose.",
+    title: podcastTitle,
+    description: podcastDescription,
     url: 'https://westrosemedia.com/podcast',
     siteName: 'West Rose Media',
     type: "website",
@@ -69,8 +73,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ICONS by West Rose Media | Podcast for Entrepreneurs",
-    description: "Icons is the podcast where bold entrepreneurs learn to look like money, lead with power, and turn their brand into influence that pays.",
+    title: podcastTitle,
+    description: podcastDescription,
     creator: '@westrosemedia',
     images: ['https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/KR_SR_080.jpg?alt=media&token=d485b703-9e16-48e0-baeb-09c3e7dc0f35'],
   },

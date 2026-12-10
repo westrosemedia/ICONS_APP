@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 import AmbientVideo from "@/components/AmbientVideo";
 import { bodyClass, eyebrowClass, headlineClass, pillClass } from "@/lib/theme";
 
@@ -16,6 +17,13 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://westrosemedia.com/wwwl",
+    images: [defaultShareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [defaultShareImage.url],
   },
 };
 
