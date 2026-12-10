@@ -9,13 +9,14 @@ const programs = [
   { href: "/hot-and-rich", label: "Hot & Rich Mastermind" },
   { href: "/cadence", label: "Cadence" },
   { href: "/wwwl", label: "Wildly Wealthy Woman LIVE" },
+  { href: "/coaching", label: "1:1 Coaching" },
   { href: "/programs", label: "All programs" },
 ] as const;
 
 const nav = [
   { href: "/the-work", label: "The Work" },
   { href: "/icon", label: "ICON" },
-  { href: "/coaching", label: "1:1 Coaching" },
+  { href: "/cadence", label: "Cadence" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -77,8 +78,8 @@ export default function SiteHeader() {
           <Link href="/icon" className={linkClass}>
             ICON
           </Link>
-          <Link href="/coaching" className={linkClass}>
-            1:1 Coaching
+          <Link href="/cadence" className={linkClass}>
+            Cadence
           </Link>
           <div className="relative" ref={programsRef}>
             <button
@@ -147,10 +148,10 @@ export default function SiteHeader() {
               ICON
             </Link>
             <Link
-              href="/coaching"
+              href="/cadence"
               className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
             >
-              1:1 Coaching
+              Cadence
             </Link>
             <div className="border-b border-[#CCCCCE]/15" ref={mobileProgramsRef}>
               <button

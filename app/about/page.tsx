@@ -201,9 +201,7 @@ export default function AboutPage() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center rounded-full border border-[#F4F4F4] bg-[#020405] px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#F4F4F4]"
                       >
-                        {profile.href.includes("instagram.com/westrosemedia")
-                          ? "Instagram (westrosemedia)"
-                          : profile.name}
+                        {profile.name}
                       </a>
                     ))}
                   </div>

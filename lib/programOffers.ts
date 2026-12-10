@@ -51,6 +51,14 @@ export const programOffers: readonly ProgramOffer[] = [
     external: false,
   },
   {
+    name: "1:1 Coaching",
+    line: "Stephanie's strategy, applied to your account and your next launch.",
+    price: null,
+    button: "Book 1:1 Coaching",
+    href: "/coaching",
+    external: false,
+  },
+  {
     name: "Cadence",
     line: "Our social media scheduling app. Plan, post and manage every account in one place.",
     price: CADENCE_PRICE,

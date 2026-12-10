@@ -28,7 +28,6 @@ export const HOT_AND_VIRAL_URL = "https://westrosemedia.com/hot-and-viral";
  * and the personal Instagram on the Hot & Viral page.
  */
 export const SOCIAL_PROFILES = [
-  { name: "Instagram", href: "https://www.instagram.com/westrosemedia/" },
   {
     name: "Instagram (@stephanie.the.rose)",
     href: "https://www.instagram.com/stephanie.the.rose/",

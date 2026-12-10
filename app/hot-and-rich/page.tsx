@@ -9,8 +9,6 @@ const STRIPE_PUBLISHABLE_KEY =
   "pk_live_51MSOJeCcsY3WjV3Q0h4k8hC7da1piQaQSHx6ukPgWe3hkxDR4GsmfEDah7RoIkH6k9Qln3ups7flMXSS3kuAMhdL005i3wmuav";
 const STRIPE_PRICING_TABLE_ID = "prctbl_1UPnW7CcsY3WjV3QeRAgTkFI";
 const WILDLY_WEALTHY_LIVE_URL = "https://www.jackiemcdonald.ca/wildly-wealthy-woman-live";
-const INSTAGRAM_URL = "https://www.instagram.com/westrosemedia/";
-
 // Update this number by hand as spots sell. Every spot count on the page reads from here.
 const SPOTS_LEFT = 2;
 const TICKET_CUTOFF = "January 1";
@@ -511,16 +509,7 @@ export default function HotAndRichPage() {
                 <p className="text-lg text-[#3D3632]">
                   {item.q.startsWith("What if") ? (
                     <>
-                      DM me on{" "}
-                      <a
-                        href={INSTAGRAM_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-4 hover:text-[#1C1917]"
-                      >
-                        Instagram
-                      </a>{" "}
-                      and ask me whatever you need to. Asking a question commits you to nothing.
+                      DM me on Instagram and ask me whatever you need to. Asking a question commits you to nothing.
                     </>
                   ) : (
                     item.a
