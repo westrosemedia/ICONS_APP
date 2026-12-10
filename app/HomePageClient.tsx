@@ -142,7 +142,7 @@ export default function HomePageClient() {
         </div>
       </Split>
 
-      <Bleed src="/about/coat.webp" alt="Stephanie Rose in a coat outdoors" position="center 28%">
+      <Bleed src="/about/coat.webp" alt="A camera filming a woman in a studio" position="center 50%">
         <p className={eyebrowClass}>What you&apos;ve tried</p>
         <h2 className={headlineClass}>You&apos;ve already tried to fix this.</h2>
         <div className={`${bodyClass} mt-6 space-y-6 text-[#F4F4F4]`}>
@@ -170,7 +170,7 @@ export default function HomePageClient() {
         </p>
       </Split>
 
-      <Bleed src="/about/road.webp" alt="Stephanie Rose standing on a highway with a briefcase" position="center 68%">
+      <Bleed src="/about/road.webp" alt="Stephanie Rose crouched on a suitcase on a highway" position="center 68%">
         <p className={eyebrowClass}>The full agency</p>
         <h2 className={headlineClass}>ICON Brand Partnership</h2>
         <div className={`${bodyClass} mt-6 space-y-6 text-[#F4F4F4]`}>
@@ -234,7 +234,7 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      <Bleed src="/bts-gimbal.webp" alt="Stephanie Rose filming a client on set" position="center 58%">
+      <Bleed src="/bts-gimbal.webp" alt="A woman filming with a camera gimbal" position="center 42%">
         <p className={eyebrowClass}>Client results</p>
         <h2 className={headlineClass}>What happens when the content is right.</h2>
         <ul className="mx-auto mt-10 grid max-w-[1100px] gap-12 md:grid-cols-3">
