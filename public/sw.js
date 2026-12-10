@@ -5,7 +5,6 @@ const urlsToCache = [
   '/login',
   '/settings',
   '/privacy',
-  '/terms',
   '/manifest.json',
   '/logo.png',
   '/logo-inverse.png',

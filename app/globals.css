@@ -343,3 +343,14 @@ footer a.text-gray-500:hover {
   color: #f4f4f4;
 }
 
+/* The homepage hero is a background. Hide the native play button so a tap cannot open the file. */
+video.hero-video::-webkit-media-controls,
+video.hero-video::-webkit-media-controls-enclosure,
+video.hero-video::-webkit-media-controls-start-playback-button,
+video.hero-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0;
+  pointer-events: none;
+}
+

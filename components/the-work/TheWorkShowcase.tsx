@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { workClients, type WorkClient, type WorkPhoto } from "@/lib/theWork";
+import { otherWork, workClients, type WorkClient, type WorkPhoto, type WorkVideo } from "@/lib/theWork";
 
 type Filter = "all" | "reels" | "photos";
 
@@ -11,7 +11,17 @@ const filters: { id: Filter; label: string }[] = [
   { id: "photos", label: "Photos" },
 ];
 
-function NearVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+function NearVideo({
+  src,
+  poster,
+  label,
+  tile = false,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+  tile?: boolean;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
 
@@ -39,15 +49,23 @@ function NearVideo({ src, poster, label }: { src: string; poster: string; label:
   }, [src]);
 
   return (
-    <div ref={box} className="flex h-[min(70vh,760px)] w-[78vw] max-w-[420px] shrink-0 items-center justify-center bg-[#020405]">
+    <div
+      ref={box}
+      className={
+        tile
+          ? "h-[28vh] w-full bg-[#020405]"
+          : "flex h-[min(70vh,760px)] w-[78vw] max-w-[420px] shrink-0 items-center justify-center bg-[#020405]"
+      }
+    >
       <video
         ref={video}
-        className="h-full w-full object-contain"
+        className={tile ? "h-full w-full object-cover" : "h-full w-full object-contain"}
         poster={poster}
         muted
         loop
         playsInline
         preload="none"
+        controls={false}
         aria-label={label}
       />
     </div>
@@ -106,6 +124,75 @@ function Lightbox({
   );
 }
 
+type WorkItem = { key: string; video?: WorkVideo; photo?: WorkPhoto; photoIndex?: number };
+
+function buildItems(videos: WorkVideo[], photos: WorkPhoto[], filter: Filter): WorkItem[] {
+  const items: WorkItem[] = [];
+  if (filter !== "photos") {
+    videos.forEach((video, index) => {
+      items.push({ key: video.src, video });
+      const photo = filter === "all" ? photos[index] : undefined;
+      if (photo) items.push({ key: photo.src, photo, photoIndex: index });
+    });
+  }
+  const photoStart = filter === "all" ? videos.length : 0;
+  if (filter !== "reels") {
+    photos.slice(photoStart).forEach((photo, offset) => {
+      items.push({ key: photo.src, photo, photoIndex: photoStart + offset });
+    });
+  }
+  return items;
+}
+
+function WorkMedia({
+  items,
+  photos,
+  onOpen,
+}: {
+  items: WorkItem[];
+  photos: WorkPhoto[];
+  onOpen: (photos: WorkPhoto[], index: number) => void;
+}) {
+  if (items.length === 0) return null;
+
+  return (
+    <>
+      <div className="mt-12 hidden w-full items-stretch overflow-x-auto md:flex">
+        {items.map((item) =>
+          item.video ? (
+            <NearVideo key={item.key} src={item.video.src} poster={item.video.poster} label={item.video.label} />
+          ) : item.photo ? (
+            <button
+              key={item.key}
+              type="button"
+              className="flex h-[min(70vh,760px)] w-[78vw] max-w-[420px] shrink-0 items-center justify-center bg-[#020405]"
+              onClick={() => onOpen(photos, item.photoIndex ?? 0)}
+            >
+              <img src={item.photo.src} alt={item.photo.alt} className="h-full w-full object-contain" />
+            </button>
+          ) : null,
+        )}
+      </div>
+      <div className="mt-8 grid grid-cols-2 gap-1.5 px-2 md:hidden">
+        {items.map((item) =>
+          item.video ? (
+            <NearVideo key={item.key} tile src={item.video.src} poster={item.video.poster} label={item.video.label} />
+          ) : item.photo ? (
+            <button
+              key={item.key}
+              type="button"
+              className="h-[28vh] w-full min-w-0 bg-[#020405]"
+              onClick={() => onOpen(photos, item.photoIndex ?? 0)}
+            >
+              <img src={item.photo.src} alt={item.photo.alt} className="h-full w-full object-cover" />
+            </button>
+          ) : null,
+        )}
+      </div>
+    </>
+  );
+}
+
 function ClientBlock({
   client,
   filter,
@@ -115,20 +202,7 @@ function ClientBlock({
   filter: Filter;
   onOpen: (photos: WorkPhoto[], index: number) => void;
 }) {
-  const items: Array<{ key: string; video?: WorkClient["videos"][number]; photo?: WorkPhoto; photoIndex?: number }> = [];
-  if (filter !== "photos") {
-    client.videos.forEach((video, index) => {
-      items.push({ key: video.src, video });
-      const photo = filter === "all" ? client.photos[index] : undefined;
-      if (photo) items.push({ key: photo.src, photo, photoIndex: index });
-    });
-  }
-  const photoStart = filter === "all" ? client.videos.length : 0;
-  if (filter !== "reels") {
-    client.photos.slice(photoStart).forEach((photo, offset) => {
-      items.push({ key: photo.src, photo, photoIndex: photoStart + offset });
-    });
-  }
+  const items = buildItems(client.videos, client.photos, filter);
 
   return (
     <section className="flex min-h-[80vh] flex-col justify-center border-t border-[#CCCCCE]/15 py-[120px]">
@@ -150,24 +224,28 @@ function ClientBlock({
         ) : null}
         <p className="mt-6 text-[20px] font-light leading-[1.6] text-[#CCCCCE]">{client.result}</p>
       </div>
-      {items.length > 0 ? (
-        <div className="mt-12 flex w-full items-stretch overflow-x-auto">
-          {items.map((item) =>
-            item.video ? (
-              <NearVideo key={item.key} src={item.video.src} poster={item.video.poster} label={item.video.label} />
-            ) : item.photo ? (
-              <button
-                key={item.key}
-                type="button"
-                className="flex h-[min(70vh,760px)] w-[78vw] max-w-[420px] shrink-0 items-center justify-center bg-[#020405]"
-                onClick={() => onOpen(client.photos, item.photoIndex ?? 0)}
-              >
-                <img src={item.photo.src} alt={item.photo.alt} className="h-full w-full object-contain" />
-              </button>
-            ) : null,
-          )}
-        </div>
-      ) : null}
+      <WorkMedia items={items} photos={client.photos} onOpen={onOpen} />
+    </section>
+  );
+}
+
+function OtherWork({
+  filter,
+  onOpen,
+}: {
+  filter: Filter;
+  onOpen: (photos: WorkPhoto[], index: number) => void;
+}) {
+  const items = buildItems(otherWork.videos, otherWork.photos, filter);
+
+  return (
+    <section className="flex min-h-[80vh] flex-col justify-center overflow-x-hidden border-t border-[#CCCCCE]/15 py-[120px]">
+      <div className="mx-auto w-full max-w-[680px] px-6 text-center">
+        <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
+          Other clients and projects.
+        </h2>
+      </div>
+      <WorkMedia items={items} photos={otherWork.photos} onOpen={onOpen} />
     </section>
   );
 }
@@ -206,6 +284,7 @@ export default function TheWorkShowcase() {
           onOpen={(photos, index) => setOpen({ photos, index })}
         />
       ))}
+      <OtherWork filter={filter} onOpen={(photos, index) => setOpen({ photos, index })} />
       <section className="flex min-h-[80vh] items-center border-t border-[#CCCCCE]/15 px-6 py-[120px]">
         <div className="mx-auto w-full max-w-[680px] text-center">
           <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
