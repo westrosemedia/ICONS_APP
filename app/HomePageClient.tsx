@@ -61,13 +61,6 @@ const work = [
     phone: true,
   },
   {
-    name: "Jackie",
-    src: "/homepage/jackie-reel.mp4",
-    poster: "/homepage/jackie-reel-poster.webp",
-    alt: "Jackie reel",
-    video: true,
-  },
-  {
     name: "Jen",
     src: "/homepage/jen-hangar-reel.mp4",
     poster: "/homepage/jen-hangar-poster.webp",
