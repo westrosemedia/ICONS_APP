@@ -126,7 +126,7 @@ export default function HomePageClient() {
 
       <Split
         src="/about/stool.webp"
-        alt="Stephanie Rose seated on a stool"
+        alt="Stephanie Rose standing against a white wall"
         position="center 42%"
         photo="right"
       >
@@ -170,7 +170,7 @@ export default function HomePageClient() {
         </p>
       </Split>
 
-      <Bleed src="/about/road.webp" alt="Stephanie Rose crouched on a suitcase on a highway" position="center 68%">
+      <Bleed src="/about/road.webp" alt="Stephanie Rose seated in a black chair" position="center 36%">
         <p className={eyebrowClass}>The full agency</p>
         <h2 className={headlineClass}>ICON Brand Partnership</h2>
         <div className={`${bodyClass} mt-6 space-y-6 text-[#F4F4F4]`}>
