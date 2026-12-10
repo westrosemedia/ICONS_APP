@@ -63,15 +63,17 @@ export default function ProofPhones({ shots }: { shots: Shot[] }) {
   }, [shots.length]);
 
   function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
     const el = event.currentTarget;
     drag.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
       scrollLeft: el.scrollLeft,
-      axis: null,
+      axis: "x",
     };
+    el.setPointerCapture(event.pointerId);
+    el.style.scrollSnapType = "none";
   }
 
   function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
@@ -106,7 +108,7 @@ export default function ProofPhones({ shots }: { shots: Shot[] }) {
       <div
         ref={scroller}
         className="flex cursor-grab snap-x snap-mandatory items-end gap-4 overflow-x-auto px-3 pb-1 [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
-        style={{ touchAction: "pan-y", overscrollBehaviorX: "contain" }}
+        style={{ touchAction: "pan-x pan-y", overscrollBehaviorX: "contain" }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}

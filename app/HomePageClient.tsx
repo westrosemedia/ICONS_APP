@@ -5,7 +5,7 @@ import ProgramCards from "@/components/ProgramCards";
 import ProofPhones from "@/components/ProofPhones";
 import { Bleed, Split } from "@/components/editorial/Frames";
 import ParallaxBleed from "@/components/editorial/ParallaxBleed";
-import { CADENCE_APP, CADENCE_STARTING_MONTHLY_USD } from "@/lib/cadence";
+import { CADENCE_STARTING_MONTHLY_USD } from "@/lib/cadence";
 import { bodyClass, eyebrowClass, headlineClass, pillClass, statLabelClass, statNumberClass } from "@/lib/theme";
 
 const TICKETS_URL = "https://www.jackiemcdonald.ca/wildly-wealthy-woman-live";
@@ -153,7 +153,7 @@ export default function HomePageClient() {
       </section>
 
       <Split
-        src="/about/stool.webp"
+        src="/about/kay-7053.webp"
         alt="Stephanie Rose standing against a white wall"
         position="center 42%"
         photo="right"
@@ -229,21 +229,22 @@ export default function HomePageClient() {
         </p>
       </Split>
 
-      <section className="flex min-h-[80vh] w-full flex-col justify-center bg-[var(--theme-bg)] py-[120px]">
+      <section className="flex w-full flex-col justify-center bg-[var(--theme-bg)] py-16 md:min-h-[80vh] md:py-[120px]">
         <div className="px-6 text-center">
           <p className={eyebrowClass}>The work</p>
           <h2 className={headlineClass}>Content that looks like the business you run.</h2>
         </div>
-        <div className="mt-12 flex w-full items-stretch gap-0 overflow-x-auto">
+        <div className="relative mt-8 md:mt-12">
+        <div className="flex w-full items-stretch gap-0 overflow-x-auto">
           {work.map((item) => (
             <figure key={item.src} className="w-[78vw] max-w-[420px] shrink-0">
-              <div className="flex h-[min(70vh,760px)] items-center justify-center bg-[var(--theme-bg)]">
+              <div className="flex h-[34vh] max-h-[280px] items-center justify-center bg-[var(--theme-bg)] md:h-[min(70vh,760px)] md:max-h-none">
                 {item.phone ? (
-                  <div className="w-[min(70vw,340px)] rounded-[1.7rem] border-[8px] border-[#2c2c2c] bg-[#111111] p-1.5">
+                  <div className="w-[min(70vw,340px)] max-h-full rounded-[1.7rem] border-[8px] border-[#2c2c2c] bg-[#111111] p-1.5">
                     <img
                       src={item.src}
                       alt={item.alt}
-                      className="block h-auto max-h-[min(54vh,520px)] w-full rounded-[1.15rem] object-contain"
+                      className="block h-auto max-h-[28vh] w-full rounded-[1.15rem] object-contain md:max-h-[min(54vh,520px)]"
                     />
                   </div>
                 ) : item.video ? (
@@ -265,7 +266,15 @@ export default function HomePageClient() {
             </figure>
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[var(--theme-bg)] to-transparent md:hidden"
+          aria-hidden="true"
+        />
+        </div>
+        <p className="mt-4 flex items-center justify-center gap-2 text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4] md:hidden">
+          Swipe <span aria-hidden="true">→</span>
+        </p>
+        <div className="mt-6 text-center md:mt-10">
           <a href="/the-work" className={linkClass}>
             See all the work
           </a>
@@ -362,14 +371,9 @@ export default function HomePageClient() {
         <p className="mt-6 text-[20px] font-light tracking-[0.04em] text-[#F4F4F4]">
           From ${CADENCE_STARTING_MONTHLY_USD}/month
         </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="/cadence" className={pillClass}>
-            Learn more
-          </a>
-          <a href={CADENCE_APP.login} className={pillClass}>
-            Log in
-          </a>
-        </div>
+        <a href="/cadence" className={`${linkClass} mt-8 inline-block`}>
+          Learn more
+        </a>
       </Split>
 
       <Split
