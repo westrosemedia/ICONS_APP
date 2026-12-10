@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 
 export const metadata: Metadata = {
   title: "The Content Challenge | Return to Leader Status in 20 Days",
@@ -9,14 +10,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Content Challenge | Return to Leader Status in 20 Days",
     description:
-      "A 20-day sprint to reignite your presence, rebuild your consistency, and create content that converts. Starts November 8.",
+      "Join The Content Challenge for a 20-day sprint to rebuild your consistency, create content that converts, and lead your brand with confidence. Starts November 8.",
     type: "website",
+    images: [defaultShareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "The Content Challenge | Return to Leader Status in 20 Days",
     description:
-      "A 20-day sprint to reignite your presence, rebuild your consistency, and create content that converts. Starts November 8.",
+      "Join The Content Challenge for a 20-day sprint to rebuild your consistency, create content that converts, and lead your brand with confidence. Starts November 8.",
+    images: [defaultShareImage.url],
   },
 };
 

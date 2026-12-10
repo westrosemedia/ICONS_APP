@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 import TheWorkShowcase from "@/components/the-work/TheWorkShowcase";
 import { workClients } from "@/lib/theWork";
 
@@ -14,6 +15,13 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://westrosemedia.com/the-work",
+    images: [defaultShareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [defaultShareImage.url],
   },
 };
 

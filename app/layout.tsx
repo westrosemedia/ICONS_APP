@@ -4,6 +4,7 @@ import PerformanceMonitor from "@/components/PerformanceMonitor";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import DeferredAnalytics from "@/components/DeferredAnalytics";
+import { defaultShareDescription, defaultShareImage, defaultShareTitle } from "@/lib/defaultShare";
 import { siteJsonLd } from "@/lib/siteSchema";
 import AosInit from "@/components/AosInit";
 import SiteChrome from "@/components/SiteChrome";
@@ -51,26 +52,19 @@ export const metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: "West Rose Media | Brand Photography + Event Coverage | Canada",
-    description: "Brand photography and video for established founders. ICON Brand Partnership. Calgary, Vancouver, Toronto.",
+    title: defaultShareTitle,
+    description: defaultShareDescription,
     url: 'https://westrosemedia.com',
     siteName: 'West Rose Media',
-    images: [
-      {
-        url: 'https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_040.jpg?alt=media&token=74762637-c9c9-4191-8e9b-359b293c0cc7',
-        width: 1200,
-        height: 630,
-        alt: 'Stephanie Rose - Calgary Luxury Brand Photographer and Social Media Strategist',
-      },
-    ],
+    images: [defaultShareImage],
     locale: 'en_CA',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'West Rose Media | Brand Photography + Event Coverage',
-    description: 'Brand photography and video for established founders across Canada. Calgary, Vancouver, Toronto.',
-    images: ['https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_040.jpg?alt=media&token=74762637-c9c9-4191-8e9b-359b293c0cc7'],
+    title: defaultShareTitle,
+    description: defaultShareDescription,
+    images: [defaultShareImage.url],
     creator: '@westrosemedia',
   },
   robots: {
@@ -85,9 +79,6 @@ export const metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  verification: {
-    google: 'your-google-verification-code', // You'll need to add your actual verification code
   },
 };
 // Force deployment update - latest changes

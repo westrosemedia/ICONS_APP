@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 import HomePageClient from "./HomePageClient";
 
 const title = "West Rose Media | Social Media Agency and Brand Photography for Women Founders";
@@ -19,10 +20,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_040.jpg?alt=media&token=74762637-c9c9-4191-8e9b-359b293c0cc7",
-        width: 1200,
-        height: 630,
-        alt: "West Rose Media brand photography",
+        url: defaultShareImage.url,
+        width: defaultShareImage.width,
+        height: defaultShareImage.height,
+        alt: defaultShareImage.alt,
       },
     ],
   },
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     title,
     description,
     images: [
-      "https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_040.jpg?alt=media&token=74762637-c9c9-4191-8e9b-359b293c0cc7",
+      defaultShareImage.url,
     ],
     creator: "@westrosemedia",
   },

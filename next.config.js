@@ -207,6 +207,36 @@ const nextConfig = {
         destination: '/the-work',
         permanent: true,
       },
+      {
+        source: '/vip',
+        destination: '/programs',
+        statusCode: 301,
+      },
+      {
+        source: '/secret',
+        destination: '/programs',
+        statusCode: 301,
+      },
+      {
+        source: '/courses',
+        destination: '/programs',
+        statusCode: 301,
+      },
+      {
+        source: '/style-guide-rentals',
+        destination: '/programs',
+        statusCode: 301,
+      },
+      {
+        source: '/as-she-rises-event',
+        destination: '/programs',
+        statusCode: 301,
+      },
+      {
+        source: '/product/the-diy-your-brand-bundle',
+        destination: '/programs',
+        statusCode: 301,
+      },
     ];
   },
   

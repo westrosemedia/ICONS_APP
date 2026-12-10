@@ -102,7 +102,7 @@ const inkHeadline =
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
-      <Bleed src="/about/about-main.webp" alt="Stephanie Rose with her family" position="center 30%">
+      <Bleed src="/about/meadow.webp" alt="Two people sitting together in a mountain meadow" position="center 72%">
         <h1 className={headlineClass}>
           <span style={{ color: "#ff914d" }}>{FOUNDER_NAME}</span>
         </h1>

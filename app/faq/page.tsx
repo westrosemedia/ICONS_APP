@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
+
+const title = "FAQ | West Rose Media";
+const description =
+  "Answers about West Rose Media, the social media agency for women founders: ICON, 1:1 coaching, programs, pricing and brand shoots.";
 
 export const metadata: Metadata = {
-  title: { absolute: "FAQ | West Rose Media" },
+  title: { absolute: title },
+  description,
+  openGraph: { title, description, images: [defaultShareImage] },
+  twitter: { card: "summary_large_image", title, description, images: [defaultShareImage.url] },
 };
 
 export default function FaqPage() {

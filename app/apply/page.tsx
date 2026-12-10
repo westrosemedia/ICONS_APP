@@ -1,8 +1,16 @@
 import SproutStudioLeadForm from "@/components/SproutStudioLeadForm";
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
+
+const title = "Apply | West Rose Media";
+const description =
+  "Apply for the ICON Brand Partnership. Our team runs your social media, photo and video so you get your time back.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Apply | West Rose Media" },
+  title: { absolute: title },
+  description,
+  openGraph: { title, description, images: [defaultShareImage] },
+  twitter: { card: "summary_large_image", title, description, images: [defaultShareImage.url] },
 };
 
 export default function ApplyPage() {

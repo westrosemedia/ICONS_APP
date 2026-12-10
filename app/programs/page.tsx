@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultShareImage } from "@/lib/defaultShare";
 import ProgramCards from "@/components/ProgramCards";
 
 const title = "Programs | Hot & Viral, Hot & Rich, Cadence | West Rose Media";
@@ -15,6 +16,13 @@ export const metadata: Metadata = {
     url: "https://westrosemedia.com/programs",
     siteName: "West Rose Media",
     type: "website",
+    images: [defaultShareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [defaultShareImage.url],
   },
 };
 
