@@ -4,11 +4,12 @@ import InViewVideo from "@/components/InViewVideo";
 import ProgramCards from "@/components/ProgramCards";
 import ProofPhones from "@/components/ProofPhones";
 import { Bleed, Split } from "@/components/editorial/Frames";
+import ParallaxBleed from "@/components/editorial/ParallaxBleed";
 import { CADENCE_APP, CADENCE_STARTING_MONTHLY_USD } from "@/lib/cadence";
 import { bodyClass, eyebrowClass, headlineClass, pillClass, statLabelClass, statNumberClass } from "@/lib/theme";
 
 const TICKETS_URL = "https://www.jackiemcdonald.ca/wildly-wealthy-woman-live";
-const EVENT_PHOTO = "/agency/_VWR6644.webp";
+const EVENT_VIDEO = "/wwwl/hero.mp4";
 
 const BOOK_URL = "https://westrosemedia.sproutstudio.com/book/64f0d4124d2469.52916980";
 const LEAD_URL = "https://westrosemedia.sproutstudio.com/lead/sprout6aa1d6124e8a56.13706570";
@@ -187,8 +188,8 @@ export default function HomePageClient() {
       </Bleed>
 
       <Split
-        src="/about/crouch.webp"
-        alt="Stephanie Rose crouching on a briefcase at the roadside"
+        src="/about/stephanie-car.webp"
+        alt="Stephanie Rose with a red convertible"
         position="center 48%"
         photo="left"
       >
@@ -252,19 +253,10 @@ export default function HomePageClient() {
           <p className={eyebrowClass}>In their words</p>
           <h2 className={headlineClass}>The women who stopped doing it alone.</h2>
         </div>
-        <div className="md:hidden">
-          <ProofPhones shots={testimonials} />
-        </div>
-        <ul className="mt-12 hidden w-full md:grid md:grid-cols-2">
-          {testimonials.map((shot) => (
-            <li key={shot.src} className="flex items-center justify-center">
-              <img src={shot.src} alt={shot.alt} className="mx-auto block h-auto max-h-[70vh] w-auto max-w-full" />
-            </li>
-          ))}
-        </ul>
+        <ProofPhones shots={testimonials} />
       </section>
 
-      <Bleed src="/bts-hallway.webp" alt="Stephanie Rose photographing a client" position="center 40%">
+      <ParallaxBleed src="/bts-hallway.webp" alt="Stephanie Rose photographing a client" position="center 40%">
         <p className={eyebrowClass}>How it works</p>
         <h2 className={headlineClass}>Four steps.</h2>
         <ol className="mx-auto mt-10 grid max-w-[1100px] gap-8 md:grid-cols-4">
@@ -279,9 +271,9 @@ export default function HomePageClient() {
         <a href="/apply" className={`${pillClass} mt-10`}>
           Apply for ICON
         </a>
-      </Bleed>
+      </ParallaxBleed>
 
-      <Bleed src="/about/roof-walk.webp" alt="Stephanie Rose walking across a rooftop with a briefcase" position="center 62%">
+      <ParallaxBleed src="/about/roof-walk.webp" alt="Stephanie Rose walking across a rooftop with a briefcase" position="center 62%">
         <p className={eyebrowClass}>1:1 Coaching</p>
         <h2 className={headlineClass}>Want the strategy and to run it yourself?</h2>
         <p className={`${bodyClass} mt-6 text-[#F4F4F4]`}>
@@ -291,13 +283,7 @@ export default function HomePageClient() {
         <a href={BOOK_URL} className={`${pillClass} mt-8`} target="_blank" rel="noopener noreferrer">
           Book 1:1 Coaching
         </a>
-      </Bleed>
-
-      <Split src="/proof/shares.webp" alt="Client message about shares and saves" position="center center" photo="left">
-        <p className={eyebrowClass}>In their words</p>
-        <h2 className={headlineClass}>The post kept moving after it went out.</h2>
-        <p className="mt-6 text-[18px] font-light tracking-[0.05em]">Client, on the shares and saves</p>
-      </Split>
+      </ParallaxBleed>
 
       <Split src="/about/window.webp" alt="Stephanie Rose seated by a window" position="center 45%" photo="left">
         <h2 className={headlineClass}>Start now.</h2>
@@ -309,7 +295,7 @@ export default function HomePageClient() {
         </a>
       </Split>
 
-      <Bleed src={EVENT_PHOTO} alt="A West Rose Media event" position="center center">
+      <Bleed video={EVENT_VIDEO} poster="/wwwl/hero-poster.webp">
         <p className={eyebrowClass}>LIVE EVENT</p>
         <p className="font-[family-name:var(--theme-font-display)] text-[clamp(1.5rem,1.1rem+1.4vw,2.75rem)] italic leading-none tracking-[-0.015em] text-[#F4F4F4]">
           Honour the past. Celebrate the present. Inspire the future.
@@ -339,8 +325,8 @@ export default function HomePageClient() {
           From ${CADENCE_STARTING_MONTHLY_USD}/month
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="/cadence#pricing" className={pillClass}>
-            Choose a plan
+          <a href="/cadence" className={pillClass}>
+            Learn more
           </a>
           <a href={CADENCE_APP.login} className={pillClass}>
             Log in

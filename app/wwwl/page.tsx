@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import AmbientVideo from "@/components/AmbientVideo";
 import { bodyClass, eyebrowClass, headlineClass, pillClass } from "@/lib/theme";
 
 const TICKETS_URL = "https://www.jackiemcdonald.ca/wildly-wealthy-woman-live";
-const EVENT_PHOTO = "/agency/_VWR6644.webp";
 
 const title = "Wildly Wealthy Woman LIVE 2027 | Banff | West Rose Media";
 const description =
@@ -45,11 +45,7 @@ export default function WildlyWealthyWomanLivePage() {
     <div className="bg-[#020405] text-[#CCCCCE]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }} />
       <section className="relative flex min-h-[100vh] w-full items-center justify-center overflow-hidden">
-        <img
-          src={EVENT_PHOTO}
-          alt="A West Rose Media event"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <AmbientVideo src="/wwwl/hero.mp4" poster="/wwwl/hero-poster.webp" />
         <div className="absolute inset-0 bg-[var(--theme-overlay)]" />
         <div className="relative z-10 w-full px-6 py-[120px] text-center">
           <p className={eyebrowClass}>LIVE EVENT</p>

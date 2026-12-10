@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import AmbientVideo from "@/components/AmbientVideo";
 
 export function Bleed({
   src,
@@ -20,16 +21,7 @@ export function Bleed({
   return (
     <section className={`relative flex min-h-[80vh] w-full items-center justify-center overflow-hidden ${className}`}>
       {video ? (
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src={video}
-          poster={poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        />
+        <AmbientVideo src={video} poster={poster} />
       ) : (
         <img
           src={src}
