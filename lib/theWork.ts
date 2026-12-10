@@ -10,6 +10,11 @@ export type WorkClient = {
   photos: WorkPhoto[];
 };
 
+export const otherWork: { videos: WorkVideo[]; photos: WorkPhoto[] } = {
+  videos: [],
+  photos: [],
+};
+
 export const workClients: WorkClient[] = [
   {
     name: "Nicole",
@@ -170,7 +175,8 @@ export const workClients: WorkClient[] = [
   {
     name: "Erin",
     instagram: [{ handle: "@tap.into.sunshine", href: "https://www.instagram.com/tap.into.sunshine/" }],
-    result: "Tapping for kids. One reel. 94,337 views.",
+    result:
+      "Erin is building a movement helping parents and children regulate emotions and ease anxiety through accessible EFT tapping.",
     videos: [
       {
         src: "/the-work/erin-chair-reel.mp4",

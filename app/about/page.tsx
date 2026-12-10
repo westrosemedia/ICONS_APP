@@ -164,10 +164,6 @@ export default function AboutPage() {
         </div>
       </Bleed>
 
-      <Split src="/proof/speaker.webp" alt="Client voice note about becoming a speaker" fit="contain" photo="right">
-        <h2 className={headlineClass}>Now I&apos;m a speaker without words.</h2>
-      </Split>
-
       <Bleed src="/about/about-wedding.webp" alt="Stephanie Rose and her wife on their wedding day" position="center 55%">
         <h2 className={headlineClass}>Today</h2>
         <div className={`${bodyClass} mt-8 space-y-6 text-[#F4F4F4]`}>

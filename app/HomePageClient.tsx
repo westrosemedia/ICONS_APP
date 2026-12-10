@@ -1,6 +1,8 @@
 import { homePageFaqItems } from "@/data/homePageFaq";
+import HeroVideo from "@/components/HeroVideo";
 import InViewVideo from "@/components/InViewVideo";
 import ProgramCards from "@/components/ProgramCards";
+import ProofPhones from "@/components/ProofPhones";
 import { Bleed, Split } from "@/components/editorial/Frames";
 import { bodyClass, eyebrowClass, headlineClass, pillClass, statLabelClass, statNumberClass } from "@/lib/theme";
 
@@ -88,17 +90,8 @@ export default function HomePageClient() {
   return (
     <div className="bg-[var(--theme-bg)] text-[var(--theme-text)]">
       <section className="relative flex min-h-[100vh] w-full flex-col justify-end overflow-hidden">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src="/homepage/hero.mp4"
-          poster="/homepage/hero-poster.webp"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        />
-        <div className="absolute inset-0 bg-[var(--theme-overlay)]" />
+        <HeroVideo />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[var(--theme-overlay)]" />
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-10 pt-28 text-center">
           <h1 className={headlineClass}>The art of being impossible to ignore.</h1>
           <p className={`${bodyClass} mt-6 text-[#F4F4F4]`}>
@@ -108,8 +101,8 @@ export default function HomePageClient() {
             <a href="/apply" className={pillClass}>
               Apply for ICON
             </a>
-            <a href={BOOK_URL} className={pillClass} target="_blank" rel="noopener noreferrer">
-              Book 1:1 Coaching
+            <a href="/programs" className={pillClass}>
+              Explore Programs
             </a>
           </div>
           <a href={LEAD_URL} className={`${linkClass} mt-6 inline-block`} target="_blank" rel="noopener noreferrer">
@@ -250,15 +243,18 @@ export default function HomePageClient() {
         </ul>
       </Bleed>
 
-      <section className="min-h-[80vh] w-full bg-[var(--theme-bg)] py-[120px]">
-        <div className="px-6 text-center">
+      <section className="w-full bg-[var(--theme-bg)] px-4 py-8 md:min-h-[80vh] md:py-[120px]">
+        <div className="px-2 text-center">
           <p className={eyebrowClass}>In their words</p>
           <h2 className={headlineClass}>The women who stopped doing it alone.</h2>
         </div>
-        <ul className="mt-12 grid w-full grid-cols-1 md:grid-cols-2">
+        <div className="md:hidden">
+          <ProofPhones shots={testimonials} />
+        </div>
+        <ul className="mt-12 hidden w-full md:grid md:grid-cols-2">
           {testimonials.map((shot) => (
-            <li key={shot.src} className="flex min-h-[70vh] items-center justify-center bg-[#0b0d10]">
-              <img src={shot.src} alt={shot.alt} className="h-auto max-h-[70vh] w-full object-contain" />
+            <li key={shot.src} className="flex items-center justify-center">
+              <img src={shot.src} alt={shot.alt} className="mx-auto block h-auto max-h-[70vh] w-auto max-w-full" />
             </li>
           ))}
         </ul>

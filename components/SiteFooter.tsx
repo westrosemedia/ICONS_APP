@@ -13,7 +13,6 @@ const footerLinks = [
   { href: "/cadence", label: "Cadence" },
   { href: "/podcast", label: "Podcast" },
   { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
 ] as const;
 
 export default function SiteFooter() {
