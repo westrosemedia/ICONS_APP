@@ -48,6 +48,7 @@ const steps = [
 
 const work = [
   { name: "Cammy", src: "/homepage/cammy-insights.webp", alt: "Cammy insights" },
+  { name: "Erin", src: "/hot-and-viral/erin-after.webp", alt: "Erin brand content" },
   {
     name: "Studio",
     src: "/homepage/studio-rack-reel.mp4",
@@ -60,6 +61,7 @@ const work = [
     alt: "Reel insights showing 12,928 views",
     phone: true,
   },
+  { src: "/the-work/aditi-vwr2848.webp", alt: "Aditi in a pink blazer at a marble counter" },
   {
     name: "Jen",
     src: "/homepage/jen-hangar-reel.mp4",
@@ -72,12 +74,7 @@ const work = [
     alt: "Reel insights showing 401,091 views",
     phone: true,
   },
-  { name: "Erin", src: "/hot-and-viral/erin-after.webp", alt: "Erin brand content" },
-  { src: "/the-work/aditi-vwr2848.webp", alt: "Aditi in a pink blazer at a marble counter" },
   { src: "/the-work/aditi-vwr3658.webp", alt: "Aditi in an olive jacket on a sidewalk" },
-  { src: "/homepage/vwr2961.webp", alt: "A woman in a pale pink floral dress and lace gloves" },
-  { src: "/homepage/vwr7385.webp", alt: "A woman in a red top with long braids against a red wall" },
-  { src: "/homepage/vwr7441.webp", alt: "A woman in a red top with long braids against a light wall" },
   {
     name: "Rooftop",
     src: "/homepage/rooftop-reel.mp4",
@@ -90,11 +87,7 @@ const work = [
     alt: "Reel insights showing 28,216 views",
     phone: true,
   },
-  {
-    src: "/homepage/testimonials/06.webp",
-    alt: "Reel insights showing 91,004 views",
-    phone: true,
-  },
+  { src: "/homepage/vwr2961.webp", alt: "A woman in a pale pink floral dress and lace gloves" },
   {
     name: "Monique",
     src: "/homepage/monique-reel.mp4",
@@ -102,7 +95,14 @@ const work = [
     alt: "Monique reel",
     video: true,
   },
+  {
+    src: "/homepage/testimonials/06.webp",
+    alt: "Reel insights showing 91,004 views",
+    phone: true,
+  },
+  { src: "/homepage/vwr7385.webp", alt: "A woman in a red top with long braids against a red wall" },
   { name: "Cammy", src: "/hot-and-viral/cammy-reel-157k.webp", alt: "Cammy reel" },
+  { src: "/homepage/vwr7441.webp", alt: "A woman in a red top with long braids against a light wall" },
   { name: "Cammy", src: "/hot-and-viral/cammy-reel-68k.webp", alt: "Cammy reel" },
 ];
 
