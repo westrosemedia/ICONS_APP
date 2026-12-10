@@ -126,12 +126,6 @@ export default function HomePageClient() {
         </ul>
       </section>
 
-      <Split src="/proof/shares.webp" alt="Client message about shares and saves" position="center center" photo="left">
-        <p className={eyebrowClass}>In their words</p>
-        <h2 className={headlineClass}>Look at those shares and saves!</h2>
-        <p className={`${bodyClass} mt-6`}>Hell yeahhhhh</p>
-      </Split>
-
       <Split
         src="/about/stool.webp"
         alt="Stephanie Rose seated on a stool"
@@ -298,6 +292,12 @@ export default function HomePageClient() {
           Book 1:1 Coaching
         </a>
       </Bleed>
+
+      <Split src="/proof/shares.webp" alt="Client message about shares and saves" position="center center" photo="left">
+        <p className={eyebrowClass}>In their words</p>
+        <h2 className={headlineClass}>The post kept moving after it went out.</h2>
+        <p className="mt-6 text-[18px] font-light tracking-[0.05em]">Client, on the shares and saves</p>
+      </Split>
 
       <Split src="/about/window.webp" alt="Stephanie Rose seated by a window" position="center 45%" photo="left">
         <h2 className={headlineClass}>Start now.</h2>
