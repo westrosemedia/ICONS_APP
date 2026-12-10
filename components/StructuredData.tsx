@@ -63,7 +63,6 @@ export default function StructuredData() {
       "availableLanguage": "English"
     },
     "sameAs": [
-      "https://www.instagram.com/westrosemedia/",
       "https://www.linkedin.com/in/stephanie-rose-7b007a22b/",
       "https://tiktok.com/@westrosemedia",
       "https://www.youtube.com/@westrosemedia"
