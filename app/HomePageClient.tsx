@@ -34,7 +34,7 @@ const results = [
   },
   {
     number: "483.6%",
-    label: "FOUR MONTHS",
+    label: "Jackie",
     story: "Growth in one client's views from August to November.",
   },
 ];
@@ -86,6 +86,11 @@ const work = [
     phone: true,
   },
   {
+    src: "/homepage/testimonials/06.webp",
+    alt: "Reel insights showing 91,004 views",
+    phone: true,
+  },
+  {
     name: "Monique",
     src: "/homepage/monique-reel.mp4",
     poster: "/homepage/monique-reel-poster.webp",
@@ -104,7 +109,6 @@ const testimonials = [
   { src: "/homepage/testimonials/04.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/05.webp", alt: "Client testimonial screenshot" },
   { src: "/proof/editing.webp", alt: "Client voice note about editing" },
-  { src: "/homepage/testimonials/06.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/09.webp", alt: "Client testimonial screenshot" },
 ];
 
