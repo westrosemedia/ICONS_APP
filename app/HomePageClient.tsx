@@ -4,7 +4,11 @@ import InViewVideo from "@/components/InViewVideo";
 import ProgramCards from "@/components/ProgramCards";
 import ProofPhones from "@/components/ProofPhones";
 import { Bleed, Split } from "@/components/editorial/Frames";
+import { CADENCE_APP, CADENCE_STARTING_MONTHLY_USD } from "@/lib/cadence";
 import { bodyClass, eyebrowClass, headlineClass, pillClass, statLabelClass, statNumberClass } from "@/lib/theme";
+
+const TICKETS_URL = "https://www.jackiemcdonald.ca/wildly-wealthy-woman-live";
+const EVENT_PHOTO = "/agency/_VWR6644.webp";
 
 const BOOK_URL = "https://westrosemedia.sproutstudio.com/book/64f0d4124d2469.52916980";
 const LEAD_URL = "https://westrosemedia.sproutstudio.com/lead/sprout6aa1d6124e8a56.13706570";
@@ -303,6 +307,45 @@ export default function HomePageClient() {
         <a href="/programs" className={`${linkClass} mt-8 inline-block`}>
           See all programs
         </a>
+      </Split>
+
+      <Bleed src={EVENT_PHOTO} alt="A West Rose Media event" position="center center">
+        <p className={eyebrowClass}>LIVE EVENT</p>
+        <p className="font-[family-name:var(--theme-font-display)] text-[clamp(1.5rem,1.1rem+1.4vw,2.75rem)] italic leading-none tracking-[-0.015em] text-[#F4F4F4]">
+          Honour the past. Celebrate the present. Inspire the future.
+        </p>
+        <h2 className={`${headlineClass} mt-6`}>Wildly Wealthy Woman LIVE</h2>
+        <p className={`${bodyClass} mt-6 text-[#F4F4F4]`}>March 4 to 6, 2027. Fairmont Banff Springs.</p>
+        <p className={`${bodyClass} mt-6 text-[#F4F4F4]`}>
+          Three days in Banff with women who build, lead and believe in each other. Bring your mother, your daughter, your sister or your best friend, or come on your own.
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href={TICKETS_URL} className={pillClass} target="_blank" rel="noopener noreferrer">
+            Get your tickets
+          </a>
+          <a href="/wwwl" className={pillClass}>
+            Learn more
+          </a>
+        </div>
+      </Bleed>
+
+      <Split src="/about/roof-stand.webp" alt="Stephanie Rose on a rooftop" position="center 40%" photo="left">
+        <p className={eyebrowClass}>CADENCE BY WEST ROSE MEDIA</p>
+        <h2 className={headlineClass}>Run all your social media from one place.</h2>
+        <p className={`${bodyClass} mt-6`}>
+          Our scheduling app for founders. Plan, post and manage every account from one dashboard, and start in minutes.
+        </p>
+        <p className="mt-6 text-[20px] font-light tracking-[0.04em] text-[#F4F4F4]">
+          From ${CADENCE_STARTING_MONTHLY_USD}/month
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="/cadence#pricing" className={pillClass}>
+            Choose a plan
+          </a>
+          <a href={CADENCE_APP.login} className={pillClass}>
+            Log in
+          </a>
+        </div>
       </Split>
 
       <Split

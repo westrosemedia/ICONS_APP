@@ -11,6 +11,7 @@ const footerLinks = [
   { href: "/hot-and-rich", label: "Hot & Rich" },
   { href: "/programs", label: "Programs" },
   { href: "/cadence", label: "Cadence" },
+  { href: "/wwwl", label: "Wildly Wealthy Woman LIVE" },
   { href: "/podcast", label: "Podcast" },
   { href: "/privacy", label: "Privacy" },
 ] as const;

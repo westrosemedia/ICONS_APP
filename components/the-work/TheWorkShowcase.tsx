@@ -298,7 +298,9 @@ export default function TheWorkShowcase() {
               Apply for ICON
             </a>
             <a
-              href="/contact"
+              href="https://westrosemedia.sproutstudio.com/bookings"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex border border-[#F4F4F4] px-7 py-3.5 text-sm text-[#F4F4F4]"
             >
               Book a shoot
