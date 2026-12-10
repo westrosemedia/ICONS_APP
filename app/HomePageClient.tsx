@@ -93,7 +93,6 @@ const work = [
     video: true,
   },
   { name: "Cammy", src: "/hot-and-viral/cammy-reel-157k.webp", alt: "Cammy reel" },
-  { name: "Jackie", src: "/agency/_VWR6644.webp", alt: "Jackie event photograph" },
   { name: "Cammy", src: "/hot-and-viral/cammy-reel-68k.webp", alt: "Cammy reel" },
 ];
 
