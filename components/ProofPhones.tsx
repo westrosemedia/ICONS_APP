@@ -35,12 +35,11 @@ export default function ProofPhones({ shots }: { shots: Shot[] }) {
   function nearestIndex() {
     const el = scroller.current;
     if (!el) return 0;
-    const center = el.scrollLeft + el.clientWidth / 2;
+    const start = el.scrollLeft;
     let best = 0;
     let bestDist = Number.POSITIVE_INFINITY;
     cards().forEach((card, cardIndex) => {
-      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-      const dist = Math.abs(cardCenter - center);
+      const dist = Math.abs(card.offsetLeft - start);
       if (dist < bestDist) {
         best = cardIndex;
         bestDist = dist;
@@ -51,7 +50,7 @@ export default function ProofPhones({ shots }: { shots: Shot[] }) {
 
   function scrollToIndex(next: number) {
     const card = cards()[next];
-    card?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    card?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
   }
 
   useEffect(() => {
@@ -106,7 +105,7 @@ export default function ProofPhones({ shots }: { shots: Shot[] }) {
     <div className="mt-8">
       <div
         ref={scroller}
-        className="flex cursor-grab snap-x snap-mandatory items-end gap-4 overflow-x-auto px-[max(0.75rem,calc(50%-min(42vw,210px)))] pb-1 [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab snap-x snap-mandatory items-end gap-4 overflow-x-auto px-3 pb-1 [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
         style={{ touchAction: "pan-y", overscrollBehaviorX: "contain" }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -114,7 +113,7 @@ export default function ProofPhones({ shots }: { shots: Shot[] }) {
         onPointerCancel={endDrag}
       >
         {shots.map((shot) => (
-          <div key={shot.src} data-proof-card className="w-[min(84vw,420px)] shrink-0 snap-center">
+          <div key={shot.src} data-proof-card className="w-[min(84vw,420px)] shrink-0 snap-start">
             <Phone src={shot.src} alt={shot.alt} />
           </div>
         ))}
