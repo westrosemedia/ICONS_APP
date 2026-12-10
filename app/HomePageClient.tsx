@@ -75,6 +75,7 @@ const work = [
   { name: "Erin", src: "/hot-and-viral/erin-after.webp", alt: "Erin brand content" },
   { src: "/the-work/aditi-vwr2848.webp", alt: "Aditi in a pink blazer at a marble counter" },
   { src: "/the-work/aditi-vwr3658.webp", alt: "Aditi in an olive jacket on a sidewalk" },
+  { src: "/homepage/vwr2961.webp", alt: "A woman in a pale pink floral dress and lace gloves" },
   {
     name: "Rooftop",
     src: "/homepage/rooftop-reel.mp4",
