@@ -90,16 +90,14 @@ const work = [
 ];
 
 const testimonials = [
-  { src: "/homepage/testimonials/01.webp", alt: "Client testimonial screenshot" },
-  { src: "/homepage/testimonials/02.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/07.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/08.webp", alt: "Client testimonial screenshot" },
   { src: "/proof/blewup.webp", alt: "Client message that a reel blew up" },
   { src: "/homepage/testimonials/03.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/04.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/05.webp", alt: "Client testimonial screenshot" },
   { src: "/proof/editing.webp", alt: "Client voice note about editing" },
   { src: "/homepage/testimonials/06.webp", alt: "Client testimonial screenshot" },
-  { src: "/homepage/testimonials/07.webp", alt: "Client testimonial screenshot" },
-  { src: "/homepage/testimonials/08.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/09.webp", alt: "Client testimonial screenshot" },
 ];
 
