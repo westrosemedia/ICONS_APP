@@ -566,7 +566,7 @@ export default function HotAndViralPage({ preview, initialNowMs }: HotAndViralPa
     <div className="overflow-x-clip bg-white text-black" data-state={state}>
       {preview ? <PreviewNote state={state} /> : null}
       <HeroFilm />
-      <CountdownBanner nowMs={nowMs} state={state} sticky />
+      {preview ? <CountdownBanner nowMs={nowMs} state={state} sticky /> : null}
 
       <section className="bg-white">
         <div className="container-elegant py-10 md:py-14 lg:py-16">
@@ -1054,14 +1054,16 @@ export default function HotAndViralPage({ preview, initialNowMs }: HotAndViralPa
                   <p key={paragraph}>{paragraph}</p>
                 ))}
             </div>
-            <div className="mx-auto mt-10 max-w-3xl">
-              <p className="text-lg font-semibold text-white sm:text-xl">
-                {state === "before" ? copy.countdown.before : copy.countdown.open}
-              </p>
-              <div className="mt-3">
-                <CountdownDigits nowMs={nowMs} state={state} />
+            {preview ? (
+              <div className="mx-auto mt-10 max-w-3xl">
+                <p className="text-lg font-semibold text-white sm:text-xl">
+                  {state === "before" ? copy.countdown.before : copy.countdown.open}
+                </p>
+                <div className="mt-3">
+                  <CountdownDigits nowMs={nowMs} state={state} />
+                </div>
               </div>
-            </div>
+            ) : null}
             <div className="mt-8">
               <StateButton state={state} tone="light" />
             </div>
