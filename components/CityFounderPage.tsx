@@ -102,7 +102,7 @@ export default function CityFounderPage({ h1 }: { h1: string }) {
         </ul>
       </section>
 
-      <Bleed src="/about/fur-hall.webp" alt="Stephanie Rose in a long fur coat in a stone hall" position="center 42%">
+      <Bleed src="/about/fur-hall.webp" alt="Stephanie Rose seated beside a window" position="center 45%">
         <p className={eyebrowClass}>The full agency</p>
         <h2 className={headlineClass}>ICON Brand Partnership</h2>
         <div className={`${bodyClass} mt-6 space-y-6 text-[#F4F4F4]`}>
