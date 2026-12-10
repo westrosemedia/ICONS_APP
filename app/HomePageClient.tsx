@@ -49,6 +49,18 @@ const steps = [
 const work = [
   { name: "Cammy", src: "/homepage/cammy-insights.webp", alt: "Cammy insights" },
   {
+    name: "Studio",
+    src: "/homepage/studio-rack-reel.mp4",
+    poster: "/homepage/studio-rack-reel-poster.webp",
+    alt: "A woman in a long black leather coat beside a clothing rack",
+    video: true,
+  },
+  {
+    src: "/homepage/work-reel-empires.webp",
+    alt: "Reel insights showing 12,928 views",
+    phone: true,
+  },
+  {
     name: "Jackie",
     src: "/homepage/jackie-reel.mp4",
     poster: "/homepage/jackie-reel-poster.webp",
@@ -62,7 +74,24 @@ const work = [
     alt: "Jen event reel",
     video: true,
   },
+  {
+    src: "/homepage/work-reel-jersey.webp",
+    alt: "Reel insights showing 401,091 views",
+    phone: true,
+  },
   { name: "Erin", src: "/hot-and-viral/erin-after.webp", alt: "Erin brand content" },
+  {
+    name: "Rooftop",
+    src: "/homepage/rooftop-reel.mp4",
+    poster: "/homepage/rooftop-reel-poster.webp",
+    alt: "A woman walking across a rooftop in a black top and wide-leg pants",
+    video: true,
+  },
+  {
+    src: "/homepage/work-reel-pink.webp",
+    alt: "Reel insights showing 28,216 views",
+    phone: true,
+  },
   {
     name: "Monique",
     src: "/homepage/monique-reel.mp4",
@@ -76,16 +105,14 @@ const work = [
 ];
 
 const testimonials = [
-  { src: "/homepage/testimonials/01.webp", alt: "Client testimonial screenshot" },
-  { src: "/homepage/testimonials/02.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/07.webp", alt: "Client testimonial screenshot" },
+  { src: "/homepage/testimonials/08.webp", alt: "Client testimonial screenshot" },
   { src: "/proof/blewup.webp", alt: "Client message that a reel blew up" },
   { src: "/homepage/testimonials/03.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/04.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/05.webp", alt: "Client testimonial screenshot" },
   { src: "/proof/editing.webp", alt: "Client voice note about editing" },
   { src: "/homepage/testimonials/06.webp", alt: "Client testimonial screenshot" },
-  { src: "/homepage/testimonials/07.webp", alt: "Client testimonial screenshot" },
-  { src: "/homepage/testimonials/08.webp", alt: "Client testimonial screenshot" },
   { src: "/homepage/testimonials/09.webp", alt: "Client testimonial screenshot" },
 ];
 
@@ -170,7 +197,7 @@ export default function HomePageClient() {
         </p>
       </Split>
 
-      <Bleed src="/about/road.webp" alt="Stephanie Rose seated in a black chair" position="center 36%">
+      <ParallaxBleed src="/about/icon-chair.webp" alt="Stephanie Rose seated in a black chair" position="32% 70%">
         <p className={eyebrowClass}>The full agency</p>
         <h2 className={headlineClass}>ICON Brand Partnership</h2>
         <div className={`${bodyClass} mt-6 space-y-6 text-[#F4F4F4]`}>
@@ -185,7 +212,7 @@ export default function HomePageClient() {
         <a href="/apply" className={`${pillClass} mt-8`}>
           Apply for ICON
         </a>
-      </Bleed>
+      </ParallaxBleed>
 
       <Split
         src="/about/stephanie-car.webp"
@@ -208,9 +235,17 @@ export default function HomePageClient() {
         </div>
         <div className="mt-12 flex w-full items-stretch gap-0 overflow-x-auto">
           {work.map((item) => (
-            <figure key={`${item.name}-${item.src}`} className="w-[78vw] max-w-[420px] shrink-0">
+            <figure key={item.src} className="w-[78vw] max-w-[420px] shrink-0">
               <div className="flex h-[min(70vh,760px)] items-center justify-center bg-[var(--theme-bg)]">
-                {item.video ? (
+                {item.phone ? (
+                  <div className="w-[min(70vw,340px)] rounded-[1.7rem] border-[8px] border-[#2c2c2c] bg-[#111111] p-1.5">
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      className="block h-auto max-h-[min(54vh,520px)] w-full rounded-[1.15rem] object-contain"
+                    />
+                  </div>
+                ) : item.video ? (
                   <InViewVideo
                     className="h-full w-full object-contain"
                     src={item.src}
@@ -221,9 +256,11 @@ export default function HomePageClient() {
                   <img src={item.src} alt={item.alt} className="h-full w-full object-contain" />
                 )}
               </div>
-              <figcaption className="px-3 py-3 text-center text-[13px] uppercase tracking-[0.2em] text-[var(--theme-text)]">
-                {item.name}
-              </figcaption>
+              {item.name ? (
+                <figcaption className="px-3 py-3 text-center text-[13px] uppercase tracking-[0.2em] text-[var(--theme-text)]">
+                  {item.name}
+                </figcaption>
+              ) : null}
             </figure>
           ))}
         </div>
