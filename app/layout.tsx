@@ -88,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`h-full w-full ${dmSans.variable} ${cormorantGaramond.variable} ${bodoniModa.variable}`}>
       <head>
         <meta name="p:domain_verify" content="12b6f42affb7537b4f78a6f420394653" />
+        <meta name="business-profile-verification" content="0yFGss4GLPhf2hGQUdwo6qZE7DEEoa_lqKLx8oPXyu0" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd }} />
       </head>
       <body 
