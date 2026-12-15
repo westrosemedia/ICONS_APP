@@ -120,6 +120,9 @@ const testimonials = [
 const linkClass =
   "text-[13px] font-normal uppercase tracking-[0.2em] text-[var(--accent-orange)] underline decoration-[var(--accent-orange)] underline-offset-4";
 
+const heroPillClass =
+  "is-outline inline-flex items-center justify-center rounded-full border border-[var(--accent-orange)] bg-transparent px-7 py-3 text-center text-[11px] font-normal uppercase tracking-[0.18em] text-[#F4F4F4] hover:text-[var(--accent-orange)]";
+
 export default function HomePageClient() {
   return (
     <div className="bg-[var(--theme-bg)] text-[var(--theme-text)]">
@@ -128,18 +131,19 @@ export default function HomePageClient() {
         <div className="pointer-events-none absolute inset-0 z-[1] bg-[var(--theme-overlay)]" />
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-10 pt-28 text-center">
           <h1 className={headlineClass}>The art of being impossible to ignore.</h1>
-          <p className={`${bodyClass} mt-6 text-[#F4F4F4]`}>
+          <img src="/brand/monogram-white.svg" alt="" className="mt-6 h-10 w-auto" />
+          <p className="mx-auto mt-6 max-w-[680px] text-center text-[16px] font-normal leading-[1.6] tracking-[-0.02em] text-[#F4F4F4] md:text-[18px]">
             We build you and your brand the social capital that opens doors, with luxury content and strategy.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="/apply" className={pillClass}>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="/apply" className={heroPillClass}>
               Apply for ICON
             </a>
-            <a href="/programs" className={pillClass}>
+            <a href="/programs" className={heroPillClass}>
               Explore Programs
             </a>
           </div>
-          <a href={LEAD_URL} className={`${linkClass} mt-6 inline-block`} target="_blank" rel="noopener noreferrer">
+          <a href={LEAD_URL} className="mt-5 inline-block text-[11px] font-normal uppercase tracking-[0.18em] text-[var(--accent-orange)] underline decoration-[var(--accent-orange)] underline-offset-4" target="_blank" rel="noopener noreferrer">
             Or start with the free video
           </a>
         </div>
