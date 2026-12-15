@@ -342,14 +342,14 @@ export default function CadencePageClient() {
               href={CADENCE_APP.login}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-[#F4F4F4] px-10 py-[18px] text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4]"
+              className="inline-flex items-center justify-center rounded-full border border-[var(--accent-orange)] bg-transparent px-10 py-[18px] text-[13px] font-normal uppercase tracking-[0.2em] text-[#F4F4F4] hover:text-[var(--accent-orange)]"
             >
               Log in
             </a>
             <Link
               href="/cadence#pricing"
               scroll
-              className="inline-flex items-center justify-center rounded-full border border-[#F4F4F4] px-10 py-[18px] text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4]"
+              className="inline-flex items-center justify-center rounded-full border border-[var(--accent-orange)] bg-transparent px-10 py-[18px] text-[13px] font-normal uppercase tracking-[0.2em] text-[#F4F4F4] hover:text-[var(--accent-orange)]"
             >
               Choose a plan
             </Link>
@@ -357,8 +357,8 @@ export default function CadencePageClient() {
           <p className="mx-auto mt-8 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#F4F4F4]">
             Cadence is a professional social media scheduling platform built for business owners who are done letting inconsistency quietly undermine everything they have built. Schedule across 13 platforms. Stay visible. Show up with the same level of intention every single week.
           </p>
-          <Link href="/" className="mt-8 inline-block text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4] underline underline-offset-4">
-            West Rose Media
+          <Link href="/" aria-label="West Rose Media" className="mt-8 inline-flex justify-center">
+            <img src="/brand/wordmark-white.svg" alt="" className="h-4 w-auto" />
           </Link>
         </div>
       </section>
@@ -540,7 +540,7 @@ export default function CadencePageClient() {
               />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.32em] text-black/45">West Rose Media</p>
+              <img src="/brand/wordmark-black.svg" alt="West Rose Media" className="mx-auto h-4 w-auto" />
               <h2 className={`${DISPLAY} mt-4 text-4xl leading-[0.98] text-[#141414] sm:text-5xl`}>
                 Built by a brand studio. Designed for founders who take their brand seriously.
               </h2>
@@ -807,9 +807,9 @@ export default function CadencePageClient() {
         </div>
       </section>
 
-      <div className="border-t border-black/10 py-8 text-center text-[11px] uppercase tracking-[0.22em] text-black/45">
-        <Link href="/" className="hover:text-black">
-          West Rose Media
+      <div className="border-t border-[var(--accent-maroon)] py-8 text-center">
+        <Link href="/" aria-label="West Rose Media" className="inline-flex justify-center">
+          <img src="/brand/wordmark-black.svg" alt="" className="mx-auto h-4 w-auto" />
         </Link>
       </div>
     </div>

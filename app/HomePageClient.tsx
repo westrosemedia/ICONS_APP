@@ -117,7 +117,8 @@ const testimonials = [
   { src: "/homepage/testimonials/09.webp", alt: "Client testimonial screenshot" },
 ];
 
-const linkClass = "text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4] underline underline-offset-4";
+const linkClass =
+  "text-[13px] font-normal uppercase tracking-[0.2em] text-[var(--accent-orange)] underline decoration-[var(--accent-orange)] underline-offset-4";
 
 export default function HomePageClient() {
   return (
@@ -145,7 +146,7 @@ export default function HomePageClient() {
         <ul className="relative z-10 grid grid-cols-2 gap-x-4 gap-y-6 px-6 pb-8 md:grid-cols-4">
           {proof.map((item) => (
             <li key={item.number} className="text-center">
-              <p className="font-[family-name:var(--theme-font-display)] text-[42px] leading-none text-[#F4F4F4] md:text-[72px]">{item.number}</p>
+              <p className="font-[family-name:var(--theme-font-display)] text-[42px] font-medium leading-none tracking-[-0.03em] text-[var(--accent-orange)] md:text-[72px]">{item.number}</p>
               <p className={statLabelClass}>{item.caption}</p>
             </li>
           ))}
@@ -259,7 +260,7 @@ export default function HomePageClient() {
                 )}
               </div>
               {item.name ? (
-                <figcaption className="px-3 py-3 text-center text-[13px] uppercase tracking-[0.2em] text-[var(--theme-text)]">
+                <figcaption className="px-3 py-3 text-center text-[18px] font-normal uppercase tracking-[-0.02em] text-[var(--theme-text)] md:text-[20px]">
                   {item.name}
                 </figcaption>
               ) : null}

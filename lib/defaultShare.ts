@@ -5,8 +5,8 @@ export const defaultShareDescription =
   "West Rose Media is a social media agency and brand photography studio for women founders across Canada and the US. Founded by Stephanie Rose.";
 
 export const defaultShareImage = {
-  url: "/og/homepage-hero.webp",
+  url: "/og/wrm-share.webp",
   width: 1200,
   height: 630,
-  alt: "Stephanie Rose",
+  alt: "West Rose Media",
 };

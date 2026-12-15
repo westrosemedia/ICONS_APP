@@ -1,5 +1,5 @@
 import "./globals.css";
-import { DM_Sans, Cormorant_Garamond, Bodoni_Moda } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import PerformanceMonitor from "@/components/PerformanceMonitor";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -9,31 +9,6 @@ import { siteJsonLd } from "@/lib/siteSchema";
 import AosInit from "@/components/AosInit";
 import SiteChrome from "@/components/SiteChrome";
 import StaleCacheCleanup from "@/components/StaleCacheCleanup";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-  preload: true,
-});
-
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-cormorant-garamond",
-  display: "swap",
-  preload: true,
-});
-
-const bodoniModa = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-wrm-display",
-  display: "swap",
-  preload: false,
-});
-
 
 export const metadata = {
   title: "West Rose Media | Brand Photography + Event Coverage | Calgary, Vancouver, Toronto",
@@ -80,12 +55,19 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
+  icons: {
+    icon: [
+      { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/favicon-16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180" }],
+  },
 };
 // Force deployment update - latest changes
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`h-full w-full ${dmSans.variable} ${cormorantGaramond.variable} ${bodoniModa.variable}`}>
+    <html lang="en" className={`h-full w-full ${GeistSans.variable}`}>
       <head>
         <meta name="p:domain_verify" content="12b6f42affb7537b4f78a6f420394653" />
         <meta name="business-profile-verification" content="83BUQnS2ChDSEfe-1QTz_bMbtJwiDN5L2cURk4i4Vlo" />

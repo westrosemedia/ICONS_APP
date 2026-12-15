@@ -28,21 +28,53 @@
     color: inherit;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-cormorant-garamond);
-    font-weight: 600;
+  body {
+    font-family: var(--font-geist-sans), sans-serif;
+    font-weight: 400;
     letter-spacing: -0.02em;
-    line-height: 1.05;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-geist-sans), sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
     text-rendering: optimizeLegibility;
+  }
+
+  .wrm {
+    font-size: 22px;
+  }
+
+  .wrm :where(h1) {
+    font-size: clamp(2.5rem, 6.4vw, 100px);
+  }
+
+  .wrm :where(h2) {
+    font-size: clamp(2rem, 4.8vw, 75px);
+  }
+
+  .wrm :where(h3) {
+    font-size: clamp(1.75rem, 3.8vw, 60px);
+  }
+
+  .wrm :where(h4) {
+    font-size: clamp(1.5rem, 2.2vw, 36px);
+  }
+
+  @media (min-width: 768px) {
+    .wrm {
+      font-size: 24px;
+    }
   }
 }
 
 @layer components {
   /* Premium Editorial Typography */
   .text-elegant {
-    font-family: var(--font-cormorant-garamond);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-geist-sans), sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
     line-height: 1.15;
   }
 
@@ -53,20 +85,13 @@
     font-weight: 400;
   }
 
-  .text-hero {
-    font-size: clamp(3.6rem, 9.6vw, 7.2rem);
-    line-height: 1.02;
-    font-weight: 600;
-    font-family: var(--font-cormorant-garamond);
-    letter-spacing: -0.02em;
-  }
-
+  .text-hero,
   .text-display {
-    font-size: clamp(2.4rem, 6vw, 4.8rem);
-    line-height: 1.08;
-    font-weight: 600;
-    font-family: var(--font-cormorant-garamond);
-    letter-spacing: -0.02em;
+    font-size: clamp(3rem, 8vw, 150px);
+    line-height: 0.95;
+    font-weight: 500;
+    font-family: var(--font-geist-sans), sans-serif;
+    letter-spacing: -0.03em;
   }
 
   /* Editorial Layout */
@@ -82,12 +107,13 @@
 
   /* Premium Buttons */
   .btn {
-    @apply inline-flex items-center justify-center px-10 py-5 text-base font-medium transition-colors duration-300 ease-out;
+    @apply inline-flex items-center justify-center px-10 py-5 text-base font-normal transition-colors duration-300 ease-out;
     @apply bg-black text-white border-0 rounded-lg;
     @apply hover:bg-gray-800 hover:transform hover:-translate-y-1 hover:shadow-lg;
     @apply focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2;
-    font-family: var(--font-dm-sans);
-    letter-spacing: 0.025em;
+    font-family: var(--font-geist-sans), sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
     text-decoration: none;
   }
 
@@ -96,7 +122,14 @@
   }
 
   .btn-outline {
-    @apply bg-transparent border-2 border-black text-black hover:bg-black hover:text-white rounded-lg;
+    @apply bg-transparent border-2 text-black rounded-lg;
+    border-color: var(--accent-orange);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+    background: transparent;
   }
 
   .btn-ghost {
@@ -143,9 +176,17 @@
   }
 
   .text-caption {
-    @apply text-sm text-gray-500 uppercase tracking-wider;
-    font-family: var(--font-dm-sans);
-    letter-spacing: 0.1em;
+    @apply text-gray-500 uppercase;
+    font-family: var(--font-geist-sans), sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 768px) {
+    .text-caption {
+      font-size: 20px;
+    }
   }
 
   /* Animations */
@@ -220,18 +261,52 @@
   --theme-text: #ccccce;
   --theme-text-strong: #f4f4f4;
   --theme-ink: #141414;
-  --theme-paper: #f4f1eb;
-  --theme-font-display: var(--font-wrm-display), "Times New Roman", serif;
-  --theme-font-sans: var(--font-dm-sans), sans-serif;
-  --theme-headline: clamp(2.75rem, 2.2rem + 3.2vw, 6rem);
+  --theme-paper: #ffffff;
+  --accent-orange: #e56b45;
+  --accent-maroon: #4c1114;
+  --font-geist: var(--font-geist-sans), sans-serif;
+  --font-wrm-display: var(--font-geist);
+  --font-dm-sans: var(--font-geist);
+  --font-cormorant-garamond: var(--font-geist);
+  --font-cadence-display: var(--font-geist);
+  --theme-font-display: var(--font-geist);
+  --theme-font-sans: var(--font-geist);
+  --theme-h1: clamp(2.5rem, 6.4vw, 100px);
+  --theme-h2: clamp(2rem, 4.8vw, 75px);
+  --theme-h3: clamp(1.75rem, 3.8vw, 60px);
+  --theme-h4: clamp(1.5rem, 2.2vw, 36px);
+  --theme-headline: var(--theme-h1);
   --theme-overlay: rgb(2 4 5 / 0.5);
 }
 
 .wrm :where(h1, h2, h3, h4) {
   font-family: var(--theme-font-display);
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
   color: var(--theme-text-strong);
+}
+
+.wrm .on-light .is-eyebrow {
+  color: var(--accent-maroon);
+}
+
+.wrm .on-light .is-outline {
+  border-color: var(--accent-maroon);
+  color: #141414;
+}
+
+.wrm .on-light .is-outline:hover {
+  border-color: var(--accent-maroon);
+  color: var(--accent-maroon);
+}
+
+.wrm :is(
+  [class*="bg-[#FAF7F2]"],
+  [class*="bg-[#f4f1eb]"],
+  [class*="bg-[#E8E4DD]"],
+  [class*="bg-[#f7f4ef]"]
+) {
+  background-color: #ffffff;
 }
 
 /* Cream and paper pages keep dark type. Dark bands inside them stay light. */

@@ -22,7 +22,13 @@ const nav = [
 ] as const;
 
 const linkClass =
-  "text-[12px] font-medium uppercase tracking-[0.2em] text-[#CCCCCE] transition-colors hover:text-[#F4F4F4]";
+  "text-[12px] font-normal uppercase tracking-[0.2em] text-[#CCCCCE] transition-colors hover:text-[var(--accent-orange)]";
+
+function navClass(pathname: string, href: string) {
+  return pathname === href
+    ? "text-[12px] font-normal uppercase tracking-[0.2em] text-[var(--accent-orange)]"
+    : linkClass;
+}
 
 export default function SiteHeader() {
   const pathname = usePathname() || "/";
@@ -64,21 +70,18 @@ export default function SiteHeader() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 ${solid || open ? "bg-[#020405]" : "bg-transparent"}`}>
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-14">
-        <Link
-          href="/"
-          className="font-[family-name:var(--font-wrm-display)] text-[1.7rem] leading-none tracking-[-0.03em] text-[#F4F4F4]"
-        >
-          West Rose Media
+        <Link href="/" aria-label="West Rose Media" className="inline-flex shrink-0 items-center">
+          <img src="/brand/wordmark-white.svg" alt="" className="h-4 w-auto md:h-[22px]" />
         </Link>
 
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
-          <Link href="/the-work" className={linkClass}>
+          <Link href="/the-work" className={navClass(pathname, "/the-work")}>
             The Work
           </Link>
-          <Link href="/icon" className={linkClass}>
+          <Link href="/icon" className={navClass(pathname, "/icon")}>
             ICON
           </Link>
-          <Link href="/cadence" className={linkClass}>
+          <Link href="/cadence" className={navClass(pathname, "/cadence")}>
             Cadence
           </Link>
           <div className="relative" ref={programsRef}>
@@ -100,7 +103,7 @@ export default function SiteHeader() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block px-4 py-3 text-[12px] font-medium uppercase tracking-[0.16em] text-[#CCCCCE] hover:text-[#F4F4F4]"
+                    className="block px-4 py-3 text-[12px] font-normal uppercase tracking-[0.16em] text-[#CCCCCE] hover:text-[var(--accent-orange)]"
                   >
                     {item.label}
                   </Link>
@@ -109,13 +112,13 @@ export default function SiteHeader() {
             ) : null}
           </div>
           {nav.slice(3).map((item) => (
-            <Link key={item.href} href={item.href} className={linkClass}>
+            <Link key={item.href} href={item.href} className={navClass(pathname, item.href)}>
               {item.label}
             </Link>
           ))}
           <Link
             href="/apply"
-            className="inline-flex items-center justify-center bg-[#F4F4F4] px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#020405] hover:bg-[#CCCCCE]"
+            className="inline-flex items-center justify-center border border-transparent bg-[#F4F4F4] px-5 py-3 text-[11px] font-normal uppercase tracking-[0.18em] text-[#020405] hover:border-[var(--accent-orange)]"
           >
             Apply for ICON
           </Link>
@@ -137,26 +140,26 @@ export default function SiteHeader() {
           <nav className="flex flex-col px-6 py-8" aria-label="Mobile">
             <Link
               href="/the-work"
-              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+              className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/the-work" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
             >
               The Work
             </Link>
             <Link
               href="/icon"
-              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+              className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/icon" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
             >
               ICON
             </Link>
             <Link
               href="/cadence"
-              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+              className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/cadence" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
             >
               Cadence
             </Link>
-            <div className="border-b border-[#CCCCCE]/15" ref={mobileProgramsRef}>
+            <div className="border-b border-[var(--accent-orange)]" ref={mobileProgramsRef}>
               <button
                 type="button"
-                className="w-full py-4 text-left font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+                className="w-full py-4 text-left font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] text-[#F4F4F4]"
                 aria-expanded={programsOpen}
                 onClick={() => setProgramsOpen((value) => !value)}
               >
@@ -178,19 +181,19 @@ export default function SiteHeader() {
             </div>
             <Link
               href="/about"
-              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+              className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/about" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
             >
               About
             </Link>
             <Link
               href="/contact"
-              className="border-b border-[#CCCCCE]/15 py-4 font-[family-name:var(--font-wrm-display)] text-4xl tracking-[-0.03em] text-[#F4F4F4]"
+              className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/contact" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
             >
               Contact
             </Link>
             <Link
               href="/apply"
-              className="mt-8 inline-flex w-fit items-center justify-center bg-[#F4F4F4] px-6 py-4 text-[11px] font-medium uppercase tracking-[0.18em] text-[#020405]"
+              className="mt-8 inline-flex w-fit items-center justify-center border border-transparent bg-[#F4F4F4] px-6 py-4 text-[11px] font-normal uppercase tracking-[0.18em] text-[#020405] hover:border-[var(--accent-orange)]"
             >
               Apply for ICON
             </Link>

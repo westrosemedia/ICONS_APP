@@ -21,6 +21,7 @@
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",
     "@radix-ui/react-slot": "^1.2.3",
+    "@tailwindcss/typography": "^0.5.16",
     "@types/nodemailer": "^7.0.1",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
@@ -31,9 +32,9 @@
     "dotenv": "^17.2.2",
     "firebase": "^11.10.0",
     "firebase-admin": "^13.5.0",
-    "@tailwindcss/typography": "^0.5.16",
     "framer-motion": "^12.23.18",
     "fuse.js": "^7.1.0",
+    "geist": "^1.10.0",
     "lucide-react": "^0.544.0",
     "next": "15.3.6",
     "nodemailer": "^7.0.6",
