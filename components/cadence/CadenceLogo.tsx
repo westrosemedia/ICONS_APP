@@ -31,9 +31,9 @@ export function CadenceLogo({
     <Link href={href} className={cn("block select-none", className)}>
       <Image
         src={src}
-        alt="Cadence by West Rose Media"
-        width={360}
-        height={120}
+        alt="Cadence"
+        width={variant === "dark" ? 1565 : 1295}
+        height={variant === "dark" ? 390 : 320}
         priority={priority}
         className={cn(
           "h-auto w-full object-contain object-left",
