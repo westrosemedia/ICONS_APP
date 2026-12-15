@@ -20,8 +20,16 @@ function OfferLink({ offer, className }: { offer: ProgramOffer; className: strin
   );
 }
 
-export default function ProgramCards({ size }: { size: "page" | "strip" }) {
+export default function ProgramCards({
+  size,
+  buttonTone,
+}: {
+  size: "page" | "strip";
+  buttonTone?: "maroon";
+}) {
   const compact = size === "strip";
+  const offerButtonClass =
+    buttonTone === "maroon" ? buttonClass.replace("text-[#020405]", "text-[#4C1114]") : buttonClass;
 
   return (
     <ul className={`grid grid-cols-1 gap-4 md:grid-cols-2 ${compact ? "md:gap-4" : "md:gap-6"}`}>
@@ -53,7 +61,7 @@ export default function ProgramCards({ size }: { size: "page" | "strip" }) {
             ) : null}
             <OfferLink
               offer={offer}
-              className={`${buttonClass} ${compact ? "px-4 py-2.5 text-sm" : "px-5 py-3 text-base"}`}
+              className={`${offerButtonClass} ${compact ? "px-4 py-2.5 text-sm" : "px-5 py-3 text-base"}`}
             />
           </article>
         </li>
