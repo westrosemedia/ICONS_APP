@@ -18,10 +18,10 @@ const footerLinks = [
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--accent-orange)] bg-[#020405] text-[#CCCCCE]">
+    <footer className="border-t border-[var(--accent-orange)] bg-[#4C1114] text-white">
       <div className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14">
         <div className="flex flex-col items-center">
-          <img src="/brand/monogram-white.svg" alt="" className="h-16 w-auto" />
+          <img src="/brand/monogram-orange.svg" alt="" className="h-16 w-auto" />
           <img src="/brand/wordmark-white.svg" alt="West Rose Media" className="mt-4 h-5 w-auto" />
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3">
@@ -35,7 +35,7 @@ export default function SiteFooter() {
         </ul>
         <div className="mt-12 flex flex-col gap-8 border-t border-[var(--accent-orange)] pt-8 md:flex-row md:items-center md:justify-between">
           <SocialMediaLinks />
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#CCCCCE]/70">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-white/80">
             © {new Date().getFullYear()} West Rose Media
           </p>
         </div>
