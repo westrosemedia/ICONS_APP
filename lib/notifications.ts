@@ -80,8 +80,8 @@ export class NotificationService {
     if (Notification.permission === 'granted') {
       const notification = new Notification(payload.title, {
         body: payload.body,
-        icon: payload.icon || '/logo.png',
-        badge: payload.badge || '/logo.png',
+        icon: payload.icon || '/brand/icon-192.png',
+        badge: payload.badge || '/brand/favicon-32.png',
         tag: payload.tag,
         data: payload.data
       });

@@ -380,7 +380,7 @@ export default function PowerHourPage() {
       <div className="border-t border-gray-800 py-12">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <div className="mb-6">
-            <h3 className="text-2xl font-bold mb-2">West Rose Media</h3>
+            <img src="/brand/wordmark-white.svg" alt="West Rose Media" className="mx-auto mb-2 h-5 w-auto" />
             <p className="text-gray-400">Strategic Brand Transformation</p>
           </div>
           <p className="text-gray-500 text-sm">

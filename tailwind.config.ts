@@ -10,9 +10,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-dm-sans)", ...defaultTheme.fontFamily.sans],
-        heading: ["var(--font-cormorant-garamond)", ...defaultTheme.fontFamily.serif],
-        serif: ["var(--font-cormorant-garamond)", ...defaultTheme.fontFamily.serif],
+        sans: ["var(--font-geist-sans)", ...defaultTheme.fontFamily.sans],
+        heading: ["var(--font-geist-sans)", ...defaultTheme.fontFamily.sans],
+        serif: ["var(--font-geist-sans)", ...defaultTheme.fontFamily.sans],
       },
       colors: {
         black: "#000000",

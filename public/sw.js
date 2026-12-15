@@ -1,4 +1,4 @@
-const CACHE_NAME = 'icons-app-v5';
+const CACHE_NAME = 'icons-app-v6';
 const urlsToCache = [
   '/',
   '/dashboard',
@@ -6,8 +6,8 @@ const urlsToCache = [
   '/settings',
   '/privacy',
   '/manifest.json',
-  '/logo.png',
-  '/logo-inverse.png',
+  '/brand/favicon-32.png',
+  '/brand/icon-192.png',
   'https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/KR_SR_080.jpg?alt=media&token=d485b703-9e16-48e0-baeb-09c3e7dc0f35',
   'https://firebasestorage.googleapis.com/v0/b/iconsapp-fa44c.firebasestorage.app/o/Selects_003.jpg?alt=media&token=62172af0-d2ad-4af1-a500-eb8a48d795a3'
 ];
@@ -57,8 +57,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('push', (event) => {
   const options = {
     body: event.data ? event.data.text() : 'New notification from ICONS',
-    icon: '/logo.png',
-    badge: '/logo.png',
+    icon: '/brand/icon-192.png',
+    badge: '/brand/favicon-32.png',
     vibrate: [100, 50, 100],
     data: {
       dateOfArrival: Date.now(),
@@ -68,12 +68,12 @@ self.addEventListener('push', (event) => {
       {
         action: 'explore',
         title: 'View',
-        icon: '/logo.png'
+        icon: '/brand/icon-192.png'
       },
       {
         action: 'close',
         title: 'Close',
-        icon: '/logo.png'
+        icon: '/brand/icon-192.png'
       }
     ]
   };

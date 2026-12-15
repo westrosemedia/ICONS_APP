@@ -139,7 +139,7 @@ export default function CityFounderPage({ h1 }: { h1: string }) {
                   <img src={item.src} alt={item.alt} className="h-full w-full object-contain" />
                 )}
               </div>
-              <figcaption className="px-3 py-3 text-center text-[13px] uppercase tracking-[0.2em] text-[var(--theme-text)]">
+              <figcaption className="px-3 py-3 text-center text-[18px] font-normal uppercase tracking-[-0.02em] text-[var(--theme-text)] md:text-[20px]">
                 {item.name}
               </figcaption>
             </figure>
