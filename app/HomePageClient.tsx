@@ -83,6 +83,12 @@ const work = [
     video: true,
   },
   {
+    src: "/the-work/aditi-07.mp4",
+    poster: "/the-work/aditi-07-poster.webp",
+    alt: "Aditi sitting at a bar",
+    video: true,
+  },
+  {
     src: "/homepage/work-reel-pink.webp",
     alt: "Reel insights showing 28,216 views",
     phone: true,
