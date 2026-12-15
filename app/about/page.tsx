@@ -111,6 +111,7 @@ export default function AboutPage() {
 
       <section className="on-light flex min-h-[80vh] w-full items-center bg-white px-6 py-[120px]">
         <div className="mx-auto w-full max-w-[680px] text-center">
+          <img src="/brand/monogram-black.svg" alt="" className="mx-auto mb-8 h-10 w-auto" />
           <h2 className={inkHeadline}>My Story</h2>
           <div className="mt-8 space-y-6 text-left text-[20px] font-light leading-[1.6] text-[#141414]">
             {storyParagraphs.map((paragraph) => (

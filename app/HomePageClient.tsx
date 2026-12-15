@@ -147,7 +147,7 @@ export default function HomePageClient() {
           {proof.map((item) => (
             <li key={item.number} className="text-center">
               <p className="font-[family-name:var(--theme-font-display)] text-[42px] font-medium leading-none tracking-[-0.03em] text-[var(--accent-orange)] md:text-[72px]">{item.number}</p>
-              <p className={statLabelClass}>{item.caption}</p>
+              <p className="mt-3 text-[12px] font-normal uppercase tracking-[0.2em] text-[var(--theme-text)] md:text-[20px]">{item.caption}</p>
             </li>
           ))}
         </ul>
@@ -189,6 +189,7 @@ export default function HomePageClient() {
         alt="Stephanie Rose photographing in a warehouse"
         position="center 42%"
         photo="right"
+        hidePhotoOnMobile
       >
         <p className={eyebrowClass}>Why it hasn&apos;t worked</p>
         <h2 className={headlineClass}>Content that sells takes a full team.</h2>
@@ -281,6 +282,14 @@ export default function HomePageClient() {
           </a>
         </div>
       </section>
+
+      <div className="w-full" aria-hidden="true">
+        <img
+          src="/brand/break-orange-on-maroon.webp"
+          alt=""
+          className="block h-auto w-full"
+        />
+      </div>
 
       <Bleed src="/bts-gimbal.webp" alt="A woman filming with a camera gimbal" position="center 42%">
         <p className={eyebrowClass}>Client results</p>
@@ -398,11 +407,20 @@ export default function HomePageClient() {
         </a>
       </Split>
 
-      <section className="flex min-h-[80vh] w-full items-center bg-[var(--theme-bg)] px-6 py-[120px]">
+      <div className="w-full" aria-hidden="true">
+        <img
+          src="/brand/break-maroon-on-orange.webp"
+          alt=""
+          className="block h-auto w-full"
+        />
+      </div>
+
+      <section className="flex min-h-[80vh] w-full items-center bg-[#4C1114] px-6 py-[120px] text-white">
         <div className="mx-auto w-full max-w-[680px] text-center">
+          <img src="/brand/monogram-white.svg" alt="" className="mx-auto mb-8 h-10 w-auto" />
           <p className={eyebrowClass}>Your next step</p>
           <h2 className={headlineClass}>Your business already earned a team.</h2>
-          <p className={`${bodyClass} mt-6`}>
+          <p className={`${bodyClass} mt-6 !text-white`}>
             ICON is by application, and Stephanie reviews every one personally. Want to start with strategy? Book a 1:1
             call this week.
           </p>

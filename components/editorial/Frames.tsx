@@ -43,6 +43,7 @@ export function Split({
   photo = "left",
   panel = "dark",
   fit = "cover",
+  hidePhotoOnMobile = false,
   children,
 }: {
   src: string;
@@ -51,12 +52,13 @@ export function Split({
   photo?: "left" | "right";
   panel?: "dark" | "light";
   fit?: "cover" | "contain";
+  hidePhotoOnMobile?: boolean;
   children: ReactNode;
 }) {
   const light = panel === "light";
   return (
     <section className="grid min-h-[80vh] w-full grid-cols-1 md:grid-cols-2">
-      <div className={`relative min-h-[70vh] w-full bg-[#0b0d10] md:min-h-full ${photo === "right" ? "md:order-2" : ""}`}>
+      <div className={`relative min-h-[70vh] w-full bg-[#0b0d10] md:min-h-full ${photo === "right" ? "md:order-2" : ""} ${hidePhotoOnMobile ? "hidden md:block" : ""}`}>
         <img
           src={src}
           alt={alt}

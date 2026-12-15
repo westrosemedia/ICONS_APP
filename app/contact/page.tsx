@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { defaultShareImage } from "@/lib/defaultShare";
+import SocialMediaLinks from "@/components/SocialMediaLinks";
 import SproutStudioLeadForm from "@/components/SproutStudioLeadForm";
 
 const title = "Contact | West Rose Media";
@@ -28,6 +29,9 @@ export default function ContactPage() {
               admin@westrosemedia.com
             </a>
           </p>
+          <div className="mt-8">
+            <SocialMediaLinks variant="contact" />
+          </div>
           <a
             href="/apply"
             className="mt-10 inline-flex rounded-full border border-[#F4F4F4] px-10 py-[18px] text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4]"

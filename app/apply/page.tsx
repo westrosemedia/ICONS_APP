@@ -18,6 +18,7 @@ export default function ApplyPage() {
     <main className="min-h-screen bg-white text-black">
       <section className="section-padding">
         <div className="container-elegant max-w-3xl">
+          <img src="/brand/monogram-white.svg" alt="" className="mx-auto mb-10 h-10 w-auto" />
           <SproutStudioLeadForm leadFormId="1860679" className="w-full flex justify-center" />
         </div>
       </section>

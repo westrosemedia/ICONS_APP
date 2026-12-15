@@ -10,9 +10,50 @@ export type WorkClient = {
   photos: WorkPhoto[];
 };
 
+const otherProjectStills = [
+  "vwr0018",
+  "vwr0572",
+  "vwr0843",
+  "vwr1132",
+  "vwr1239",
+  "vwr1278",
+  "vwr1307",
+  "vwr1891",
+  "vwr2040",
+  "vwr2148",
+  "vwr2632",
+  "vwr2679",
+  "vwr2877",
+  "vwr2896",
+  "vwr2904",
+  "vwr3090",
+  "vwr3138",
+  "vwr3349",
+  "vwr3429",
+  "vwr4519",
+  "vwr4938",
+  "vwr5003",
+  "vwr5055",
+  "vwr5122",
+  "vwr5206",
+  "vwr5983",
+  "vwr6059",
+  "vwr7678",
+  "vwr7758",
+  "vwr7792",
+  "vwr8249",
+  "vwr8294",
+  "vwr8434",
+  "vwr8562",
+  "vwr9483",
+] as const;
+
 export const otherWork: { videos: WorkVideo[]; photos: WorkPhoto[] } = {
   videos: [],
-  photos: [],
+  photos: otherProjectStills.map((id) => ({
+    src: `/the-work/other-${id}.webp`,
+    alt: "Other clients and projects",
+  })),
 };
 
 export const workClients: WorkClient[] = [
@@ -75,7 +116,7 @@ export const workClients: WorkClient[] = [
     ],
   },
   {
-    name: "Aditi Loveridge",
+    name: "Aditi",
     instagram: [{ handle: "@aditiloveridge", href: "https://www.instagram.com/aditiloveridge/" }],
     result: "Social activist, opening an in-person coffee shop and event space for LGBTQIA+ and BIPOC people.",
     videos: [],
