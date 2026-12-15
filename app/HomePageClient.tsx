@@ -189,6 +189,7 @@ export default function HomePageClient() {
         alt="Stephanie Rose photographing in a warehouse"
         position="center 42%"
         photo="right"
+        hidePhotoOnMobile
       >
         <p className={eyebrowClass}>Why it hasn&apos;t worked</p>
         <h2 className={headlineClass}>Content that sells takes a full team.</h2>
