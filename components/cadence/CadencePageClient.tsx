@@ -330,6 +330,9 @@ export default function CadencePageClient() {
         <div className="absolute inset-0 bg-[var(--theme-overlay)]" />
         <div className="relative z-10 w-full px-6 py-[120px] text-center">
           <CadenceLogo variant="light" href="#top" priority className="mx-auto w-[280px]" />
+          <Link href="/" aria-label="West Rose Media" className="mt-5 inline-flex justify-center">
+            <img src="/brand/wordmark-white.svg" alt="" className="h-4 w-auto" />
+          </Link>
           <p className="mt-8 text-[13px] uppercase tracking-[0.25em] text-[#F4F4F4]">Cadence</p>
           <h1 className="mx-auto mt-4 max-w-[16ch] font-[family-name:var(--font-cadence-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
             Your content should be as consistent as your <span className="italic">work ethic.</span>
@@ -357,11 +360,12 @@ export default function CadencePageClient() {
           <p className="mx-auto mt-8 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#F4F4F4]">
             Cadence is a professional social media scheduling platform built for business owners who are done letting inconsistency quietly undermine everything they have built. Schedule across 13 platforms. Stay visible. Show up with the same level of intention every single week.
           </p>
-          <Link href="/" aria-label="West Rose Media" className="mt-8 inline-flex justify-center">
-            <img src="/brand/wordmark-white.svg" alt="" className="h-4 w-auto" />
-          </Link>
         </div>
       </section>
+
+      <div className="w-full" aria-hidden="true">
+        <img src="/brand/break-orange-on-maroon.webp" alt="" className="block h-auto w-full" />
+      </div>
 
       <section className="grid min-h-[80vh] w-full grid-cols-1 md:grid-cols-2">
         <div className="relative min-h-[70vh] md:min-h-full">
@@ -373,7 +377,7 @@ export default function CadencePageClient() {
         </div>
         <div className="flex items-center bg-[#f4f1eb] px-6 py-[120px] md:px-16">
           <div>
-            <p className="text-[13px] uppercase tracking-[0.25em] text-black/45">The creator tool</p>
+            <p className="text-[13px] uppercase tracking-[0.25em] text-[#4C1114]">The creator tool</p>
             <h2 id="manychat-heading" className={`${DISPLAY} mt-4 text-[length:var(--theme-headline)] leading-none text-[#141414]`}>
               Replace ManyChat, LinkTree, Buffer and Hootsuite with one tool, and for a third of the price.
             </h2>
@@ -385,15 +389,15 @@ export default function CadencePageClient() {
         <div className="container-elegant py-16 md:py-20">
           <div className="grid border border-black/10 md:grid-cols-2">
             <div className="bg-white p-8 md:p-12">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-black/45">ManyChat</p>
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#4C1114]">ManyChat</p>
               <h3 className={`${DISPLAY} mt-4 text-3xl leading-none sm:text-4xl`}>Comment to DM.</h3>
               <p className="mt-5 text-base leading-[1.65] text-black/70">
                 ManyChat is the automation tool creators use to reply to comments and messages on Instagram, TikTok, WhatsApp, and Messenger, and to turn those conversations into leads.
               </p>
             </div>
             <div className="bg-[#141414] p-8 text-[#f4f1eb] md:p-12">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-white/50">Cadence</p>
-              <h3 className={`${DISPLAY} mt-4 text-3xl leading-none sm:text-4xl`}>That conversation, on every plan.</h3>
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#E56B45]">Cadence</p>
+              <h3 className={`${DISPLAY} mt-4 text-3xl leading-none text-[#F4F4F4] sm:text-4xl`}>That conversation, on every plan.</h3>
               <p className="mt-5 text-base leading-[1.65] text-white/75">
                 Cadence replaces ManyChat, and that replacement is included in every plan. A keyword on a post or Reel replies, sends the DM, and keeps the conversation going. Leads get tagged. The inbox covers WhatsApp, Messenger, Instagram, TikTok, Telegram, SMS, and the chat on your website. AI filters the spam and marks hate speech or unhappy comments.
               </p>
@@ -404,7 +408,7 @@ export default function CadencePageClient() {
 
       <section className="border-b border-black/10" aria-labelledby="included-heading">
         <div className="container-elegant py-16 md:py-24">
-          <p className="text-[11px] uppercase tracking-[0.32em] text-black/45">Included in every plan</p>
+          <p className="text-[11px] uppercase tracking-[0.32em] text-[#4C1114]">Included in every plan</p>
           <h2 id="included-heading" className={`${DISPLAY} mt-4 max-w-4xl text-4xl leading-[0.98] sm:text-5xl lg:text-[3.4rem]`}>
             Track growth, answer every DM, run sequences, validate leads, filter comments with AI, and replace your link in bio.
           </h2>
@@ -415,7 +419,7 @@ export default function CadencePageClient() {
                 {look.shot ? (
                   <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
                     <div className={look.n === "03" ? "lg:order-2" : undefined}>
-                      <p className={`${DISPLAY} text-5xl leading-none text-black/20 sm:text-6xl`}>{look.n}</p>
+                      <p className={`${DISPLAY} text-5xl leading-none text-[#4C1114]/40 sm:text-6xl`}>{look.n}</p>
                       <h3 className={`${DISPLAY} mt-4 text-3xl leading-none sm:text-4xl`}>{look.title}</h3>
                       <p className="mt-5 max-w-md text-base leading-[1.65] text-black/70">{look.body}</p>
                     </div>
@@ -435,7 +439,7 @@ export default function CadencePageClient() {
                   </div>
                 ) : (
                   <div className="grid gap-4 sm:grid-cols-12 sm:items-baseline sm:gap-8">
-                    <p className={`${DISPLAY} text-5xl leading-none text-black/20 sm:col-span-2`}>{look.n}</p>
+                    <p className={`${DISPLAY} text-5xl leading-none text-[#4C1114]/40 sm:col-span-2`}>{look.n}</p>
                     <h3 className={`${DISPLAY} text-3xl leading-none sm:col-span-4 sm:text-4xl`}>{look.title}</h3>
                     <p className="text-base leading-[1.65] text-black/70 sm:col-span-6">{look.body}</p>
                   </div>
@@ -479,15 +483,15 @@ export default function CadencePageClient() {
 
           <div className="mt-16 grid border border-black/10 md:mt-20 md:grid-cols-2">
             <div className="bg-white p-8 md:p-12">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-black/45">Later</p>
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#4C1114]">Later</p>
               <h3 className={`${DISPLAY} mt-4 text-3xl leading-none sm:text-4xl`}>A scheduler.</h3>
               <p className="mt-5 text-base leading-[1.65] text-black/70">
                 Later&apos;s published Starter plan is a scheduler: a calendar, best times to post, AI captions, analytics, and a link in bio. The social inbox starts on their Growth plan, and that inbox is Instagram, Facebook, and TikTok comments.
               </p>
             </div>
             <div className="bg-[#141414] p-8 text-[#f4f1eb] md:p-12">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-white/50">Cadence</p>
-              <h3 className={`${DISPLAY} mt-4 text-3xl leading-none sm:text-4xl`}>The scheduler and the conversation.</h3>
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#E56B45]">Cadence</p>
+              <h3 className={`${DISPLAY} mt-4 text-3xl leading-none text-[#F4F4F4] sm:text-4xl`}>The scheduler and the conversation.</h3>
               <p className="mt-5 text-base leading-[1.65] text-white/75">
                 Every Cadence plan includes the scheduler and the conversation. The inbox covers WhatsApp, Messenger, Instagram, TikTok, Telegram, SMS, and the chat on your website, including comments, mentions, and reviews. Comment-to-DM sequences, lead tags, and the AI comment filter are on every plan. The link in bio includes the page, short links, and QR codes.
               </p>
@@ -498,7 +502,7 @@ export default function CadencePageClient() {
           <div className="mt-8 divide-y divide-black/10 border-y border-black/10">
             {WORKSPACE.map((area, index) => (
               <div key={area.title} className="grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-8">
-                <p className={`${DISPLAY} text-2xl text-black/25 md:col-span-1`}>
+                <p className={`${DISPLAY} text-2xl text-[#4C1114]/45 md:col-span-1`}>
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h4 className={`${DISPLAY} text-3xl leading-none md:col-span-3`}>{area.title}</h4>
@@ -540,6 +544,7 @@ export default function CadencePageClient() {
               />
             </div>
             <div>
+              <img src="/brand/monogram-maroon.svg" alt="" className="mx-auto mb-4 h-8 w-auto" />
               <img src="/brand/wordmark-black.svg" alt="West Rose Media" className="mx-auto h-4 w-auto" />
               <h2 className={`${DISPLAY} mt-4 text-4xl leading-[0.98] text-[#141414] sm:text-5xl`}>
                 Built by a brand studio. Designed for founders who take their brand seriously.
@@ -582,7 +587,7 @@ export default function CadencePageClient() {
           <div className="mt-14 grid gap-px border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
               <div key={f.title} className="bg-[#f4f1eb] p-8">
-                <f.icon className="h-6 w-6 text-[#141414]" strokeWidth={1.25} aria-hidden />
+                <f.icon className="h-6 w-6 text-[#4C1114]" strokeWidth={1.25} aria-hidden />
                 <h3 className={`${DISPLAY} mt-6 text-2xl leading-none`}>{f.title}</h3>
                 <p className="mt-4 text-base leading-[1.65] text-black/70">{f.body}</p>
               </div>
@@ -598,7 +603,7 @@ export default function CadencePageClient() {
           <ul className="mt-8 divide-y divide-black/10 border-y border-black/10">
             {FOR_LIST.map((line) => (
               <li key={line} className="flex gap-4 py-4 text-base leading-[1.6] text-[#141414]">
-                <Check className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#4C1114]" strokeWidth={1.5} aria-hidden />
                 <span>{line}</span>
               </li>
             ))}
@@ -616,10 +621,11 @@ export default function CadencePageClient() {
       </section>
 
       {/* Bonus */}
-      <section className="section-padding bg-[#141414] text-[#f4f1eb]" data-aos="fade-up">
-        <div className="container-elegant mx-auto max-w-3xl border border-white/15 px-8 py-12 sm:px-14 sm:py-16">
-          <p className="text-[11px] uppercase tracking-[0.32em] text-white/50">Included with every plan</p>
-          <h2 className={`${DISPLAY} mt-4 text-3xl leading-[1.02] sm:text-4xl`}>
+      <section className="section-padding bg-[#4C1114] text-[#F4F4F4]" data-aos="fade-up">
+        <div className="container-elegant mx-auto max-w-3xl border border-white/20 px-8 py-12 sm:px-14 sm:py-16">
+          <img src="/brand/monogram-white.svg" alt="" className="h-8 w-auto" />
+          <p className="mt-6 text-[11px] uppercase tracking-[0.32em] text-white/70">Included with every plan</p>
+          <h2 className={`${DISPLAY} mt-4 text-3xl leading-[1.02] text-[#F4F4F4] sm:text-4xl`}>
             Every Cadence plan includes access to the West Rose Media Telegram community.
           </h2>
           <div className="mt-6 space-y-4 text-base leading-[1.7] text-white/75">
@@ -639,7 +645,7 @@ export default function CadencePageClient() {
         id="pricing"
       >
         <div className="container-elegant">
-          <p className="text-center text-[11px] uppercase tracking-[0.32em] text-black/45">Plans</p>
+          <p className="text-center text-[11px] uppercase tracking-[0.32em] text-[#4C1114]">Plans</p>
           <h2 className={`${DISPLAY} mt-4 text-center text-5xl leading-none sm:text-6xl`}>Choose your plan.</h2>
           <p className="mx-auto mt-6 max-w-3xl text-center text-base leading-[1.7] text-black/65">
             Every plan includes a complete ManyChat replacement: progress and growth across all platforms, one inbox for every DM, full sequences, lead validation, AI that filters spam and marks hate speech or unhappy comments, and a full link in bio that can replace Linktree or Stan Store, plus all 13 platforms, Canva and Dropbox integration, native TikTok publishing, and the West Rose Media Telegram community. Save two months when you pay annually.
@@ -650,7 +656,7 @@ export default function CadencePageClient() {
               type="button"
               onClick={() => setAnnual(false)}
               className={`pb-1 text-[11px] uppercase tracking-[0.22em] ${
-                !annual ? "border-b border-[#141414] text-[#141414]" : "text-black/40"
+                !annual ? "border-b border-[#4C1114] text-[#4C1114]" : "text-black/40"
               }`}
             >
               Monthly
@@ -659,7 +665,7 @@ export default function CadencePageClient() {
               type="button"
               onClick={() => setAnnual(true)}
               className={`pb-1 text-[11px] uppercase tracking-[0.22em] ${
-                annual ? "border-b border-[#141414] text-[#141414]" : "text-black/40"
+                annual ? "border-b border-[#4C1114] text-[#4C1114]" : "text-black/40"
               }`}
             >
               Annual
@@ -680,11 +686,11 @@ export default function CadencePageClient() {
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className={`${DISPLAY} text-3xl leading-none`}>{tier.label}</h3>
                     {featured ? (
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-white/55">Most popular</span>
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#E56B45]">Most popular</span>
                     ) : null}
                   </div>
                   <div className="mt-8 flex flex-wrap items-baseline gap-3">
-                    <span className={`${DISPLAY} text-5xl leading-none`}>${price}</span>
+                    <span className={`${DISPLAY} text-5xl leading-none ${featured ? "text-[#E56B45]" : "text-[#4C1114]"}`}>${price}</span>
                     <span className={`text-sm ${featured ? "text-white/60" : "text-black/50"}`}>USD{period}</span>
                     {annual ? (
                       <span className={`text-[10px] uppercase tracking-[0.16em] ${featured ? "text-white/70" : "text-black/60"}`}>
@@ -696,7 +702,7 @@ export default function CadencePageClient() {
                   <ul className="mt-8 flex-1 space-y-3 text-sm leading-relaxed">
                     {tier.includes.map((item) => (
                       <li key={item} className="flex gap-3">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden />
+                        <Check className={`mt-0.5 h-4 w-4 shrink-0 ${featured ? "text-[#E56B45]" : "text-[#4C1114]"}`} strokeWidth={1.5} aria-hidden />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -705,8 +711,8 @@ export default function CadencePageClient() {
                     asChild
                     className={`mt-10 w-full rounded-none text-[11px] uppercase tracking-[0.2em] hover:translate-y-0 hover:shadow-none ${
                       featured
-                        ? "bg-[#f4f1eb] text-[#141414] hover:bg-white"
-                        : "bg-[#141414] text-[#f4f1eb] hover:bg-black"
+                        ? "bg-[#E56B45] text-[#141414] hover:bg-[#E56B45]"
+                        : "bg-[#4C1114] text-white hover:bg-[#4C1114]"
                     }`}
                     size="lg"
                   >
@@ -771,25 +777,29 @@ export default function CadencePageClient() {
         </div>
       </section>
 
+      <div className="w-full" aria-hidden="true">
+        <img src="/brand/break-maroon-on-orange.webp" alt="" className="block h-auto w-full" />
+      </div>
+
       {/* Final CTA */}
       <section className="section-padding bg-[#141414] text-[#f4f1eb]" data-aos="fade-up">
         <div className="container-elegant mx-auto max-w-3xl text-center">
-          <h2 className={`${DISPLAY} text-4xl leading-[0.98] sm:text-6xl`}>Your brand presence should work as hard as you do.</h2>
+          <h2 className={`${DISPLAY} text-4xl leading-[0.98] text-[#F4F4F4] sm:text-6xl`}>Your brand presence should work as hard as you do.</h2>
           <p className="mt-6 text-base leading-[1.7] text-white/70">
             Cadence gives you the platform to make that happen. One dashboard, 13 platforms, and a team that actually cares about the level your brand shows up at.
           </p>
           <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
-            <Button asChild variant="outline" className="rounded-none border-white/40 text-[11px] uppercase tracking-[0.16em] text-[#f4f1eb] hover:translate-y-0 hover:border-[#f4f1eb] hover:bg-[#f4f1eb] hover:text-[#141414] hover:shadow-none">
+            <Button asChild variant="outline" className="rounded-none border-[#E56B45] text-[11px] uppercase tracking-[0.16em] text-[#F4F4F4] hover:translate-y-0 hover:border-[#E56B45] hover:bg-[#E56B45] hover:text-[#141414] hover:shadow-none">
               <a href={CADENCE_APP.register} target="_blank" rel="noopener noreferrer">
                 Start now
               </a>
             </Button>
-            <Button asChild variant="outline" className="rounded-none border-white/40 text-[11px] uppercase tracking-[0.16em] text-[#f4f1eb] hover:translate-y-0 hover:border-[#f4f1eb] hover:bg-[#f4f1eb] hover:text-[#141414] hover:shadow-none">
+            <Button asChild variant="outline" className="rounded-none border-[#E56B45] text-[11px] uppercase tracking-[0.16em] text-[#F4F4F4] hover:translate-y-0 hover:border-[#E56B45] hover:bg-[#E56B45] hover:text-[#141414] hover:shadow-none">
               <a href={CADENCE_APP.register} target="_blank" rel="noopener noreferrer">
                 Start now
               </a>
             </Button>
-            <Button asChild variant="outline" className="rounded-none border-white/40 text-[11px] uppercase tracking-[0.16em] text-[#f4f1eb] hover:translate-y-0 hover:border-[#f4f1eb] hover:bg-[#f4f1eb] hover:text-[#141414] hover:shadow-none">
+            <Button asChild variant="outline" className="rounded-none border-[#E56B45] text-[11px] uppercase tracking-[0.16em] text-[#F4F4F4] hover:translate-y-0 hover:border-[#E56B45] hover:bg-[#E56B45] hover:text-[#141414] hover:shadow-none">
               <a href={CADENCE_APP.register} target="_blank" rel="noopener noreferrer">
                 Start now
               </a>
