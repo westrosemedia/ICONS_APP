@@ -256,8 +256,9 @@ export default function TheWorkShowcase() {
 
   return (
     <div className="bg-[#020405] text-[#CCCCCE]">
-      <header className="flex min-h-[80vh] items-center px-6 py-[120px]">
-        <h1 className="mx-auto font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
+      <header className="flex flex-col items-center px-6 pb-8 pt-8 text-center md:pb-10 md:pt-12">
+        <img src="/brand/monogram-white.svg" alt="" className="h-8 w-auto" />
+        <h1 className="mt-5 font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] leading-none tracking-[-0.015em] text-[#F4F4F4]">
           The work.
         </h1>
       </header>
