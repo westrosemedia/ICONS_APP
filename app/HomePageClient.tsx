@@ -83,6 +83,12 @@ const work = [
     video: true,
   },
   {
+    src: "/the-work/aditi-07.mp4",
+    poster: "/the-work/aditi-07-poster.webp",
+    alt: "Aditi sitting at a bar",
+    video: true,
+  },
+  {
     src: "/homepage/work-reel-pink.webp",
     alt: "Reel insights showing 28,216 views",
     phone: true,
@@ -121,7 +127,7 @@ const linkClass =
   "text-[13px] font-normal uppercase tracking-[0.2em] text-[var(--accent-orange)] underline decoration-[var(--accent-orange)] underline-offset-4";
 
 const heroPillClass =
-  "is-outline inline-flex items-center justify-center rounded-full border border-[var(--accent-orange)] bg-transparent px-7 py-3 text-center text-[11px] font-normal uppercase tracking-[0.18em] text-[#F4F4F4] hover:text-[var(--accent-orange)]";
+  "is-outline inline-flex items-center justify-center rounded-full border border-[var(--accent-orange)] bg-transparent px-5 py-2 text-center text-[10px] font-normal uppercase tracking-[0.16em] text-[#F4F4F4] hover:text-[var(--accent-orange)]";
 
 export default function HomePageClient() {
   return (
@@ -131,11 +137,11 @@ export default function HomePageClient() {
         <div className="pointer-events-none absolute inset-0 z-[1] bg-[var(--theme-overlay)]" />
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-10 pt-28 text-center">
           <h1 className={headlineClass}>The art of being impossible to ignore.</h1>
-          <img src="/brand/monogram-white.svg" alt="" className="mt-6 h-10 w-auto" />
-          <p className="mx-auto mt-6 max-w-[680px] text-center text-[16px] font-normal leading-[1.6] tracking-[-0.02em] text-[#F4F4F4] md:text-[18px]">
+          <img src="/brand/monogram-white.svg" alt="" className="mt-8 h-32 w-auto md:mt-10 md:h-44" />
+          <p className="mx-auto mt-5 max-w-[680px] text-center text-[13px] font-normal leading-[1.55] tracking-[-0.02em] text-[#F4F4F4] md:text-[14px]">
             We build you and your brand the social capital that opens doors, with luxury content and strategy.
           </p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row">
             <a href="/apply" className={heroPillClass}>
               Apply for ICON
             </a>
@@ -143,7 +149,7 @@ export default function HomePageClient() {
               Explore Programs
             </a>
           </div>
-          <a href={LEAD_URL} className="mt-5 inline-block text-[11px] font-normal uppercase tracking-[0.18em] text-[var(--accent-orange)] underline decoration-[var(--accent-orange)] underline-offset-4" target="_blank" rel="noopener noreferrer">
+          <a href={LEAD_URL} className="mt-4 inline-block text-[10px] font-normal uppercase tracking-[0.16em] text-[var(--accent-orange)] underline decoration-[var(--accent-orange)] underline-offset-4" target="_blank" rel="noopener noreferrer">
             Or start with the free video
           </a>
         </div>
@@ -265,7 +271,7 @@ export default function HomePageClient() {
                 )}
               </div>
               {item.name ? (
-                <figcaption className="px-3 py-3 text-center text-[18px] font-normal uppercase tracking-[-0.02em] text-[var(--theme-text)] md:text-[20px]">
+                <figcaption className="px-3 py-3 text-center text-[18px] font-normal uppercase tracking-[-0.02em] text-[#E56B45] md:text-[20px]">
                   {item.name}
                 </figcaption>
               ) : null}
@@ -277,7 +283,7 @@ export default function HomePageClient() {
           aria-hidden="true"
         />
         </div>
-        <p className="mt-4 flex items-center justify-center gap-2 text-[13px] uppercase tracking-[0.2em] text-[#F4F4F4] md:hidden">
+        <p className="mt-4 flex items-center justify-center gap-2 text-[13px] uppercase tracking-[0.2em] text-[#E56B45] md:hidden">
           Swipe <span aria-hidden="true">→</span>
         </p>
         <div className="mt-6 text-center md:mt-10">
@@ -323,7 +329,7 @@ export default function HomePageClient() {
         <ol className="mx-auto mt-10 grid max-w-[1100px] gap-8 md:grid-cols-4">
           {steps.map((step) => (
             <li key={step.num}>
-              <p className="font-[family-name:var(--theme-font-display)] text-[72px] leading-none text-[#F4F4F4]">{step.num}</p>
+              <p className="font-[family-name:var(--theme-font-display)] text-[72px] leading-none text-[#E56B45]">{step.num}</p>
               <p className="mt-3 text-[#F4F4F4]">{step.title}</p>
               <p className="mt-2 text-[20px] font-light leading-[1.6]">{step.text}</p>
             </li>
@@ -349,7 +355,7 @@ export default function HomePageClient() {
       <Split src="/about/window.webp" alt="Stephanie Rose seated by a window" position="center 45%" photo="left">
         <h2 className={headlineClass}>Start now.</h2>
         <div className="mt-8 text-left">
-          <ProgramCards size="strip" />
+          <ProgramCards size="strip" buttonTone="maroon" />
         </div>
         <a href="/programs" className={`${linkClass} mt-8 inline-block`}>
           See all programs
@@ -382,7 +388,7 @@ export default function HomePageClient() {
         <p className={`${bodyClass} mt-6`}>
           Our scheduling app for founders. Plan, post and manage every account from one dashboard, and start in minutes.
         </p>
-        <p className="mt-6 text-[20px] font-light tracking-[0.04em] text-[#F4F4F4]">
+        <p className="mt-6 text-[20px] font-light tracking-[0.04em] text-[#E56B45]">
           From ${CADENCE_STARTING_MONTHLY_USD}/month
         </p>
         <a href="/cadence" className={`${linkClass} mt-8 inline-block`}>
