@@ -283,6 +283,14 @@ export default function HomePageClient() {
         </div>
       </section>
 
+      <div className="w-full" aria-hidden="true">
+        <img
+          src="/brand/break-orange-on-maroon.webp"
+          alt=""
+          className="block h-auto w-full"
+        />
+      </div>
+
       <Bleed src="/bts-gimbal.webp" alt="A woman filming with a camera gimbal" position="center 42%">
         <p className={eyebrowClass}>Client results</p>
         <h2 className={headlineClass}>What happens when the content is right.</h2>
@@ -398,6 +406,14 @@ export default function HomePageClient() {
           Read the full story
         </a>
       </Split>
+
+      <div className="w-full" aria-hidden="true">
+        <img
+          src="/brand/break-maroon-on-orange.webp"
+          alt=""
+          className="block h-auto w-full"
+        />
+      </div>
 
       <section className="flex min-h-[80vh] w-full items-center bg-[#4C1114] px-6 py-[120px] text-white">
         <div className="mx-auto w-full max-w-[680px] text-center">

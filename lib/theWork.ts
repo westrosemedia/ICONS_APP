@@ -75,7 +75,7 @@ export const workClients: WorkClient[] = [
     ],
   },
   {
-    name: "Aditi Loveridge",
+    name: "Aditi",
     instagram: [{ handle: "@aditiloveridge", href: "https://www.instagram.com/aditiloveridge/" }],
     result: "Social activist, opening an in-person coffee shop and event space for LGBTQIA+ and BIPOC people.",
     videos: [],
