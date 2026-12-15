@@ -147,7 +147,7 @@ export default function HomePageClient() {
           {proof.map((item) => (
             <li key={item.number} className="text-center">
               <p className="font-[family-name:var(--theme-font-display)] text-[42px] font-medium leading-none tracking-[-0.03em] text-[var(--accent-orange)] md:text-[72px]">{item.number}</p>
-              <p className={statLabelClass}>{item.caption}</p>
+              <p className="mt-3 text-[12px] font-normal uppercase tracking-[0.2em] text-[var(--theme-text)] md:text-[20px]">{item.caption}</p>
             </li>
           ))}
         </ul>
