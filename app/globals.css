@@ -251,6 +251,10 @@
   }
 }
 
+:root {
+  --site-banner-h: 40px;
+}
+
 .wrm {
   background: #020405;
   color: #ccccce;

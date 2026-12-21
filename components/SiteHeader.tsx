@@ -68,7 +68,7 @@ export default function SiteHeader() {
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 ${solid || open ? "bg-[#020405]" : "bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-[var(--site-banner-h,40px)] z-50 ${solid || open ? "bg-[#020405]" : "bg-transparent"}`}>
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-14">
         <Link href="/" aria-label="West Rose Media" className="inline-flex shrink-0 items-center">
           <img src="/brand/wordmark-white.svg" alt="" className="h-4 w-auto md:h-[22px]" />
@@ -136,7 +136,7 @@ export default function SiteHeader() {
       </div>
 
       {open ? (
-        <div id="site-menu" className="fixed inset-0 top-[65px] z-40 overflow-y-auto bg-[#020405] xl:hidden">
+        <div id="site-menu" className="fixed inset-0 top-[calc(65px+var(--site-banner-h,40px))] z-40 overflow-y-auto bg-[#020405] xl:hidden">
           <nav className="flex flex-col px-6 py-8" aria-label="Mobile">
             <Link
               href="/the-work"

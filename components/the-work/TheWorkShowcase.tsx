@@ -262,7 +262,7 @@ export default function TheWorkShowcase() {
           The work.
         </h1>
       </header>
-      <div className="sticky top-[72px] z-40 border-y border-[#CCCCCE]/15 bg-[#020405]">
+      <div className="sticky top-[calc(72px+var(--site-banner-h,40px))] z-40 border-y border-[#CCCCCE]/15 bg-[#020405]">
         <div className="mx-auto flex w-full max-w-[1440px] gap-6 px-6 py-3 lg:px-14">
           {filters.map((item) => (
             <button
