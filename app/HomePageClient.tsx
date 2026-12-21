@@ -458,6 +458,20 @@ export default function HomePageClient() {
           </div>
         </div>
       </section>
+
+      <section className="relative flex min-h-[70vh] w-full items-center justify-center overflow-hidden">
+        <img
+          src="/homepage/treaty-7-meadow.jpg"
+          alt=""
+          width={1024}
+          height={682}
+          className="absolute inset-0 h-full w-full object-cover object-[center_68%]"
+        />
+        <div className="absolute inset-0 bg-[#020405]/70" />
+        <p className="relative z-10 mx-auto max-w-[680px] px-6 py-20 text-center text-[22px] font-normal leading-[1.6] tracking-[-0.02em] text-[#F4F4F4] md:py-28 md:text-[24px]">
+          We acknowledge that we work and play on Treaty 7 territory—the traditional lands, travelling routes, and gathering places of the Siksikaitsitapi (including the Siksika, Kainai, Piikani, and Amskapi Piikani First Nations), the Tsuut&apos;ina First Nation, and the Îyârhe Nakoda (Chiniki, Bearspaw, and Goodstoney First Nations), alongside the Métis Peoples of Alberta. We honour their enduring relationships with these lands and waters and commit to ongoing respect and reconciliation.
+        </p>
+      </section>
     </div>
   );
 }
