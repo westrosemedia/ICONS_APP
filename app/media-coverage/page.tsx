@@ -34,6 +34,13 @@ export default function MediaCoveragePage() {
           <h1 className="mt-8 font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
             Media coverage
           </h1>
+          <p className="mt-8 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#CCCCCE] md:text-[22px]">
+            If you want to interview Stephanie, or have her speak on your podcast, email{" "}
+            <a href="mailto:admin@westrosemedia.com" className="border-b border-[#CCCCCE]/40 text-[#F4F4F4]">
+              admin@westrosemedia.com
+            </a>{" "}
+            and the team will reach out.
+          </p>
 
           <div className="mt-16 flex flex-col gap-16">
             {mediaCoverage.map((item) => (
