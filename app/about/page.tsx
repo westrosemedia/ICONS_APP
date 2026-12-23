@@ -123,6 +123,12 @@ export default function AboutPage() {
 
       <Split src="/proof/yahoo.webp" alt="Client message about a Yahoo story" fit="contain" photo="left" panel="light">
         <h2 className={inkHeadline}>Your story is really powerful.</h2>
+        <Link
+          href="/media-coverage"
+          className="mt-8 inline-flex items-center justify-center rounded-full border border-[#4C1114] px-10 py-[18px] text-[13px] font-normal uppercase tracking-[0.2em] text-[#141414] hover:text-[#4C1114]"
+        >
+          Media coverage
+        </Link>
       </Split>
 
       <section className="grid min-h-[80vh] w-full grid-cols-1 md:grid-cols-2">
