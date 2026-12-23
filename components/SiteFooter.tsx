@@ -6,6 +6,7 @@ const footerLinks = [
   { href: "/icon", label: "ICON" },
   { href: "/coaching", label: "1:1 Coaching" },
   { href: "/about", label: "About" },
+  { href: "/media-coverage", label: "Media coverage" },
   { href: "/contact", label: "Contact" },
   { href: "/hot-and-viral", label: "Hot & Viral" },
   { href: "/hot-and-rich", label: "Hot & Rich" },
