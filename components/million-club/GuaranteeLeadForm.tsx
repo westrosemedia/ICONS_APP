@@ -18,5 +18,22 @@ export default function GuaranteeLeadForm() {
     node.appendChild(script);
   }, []);
 
+  useEffect(() => {
+    // Sprout gives both copies of this form the same iframe id, so its resize
+    // message only reaches the first iframe. Apply that height to every copy.
+    function onMessage(event: MessageEvent) {
+      if (event.origin !== "https://api.sproutstudio.com") return;
+      const height = Number(event.data);
+      if (!Number.isFinite(height) || height <= 0) return;
+      document
+        .querySelectorAll<HTMLIFrameElement>('iframe[src*="/1946257"]')
+        .forEach((frame) => {
+          frame.style.height = `${height}px`;
+        });
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
   return <div ref={host} className="w-full" />;
 }
