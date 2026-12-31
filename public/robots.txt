@@ -57,6 +57,8 @@ Disallow: /api/
 Disallow: /checkout/
 Disallow: /book/
 Disallow: /test
+Allow: /guarantee/terms
+Disallow: /guarantee
 
 # Sitemap
 Sitemap: https://westrosemedia.com/sitemap.xml

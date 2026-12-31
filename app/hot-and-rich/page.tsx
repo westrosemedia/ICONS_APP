@@ -325,6 +325,13 @@ export default function HotAndRichPage() {
             height={1175}
             className="mx-auto mb-12 block h-auto w-full max-w-md"
           />
+          <img
+            src="/hot-and-rich/tina-proof.jpg"
+            alt=""
+            width={1100}
+            height={851}
+            className="mx-auto mb-12 block h-auto w-full max-w-md"
+          />
           <p className="text-lg text-[#3D3632]">
             Another client started with a brand-new account at zero followers. She&apos;s now
             sitting on consistent $10K months.

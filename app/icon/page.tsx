@@ -86,6 +86,42 @@ export default function IconPage() {
           </div>
 
           <img
+            src="/icon/icon-proof-01.jpg"
+            alt=""
+            width={1206}
+            height={1425}
+            className="mx-auto mb-10 block h-auto w-full max-w-md"
+          />
+          <img
+            src="/icon/icon-proof-02.jpg"
+            alt=""
+            width={1206}
+            height={1375}
+            className="mx-auto mb-10 block h-auto w-full max-w-md"
+          />
+          <img
+            src="/icon/icon-proof-03.jpg"
+            alt=""
+            width={1206}
+            height={852}
+            className="mx-auto mb-10 block h-auto w-full max-w-md"
+          />
+          <img
+            src="/icon/icon-proof-04.jpg"
+            alt=""
+            width={1148}
+            height={399}
+            className="mx-auto mb-10 block h-auto w-full max-w-md"
+          />
+          <img
+            src="/icon/icon-proof-05.jpg"
+            alt=""
+            width={1206}
+            height={849}
+            className="mx-auto mb-10 block h-auto w-full max-w-md"
+          />
+
+          <img
             src="/bts-screen.webp"
             alt="A camera during a West Rose Media shoot"
             width={682}
