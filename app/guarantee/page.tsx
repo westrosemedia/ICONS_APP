@@ -73,9 +73,19 @@ function ProofSplit({
 }) {
   const light = panel === "light";
   return (
-    <section className="grid w-full grid-cols-1 md:grid-cols-2">
-      <div className={`flex items-center bg-[#0b0d10] ${photo === "right" ? "md:order-2" : ""}`}>
-        <img src={src} alt="" width={width} height={height} className="block h-auto w-full" />
+    <section className="grid w-full grid-cols-1 overflow-visible md:grid-cols-2">
+      <div
+        className={`flex items-center justify-center overflow-visible bg-[#0b0d10] px-4 py-6 md:px-8 md:py-10 ${
+          photo === "right" ? "md:order-2" : ""
+        }`}
+      >
+        <img
+          src={src}
+          alt=""
+          width={width}
+          height={height}
+          className="block h-auto w-full max-w-full object-contain object-center"
+        />
       </div>
       <div
         className={`flex items-center px-6 py-16 md:px-16 md:py-20 ${
