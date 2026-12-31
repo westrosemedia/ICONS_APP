@@ -11,17 +11,18 @@ export const MEMBER_COUNT = 2;
 export const GOAL = 1000;
 export const SHOW_UP_NEXT = true;
 
-/** Portraits for /guarantee. Native Cursor originals. Do not upscale. */
+/** Portraits for /guarantee. Native Cursor originals. Do not upscale.
+ * The query string bypasses the old 683px files cached as immutable. */
 export const GUARANTEE_HERO = {
-  src: "/guarantee/guarantee-hero.jpg",
+  src: "/guarantee/guarantee-hero.jpg?v=cursor-original",
   width: 5464,
   height: 8192,
 } as const;
 
 export const GUARANTEE_PORTRAITS = [
-  { src: "/guarantee/guarantee-01.jpg", width: 5464, height: 8192 },
-  { src: "/guarantee/guarantee-02.jpg", width: 5464, height: 8192 },
-  { src: "/guarantee/guarantee-04.jpg", width: 4514, height: 6771 },
+  { src: "/guarantee/guarantee-01.jpg?v=cursor-original", width: 5464, height: 8192 },
+  { src: "/guarantee/guarantee-02.jpg?v=cursor-original", width: 5464, height: 8192 },
+  { src: "/guarantee/guarantee-04.jpg?v=cursor-original", width: 4514, height: 6771 },
 ] as const;
 
 /** Proof screenshots for /guarantee and the club leaderboard. No captions. */

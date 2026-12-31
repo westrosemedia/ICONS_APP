@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { defaultShareImage } from "@/lib/defaultShare";
 import GuaranteeLeadForm from "@/components/million-club/GuaranteeLeadForm";
-import { Bleed } from "@/components/editorial/Frames";
 import {
   GUARANTEE_HERO,
   GUARANTEE_PORTRAITS,
@@ -53,6 +52,31 @@ function ApplyForm() {
     <div id="application" className="mt-8 scroll-mt-36">
       <GuaranteeLeadForm />
     </div>
+  );
+}
+
+function GuaranteePortrait({
+  src,
+  width,
+  height,
+  children,
+}: {
+  src: string;
+  width: number;
+  height: number;
+  children: ReactNode;
+}) {
+  return (
+    <section className="bg-[#020405] px-5 py-16 sm:px-8 lg:px-14">
+      <img
+        src={src}
+        alt=""
+        width={width}
+        height={height}
+        className="mx-auto block h-auto w-full max-w-[683px]"
+      />
+      <div className="mx-auto mt-10 w-full max-w-[760px] text-center">{children}</div>
+    </section>
   );
 }
 
@@ -114,6 +138,9 @@ export default function GuaranteePage() {
         <div className="mx-auto w-full max-w-[1100px]">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
             <div className="relative mx-auto w-full max-w-[683px] shrink-0 lg:order-2 lg:mx-0 lg:w-[340px]">
+              <h1 className="mb-6 font-[family-name:var(--theme-font-display)] text-[clamp(2.4rem,8vw,4.5rem)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4] lg:hidden">
+                One million views. Guaranteed.
+              </h1>
               <img
                 src={GUARANTEE_HERO.src}
                 alt=""
@@ -121,9 +148,6 @@ export default function GuaranteePage() {
                 height={GUARANTEE_HERO.height}
                 className="block h-auto w-full"
               />
-              <h1 className="absolute inset-x-4 top-6 font-[family-name:var(--theme-font-display)] text-[clamp(2.4rem,8vw,4.5rem)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4] [text-shadow:0_2px_18px_rgba(2,4,5,0.85)] sm:inset-x-6 sm:top-8 lg:hidden">
-                One million views. Guaranteed.
-              </h1>
             </div>
             <div className="min-w-0 flex-1 lg:order-1">
               <h1 className="hidden font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4] lg:block">
@@ -155,14 +179,18 @@ export default function GuaranteePage() {
         </div>
       </section>
 
-      <Bleed src={GUARANTEE_PORTRAITS[0].src} alt="" position="center 62%">
+      <GuaranteePortrait
+        src={GUARANTEE_PORTRAITS[0].src}
+        width={GUARANTEE_PORTRAITS[0].width}
+        height={GUARANTEE_PORTRAITS[0].height}
+      >
         <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-h2)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
           You're brilliant at what you do. So why does nobody know your name?
         </h2>
         <p className="mx-auto mt-6 max-w-[720px] text-[18px] font-light leading-[1.6] text-[#F4F4F4] md:text-[20px]">
           You have the clients. The expertise. The results.
         </p>
-      </Bleed>
+      </GuaranteePortrait>
 
       <section className="on-light bg-white px-5 py-20 text-[#141414] sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[980px]">
@@ -180,11 +208,15 @@ export default function GuaranteePage() {
         </div>
       </section>
 
-      <Bleed src={GUARANTEE_PORTRAITS[1].src} alt="" position="center 58%">
+      <GuaranteePortrait
+        src={GUARANTEE_PORTRAITS[1].src}
+        width={GUARANTEE_PORTRAITS[1].width}
+        height={GUARANTEE_PORTRAITS[1].height}
+      >
         <p className="mx-auto max-w-[760px] font-[family-name:var(--theme-font-display)] text-[clamp(1.8rem,4vw,48px)] font-medium leading-[1.05] tracking-[-0.03em] text-[#F4F4F4]">
           Imagine a million views on the story you've been sitting on for years.
         </p>
-      </Bleed>
+      </GuaranteePortrait>
 
       <section className="on-light bg-white px-5 py-20 text-[#141414] sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[980px]">
@@ -226,14 +258,18 @@ export default function GuaranteePage() {
         </div>
       </section>
 
-      <Bleed src={GUARANTEE_PORTRAITS[2].src} alt="" position="center 42%">
+      <GuaranteePortrait
+        src={GUARANTEE_PORTRAITS[2].src}
+        width={GUARANTEE_PORTRAITS[2].width}
+        height={GUARANTEE_PORTRAITS[2].height}
+      >
         <p className="font-[family-name:var(--theme-font-display)] text-[clamp(2rem,4.5vw,56px)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
           Stephanie Rose
         </p>
         <p className="mt-4 text-[16px] font-light leading-[1.6] text-[#F4F4F4] md:text-[18px]">
           Founder and Creative Director, West Rose Media
         </p>
-      </Bleed>
+      </GuaranteePortrait>
 
       <section className="px-5 py-20 sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[980px]">

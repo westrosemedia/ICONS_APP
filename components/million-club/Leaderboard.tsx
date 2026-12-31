@@ -85,6 +85,7 @@ function StandingRow({
   bold,
   tone,
   note,
+  programLabel = true,
 }: {
   spot: string;
   name: string;
@@ -96,6 +97,7 @@ function StandingRow({
   bold: boolean;
   tone: "lead" | "member" | "open" | "upcoming";
   note?: string;
+  programLabel?: boolean;
 }) {
   const row =
     tone === "lead"
@@ -121,7 +123,9 @@ function StandingRow({
         <Name name={name} reelLink={reelLink} bold={bold} />
         {filled(handle) ? <p className="mt-2 text-[15px] font-light leading-[1.5] text-[#CCCCCE]">{handle}</p> : null}
         {filled(program) ? (
-          <p className="mt-2 text-[12px] font-normal uppercase tracking-[0.16em] text-[#F4F4F4]">Program: {program}</p>
+          <p className="mt-2 text-[12px] font-normal uppercase tracking-[0.16em] text-[#F4F4F4]">
+            {programLabel ? `Program: ${program}` : program}
+          </p>
         ) : null}
         {filled(result) ? (
           <p className="mt-2 text-[16px] font-light leading-[1.45] text-[#CCCCCE] md:hidden">{result}</p>
@@ -166,6 +170,7 @@ export default function Leaderboard({
             photo={member.photo}
             bold={filled(member.result)}
             tone={index === 0 ? "lead" : filled(member.result) ? "member" : "open"}
+            programLabel={member.name !== "Stephanie Rose"}
           />
         ))}
         {showUpNext
