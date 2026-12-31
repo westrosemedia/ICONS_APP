@@ -17,16 +17,61 @@ function Name({
 }) {
   if (!filled(name)) return null;
   const className = `font-[family-name:var(--theme-font-display)] text-[clamp(1.35rem,4.6vw,2rem)] leading-[1.05] tracking-[-0.03em] text-inherit ${
-    bold ? "font-bold" : "font-medium"
+    bold ? "font-extrabold" : "font-medium"
   }`;
+  const weight = bold ? 800 : 500;
   if (filled(reelLink)) {
     return (
-      <a href={reelLink} target="_blank" rel="noopener noreferrer" className={`${className} underline underline-offset-4 hover:text-[#E56B45]`}>
+      <a
+        href={reelLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${className} underline underline-offset-4 hover:text-[#E56B45]`}
+        style={{ fontWeight: weight }}
+      >
         {name}
       </a>
     );
   }
-  return <h3 className={className}>{name}</h3>;
+  return (
+    <h3 className={className} style={{ fontWeight: weight }}>
+      {name}
+    </h3>
+  );
+}
+
+function ScoreDigit({ value, accent }: { value: string; accent?: boolean }) {
+  return (
+    <p
+      className={`min-w-[4.75rem] border-2 bg-[#020405] px-3 py-4 text-center font-[family-name:var(--theme-font-display)] text-[clamp(3.25rem,12vw,6.5rem)] leading-none tracking-[-0.06em] tabular-nums sm:min-w-[7.5rem] sm:px-5 sm:py-5 ${
+        accent ? "border-[#E56B45] text-[#E56B45]" : "border-[#E56B45]/70 text-white"
+      }`}
+      style={{ fontWeight: 800 }}
+    >
+      {value}
+    </p>
+  );
+}
+
+export function ClubScoreboard({ count, goal }: { count: number; goal: number }) {
+  const countLabel = formatClubCount(count);
+  const goalLabel = formatClubCount(goal);
+  return (
+    <div
+      className="mt-12 border-2 border-[#4C1114] bg-[#4C1114] px-4 py-8 sm:px-8 sm:py-10"
+      role="meter"
+      aria-valuemin={0}
+      aria-valuemax={goal}
+      aria-valuenow={count}
+      aria-label={`${countLabel} of ${goalLabel}`}
+    >
+      <div className="flex items-center justify-center gap-3 sm:gap-6">
+        <ScoreDigit value={countLabel} accent />
+        <p className="text-[16px] font-normal uppercase tracking-[0.2em] text-white sm:text-[20px]">of</p>
+        <ScoreDigit value={goalLabel} />
+      </div>
+    </div>
+  );
 }
 
 function StandingRow({
@@ -93,16 +138,11 @@ export default function Leaderboard({
   members,
   upNext,
   showUpNext,
-  count,
-  goal,
 }: {
   members: MillionClubMember[];
   upNext: MillionClubUpNext[];
   showUpNext: boolean;
-  count: number;
-  goal: number;
 }) {
-  const progress = goal > 0 ? Math.min(100, (count / goal) * 100) : 0;
   const nextSpot = members.reduce((max, member) => Math.max(max, member.number), 0);
 
   return (
@@ -146,22 +186,6 @@ export default function Leaderboard({
             ))
           : null}
       </ol>
-
-      <div className="border-t-2 border-[#4C1114] bg-[#4C1114] px-4 py-8 sm:px-6">
-        <p className="font-[family-name:var(--theme-font-display)] text-[clamp(2.4rem,8vw,4.5rem)] font-bold leading-none tracking-[-0.04em] text-white">
-          {formatClubCount(count)} of {formatClubCount(goal)}
-        </p>
-        <div
-          className="mt-5 h-3 w-full bg-[#020405]"
-          role="meter"
-          aria-valuemin={0}
-          aria-valuemax={goal}
-          aria-valuenow={count}
-          aria-label={`${formatClubCount(count)} of ${formatClubCount(goal)}`}
-        >
-          <div className="h-full bg-[#E56B45]" style={{ width: `${progress}%` }} />
-        </div>
-      </div>
 
       <div className="flex flex-col items-center gap-3 border-t border-[#4C1114] bg-[#020405] px-4 py-6">
         <p className="text-[11px] font-normal uppercase tracking-[0.22em] text-[#CCCCCE]">Presented by</p>

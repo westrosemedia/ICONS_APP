@@ -6,11 +6,10 @@ import {
   GOAL,
   MEMBER_COUNT,
   SHOW_UP_NEXT,
-  formatClubCount,
   guaranteeOfferReady,
   CLUB_PROOF,
 } from "@/lib/millionClub";
-import Leaderboard from "@/components/million-club/Leaderboard";
+import Leaderboard, { ClubScoreboard } from "@/components/million-club/Leaderboard";
 import ProofPhones from "@/components/ProofPhones";
 
 const title = "1 Million Club | West Rose Media";
@@ -80,13 +79,7 @@ export default function MillionClubPage() {
           <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-h2)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
             The leaderboard
           </h2>
-          <Leaderboard
-            members={millionClubMembers}
-            upNext={millionClubUpNext}
-            showUpNext={SHOW_UP_NEXT}
-            count={MEMBER_COUNT}
-            goal={GOAL}
-          />
+          <Leaderboard members={millionClubMembers} upNext={millionClubUpNext} showUpNext={SHOW_UP_NEXT} />
         </div>
       </section>
 
@@ -95,9 +88,7 @@ export default function MillionClubPage() {
           <p className="max-w-[680px] text-[20px] font-light leading-[1.6] text-[#CCCCCE] md:text-[22px]">
             The 1 Million Club is our mission to get 1,000 brands seen by a million people.
           </p>
-          <p className="mt-12 font-[family-name:var(--theme-font-display)] text-[clamp(3rem,10vw,96px)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
-            {formatClubCount(MEMBER_COUNT)} of {formatClubCount(GOAL)}
-          </p>
+          <ClubScoreboard count={MEMBER_COUNT} goal={GOAL} />
         </div>
       </section>
 
