@@ -89,15 +89,25 @@ export default function GuaranteePage() {
   return (
     <div className="bg-[#020405] text-[#CCCCCE]">
       <section className="px-5 pb-20 pt-16 sm:px-8 lg:px-14">
-        <div className="mx-auto w-full max-w-[980px]">
-          <h1 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
-            We will get you a million views. Guaranteed.
-          </h1>
-          <p className="mt-8 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#CCCCCE] md:text-[22px]">
-            One reel that hits a million, or a million views in one week. You're there in six months, or we keep making your reels for free until you are.
-          </p>
+        <div className="mx-auto w-full max-w-[1100px]">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+            <img
+              src={GUARANTEE_HERO.src}
+              alt=""
+              width={GUARANTEE_HERO.width}
+              height={GUARANTEE_HERO.height}
+              className="order-1 mx-auto block h-auto w-full max-w-[683px] shrink-0 lg:order-2 lg:mx-0 lg:w-[340px]"
+            />
+            <div className="order-2 min-w-0 flex-1 lg:order-1">
+              <h1 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
+                We will get you a million views. Guaranteed.
+              </h1>
+              <p className="mt-8 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#CCCCCE] md:text-[22px]">
+                One reel that hits a million, or a million views in one week. You're there in six months, or we keep making your reels for free until you are.
+              </p>
+            </div>
+          </div>
           <GuaranteeActions />
-          <Portrait src={GUARANTEE_HERO.src} width={GUARANTEE_HERO.width} height={GUARANTEE_HERO.height} />
         </div>
       </section>
 
