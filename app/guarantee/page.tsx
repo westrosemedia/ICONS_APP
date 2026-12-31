@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { defaultShareImage } from "@/lib/defaultShare";
 import GuaranteeLeadForm from "@/components/million-club/GuaranteeLeadForm";
+import { Bleed, Split } from "@/components/editorial/Frames";
 import {
   GUARANTEE_HERO,
   GUARANTEE_PORTRAITS,
@@ -111,10 +112,17 @@ export default function GuaranteePage() {
         </div>
       </section>
 
+      <Bleed src={GUARANTEE_PORTRAITS[0].src} alt="" position="center 62%">
+        <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-h2)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
+          You're brilliant at what you do. So why does nobody know your name?
+        </h2>
+        <p className="mx-auto mt-6 max-w-[720px] text-[18px] font-light leading-[1.6] text-[#F4F4F4] md:text-[20px]">
+          You have the clients. The expertise. The results.
+        </p>
+      </Bleed>
+
       <section className="on-light bg-white px-5 py-20 text-[#141414] sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[980px]">
-          <h2 className={h2Light}>You're brilliant at what you do. So why does nobody know your name?</h2>
-          <p className={bodyLight}>You have the clients. The expertise. The results.</p>
           <p className={bodyLight}>People pay you good money, love working with you and tell their friends about you.</p>
           <p className={bodyLight}>But your Instagram Reels are getting 212 views.</p>
           <p className={bodyLight}>
@@ -126,9 +134,17 @@ export default function GuaranteePage() {
           <p className={bodyLight}>
             And you're starting to wonder how much more successful your business could be if people actually knew you existed.
           </p>
-          <p className="mt-8 max-w-[720px] text-[20px] font-medium leading-[1.6] text-[#141414] md:text-[22px]">
-            Imagine a million views on the story you've been sitting on for years.
-          </p>
+        </div>
+      </section>
+
+      <Bleed src={GUARANTEE_PORTRAITS[1].src} alt="" position="center 58%">
+        <p className="mx-auto max-w-[760px] font-[family-name:var(--theme-font-display)] text-[clamp(1.8rem,4vw,48px)] font-medium leading-[1.05] tracking-[-0.03em] text-[#F4F4F4]">
+          Imagine a million views on the story you've been sitting on for years.
+        </p>
+      </Bleed>
+
+      <section className="on-light bg-white px-5 py-20 text-[#141414] sm:px-8 lg:px-14">
+        <div className="mx-auto w-full max-w-[980px]">
           <p className={bodyLight}>
             Imagine potential clients recognizing your face before you introduce yourself. Imagine your content reaching people in cities you've never visited. Imagine opening your Instagram to find thousands of people discovering your business while you're doing the work you actually love.
           </p>
@@ -164,24 +180,17 @@ export default function GuaranteePage() {
           </p>
           <p className={bodyLight}>Now, that's what we do at West Rose Media.</p>
           <p className={bodyLight}>We find the story people remember and build an entire social media strategy around it.</p>
-          <p className="mt-8 text-[20px] font-medium leading-[1.6] text-[#141414]">Stephanie Rose</p>
-          <p className="mt-1 text-[16px] font-light leading-[1.6] text-[#141414]">
-            Founder and Creative Director, West Rose Media
-          </p>
-          <div className="mt-16 grid grid-cols-3 gap-3 md:gap-5">
-            {GUARANTEE_PORTRAITS.map((portrait) => (
-              <img
-                key={portrait.src}
-                src={portrait.src}
-                alt=""
-                width={portrait.width}
-                height={portrait.height}
-                className="block h-auto w-full"
-              />
-            ))}
-          </div>
         </div>
       </section>
+
+      <Bleed src={GUARANTEE_PORTRAITS[2].src} alt="" position="center 42%">
+        <p className="font-[family-name:var(--theme-font-display)] text-[clamp(2rem,4.5vw,56px)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
+          Stephanie Rose
+        </p>
+        <p className="mt-4 text-[16px] font-light leading-[1.6] text-[#F4F4F4] md:text-[18px]">
+          Founder and Creative Director, West Rose Media
+        </p>
+      </Bleed>
 
       <section className="px-5 py-20 sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[980px]">
@@ -199,157 +208,154 @@ export default function GuaranteePage() {
           <p className="mt-6 max-w-[720px] text-[16px] font-light italic leading-[1.6] text-[#CCCCCE]">
             Cammy's result came from 1:1 coaching. Individual results vary.
           </p>
-          <div className="mt-12 grid grid-cols-2 items-start gap-3 md:grid-cols-3 md:gap-5">
-            {GUARANTEE_PROOF.map((shot) => (
-              <img
-                key={shot.src}
-                src={shot.src}
-                alt=""
-                width={shot.width}
-                height={shot.height}
-                className="block h-auto w-full"
-              />
-            ))}
-          </div>
         </div>
       </section>
 
-      <section className="on-light bg-white px-5 py-20 text-[#141414] sm:px-8 lg:px-14">
-        <div className="mx-auto w-full max-w-[980px]">
-          <h2 className={h2Light}>An Instagram growth agency willing to put its own work on the line.</h2>
-          <p className={bodyLight}>Most social media management agencies promise content.</p>
-          <p className={bodyLight}>They'll deliver 12 posts, four Reels and a monthly report telling you what happened.</p>
-          <p className={bodyLight}>Whether those posts reach 50 people or 500,000, the invoice looks exactly the same.</p>
-          <p className={bodyLight}>We're doing something different.</p>
-          <p className={bodyLight}>We're committing to a measurable visibility goal.</p>
-          <p className="mt-8 max-w-[720px] text-[20px] font-medium leading-[1.6] text-[#141414] md:text-[22px]">
-            One million views. Six months.
-          </p>
-          <p className={bodyLight}>
-            And if we haven't achieved it by then, we continue creating your Reels without additional service fees until the agreed target is met, as long as you continue meeting your obligations.
-          </p>
-          <p className={bodyLight}>
-            We're willing to put our time behind the promise because we've built an entire process around finding stories, testing hooks, creating content and learning from real audience behaviour.
-          </p>
-          <p className={bodyLight}>That's also why we don't take every application.</p>
-          <p className={bodyLight}>
-            The right clients already have something valuable to sell. They're willing to be seen, willing to participate and ready to let us lead their content.
-          </p>
-          <p className={bodyLight}>We're looking for businesses with something worth making famous.</p>
-        </div>
-      </section>
+      <Split src={GUARANTEE_PROOF[0].src} alt="" fit="contain" photo="left" panel="light">
+        <h2 className={h2Light}>An Instagram growth agency willing to put its own work on the line.</h2>
+        <p className={bodyLight}>Most social media management agencies promise content.</p>
+        <p className={bodyLight}>They'll deliver 12 posts, four Reels and a monthly report telling you what happened.</p>
+        <p className={bodyLight}>Whether those posts reach 50 people or 500,000, the invoice looks exactly the same.</p>
+      </Split>
 
-      <section className="px-5 py-20 sm:px-8 lg:px-14">
-        <div className="mx-auto w-full max-w-[980px]">
-          <h2 className={h2Dark}>Your entire social media content strategy, handled.</h2>
+      <Split src={GUARANTEE_PROOF[1].src} alt="" fit="contain" photo="right" panel="light">
+        <p className={bodyLight}>We're doing something different.</p>
+        <p className={bodyLight}>We're committing to a measurable visibility goal.</p>
+        <p className="mt-8 max-w-[720px] text-[20px] font-medium leading-[1.6] text-[#141414] md:text-[22px]">
+          One million views. Six months.
+        </p>
+        <p className={bodyLight}>
+          And if we haven't achieved it by then, we continue creating your Reels without additional service fees until the agreed target is met, as long as you continue meeting your obligations.
+        </p>
+      </Split>
 
-          <h3 className={h3Dark}>1. We find the story everyone else missed.</h3>
-          <p className={bodyDark}>Before we pick up a camera, we get to know you.</p>
-          <p className={bodyDark}>
-            Your business. Your clients. Your expertise. Your history. The things you believe that other people in your industry are too afraid to say.
-          </p>
-          <p className={bodyDark}>We ask the questions that bring out the stories people will remember, share and talk about.</p>
-          <p className={bodyDark}>Then we turn those stories into a personal branding strategy built to attract the right audience.</p>
+      <Split src={GUARANTEE_PROOF[2].src} alt="" fit="contain" photo="left" panel="light">
+        <p className={bodyLight}>
+          We're willing to put our time behind the promise because we've built an entire process around finding stories, testing hooks, creating content and learning from real audience behaviour.
+        </p>
+        <p className={bodyLight}>That's also why we don't take every application.</p>
+        <p className={bodyLight}>
+          The right clients already have something valuable to sell. They're willing to be seen, willing to participate and ready to let us lead their content.
+        </p>
+        <p className={bodyLight}>We're looking for businesses with something worth making famous.</p>
+      </Split>
 
-          <h3 className={h3Dark}>2. We create the content.</h3>
-          <p className={bodyDark}>Professional brand photography and video are part of your partnership.</p>
-          <p className={bodyDark}>We'll either film together every other month or plan one full-day content shoot each quarter.</p>
-          <p className={bodyDark}>
-            We develop your concepts, write your hooks and direct your shoots so you know what to say, how to say it and why it matters.
-          </p>
-          <p className={bodyDark}>You walk into your shoot knowing exactly what we're creating.</p>
-          <p className={bodyDark}>You leave with professional content ready to become weeks of social media posts.</p>
+      <Split src={GUARANTEE_PROOF[3].src} alt="" fit="contain" photo="right" panel="dark">
+        <h2 className={h2Dark}>Your entire social media content strategy, handled.</h2>
+        <h3 className={h3Dark}>1. We find the story everyone else missed.</h3>
+        <p className={bodyDark}>Before we pick up a camera, we get to know you.</p>
+        <p className={bodyDark}>
+          Your business. Your clients. Your expertise. Your history. The things you believe that other people in your industry are too afraid to say.
+        </p>
+        <p className={bodyDark}>We ask the questions that bring out the stories people will remember, share and talk about.</p>
+        <p className={bodyDark}>Then we turn those stories into a personal branding strategy built to attract the right audience.</p>
+      </Split>
 
-          <h3 className={h3Dark}>3. We take over your social media.</h3>
-          <p className={bodyDark}>Five posts per week, published across Instagram, TikTok and Facebook.</p>
-          <p className={bodyDark}>
-            Our team handles your social media content strategy, copywriting, video editing, captions, publishing and ongoing content management.
-          </p>
-          <p className={bodyDark}>You won't be spending Sunday nights trying to invent another Reel idea.</p>
-          <p className={bodyDark}>You won't be editing videos between client meetings.</p>
-          <p className={bodyDark}>You get to run your business while we build the audience around it.</p>
+      <Split src={GUARANTEE_PROOF[4].src} alt="" fit="contain" photo="left" panel="dark">
+        <h3 className={h3Dark}>2. We create the content.</h3>
+        <p className={bodyDark}>Professional brand photography and video are part of your partnership.</p>
+        <p className={bodyDark}>We'll either film together every other month or plan one full-day content shoot each quarter.</p>
+        <p className={bodyDark}>
+          We develop your concepts, write your hooks and direct your shoots so you know what to say, how to say it and why it matters.
+        </p>
+        <p className={bodyDark}>You walk into your shoot knowing exactly what we're creating.</p>
+        <p className={bodyDark}>You leave with professional content ready to become weeks of social media posts.</p>
+      </Split>
 
-          <h3 className={h3Dark}>4. We test, study and improve.</h3>
-          <p className={bodyDark}>We track how your content performs.</p>
-          <p className={bodyDark}>
-            Which Instagram hooks stop people scrolling? Which stories bring new followers? Which videos get shared? Which topics attract the people most likely to become your clients?
-          </p>
-          <p className={bodyDark}>We use those answers to create your next round of content.</p>
-          <p className={bodyDark}>New hooks. Stronger stories. Better angles.</p>
-          <p className={bodyDark}>We keep building towards the million-view target.</p>
+      <Split src={GUARANTEE_PROOF[5].src} alt="" fit="contain" photo="right" panel="dark">
+        <h3 className={h3Dark}>3. We take over your social media.</h3>
+        <p className={bodyDark}>Five posts per week, published across Instagram, TikTok and Facebook.</p>
+        <p className={bodyDark}>
+          Our team handles your social media content strategy, copywriting, video editing, captions, publishing and ongoing content management.
+        </p>
+        <p className={bodyDark}>You won't be spending Sunday nights trying to invent another Reel idea.</p>
+        <p className={bodyDark}>You won't be editing videos between client meetings.</p>
+        <p className={bodyDark}>You get to run your business while we build the audience around it.</p>
+      </Split>
 
-          <h3 className={h3Dark}>5. We turn attention towards your business.</h3>
-          <p className={bodyDark}>A million views can introduce an enormous audience to your brand.</p>
-          <p className={bodyDark}>But attention alone doesn't pay the bills.</p>
-          <p className={bodyDark}>
-            We make sure your social media content clearly communicates who you help, what you offer and how people can work with you.
-          </p>
-          <p className={bodyDark}>Because we want more than a viral moment.</p>
-          <p className={bodyDark}>We want your business to benefit from being seen.</p>
-          <p className="mt-6 max-w-[720px] text-[16px] font-light italic leading-[1.6] text-[#CCCCCE]">
-            The guarantee covers qualifying organic views, not revenue, followers or sales.
-          </p>
-        </div>
-      </section>
+      <Split src={GUARANTEE_PROOF[6].src} alt="" fit="contain" photo="left" panel="dark">
+        <h3 className={h3Dark}>4. We test, study and improve.</h3>
+        <p className={bodyDark}>We track how your content performs.</p>
+        <p className={bodyDark}>
+          Which Instagram hooks stop people scrolling? Which stories bring new followers? Which videos get shared? Which topics attract the people most likely to become your clients?
+        </p>
+        <p className={bodyDark}>We use those answers to create your next round of content.</p>
+        <p className={bodyDark}>New hooks. Stronger stories. Better angles.</p>
+        <p className={bodyDark}>We keep building towards the million-view target.</p>
+      </Split>
 
-      <section className="on-light bg-white px-5 py-20 text-[#141414] sm:px-8 lg:px-14">
-        <div className="mx-auto w-full max-w-[980px]">
-          <h2 className={h2Light}>We do the heavy lifting. You have to be willing to be seen.</h2>
-          <p className={bodyLight}>This is a partnership, and we take it seriously.</p>
-          <p className={bodyLight}>To qualify for the 1 Million Views Guarantee, you'll need to:</p>
-          <ul className="mt-6 flex max-w-[720px] flex-col gap-4">
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              <strong className="font-medium">Give us creative control.</strong> We lead your content strategy, choose what gets published and manage the agreed social media feeds.
-            </li>
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              <strong className="font-medium">Show up for your shoots.</strong> We need you on camera, prepared and willing to participate.
-            </li>
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              <strong className="font-medium">Stay active in your stories.</strong> We manage your feed content, and you continue showing up, building relationships and selling your offers.
-            </li>
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              <strong className="font-medium">Keep the content strategy consistent.</strong> No unapproved contests, collaboration Reels or additional feed posts during the guarantee period.
-            </li>
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              <strong className="font-medium">Be willing to tell your story.</strong> The real one. The parts that make you interesting, credible, memorable and human.
-            </li>
-          </ul>
-          <p className={bodyLight}>We will never ask you to manufacture drama or share something you're uncomfortable disclosing.</p>
-          <p className={bodyLight}>
-            But we will challenge you to stop hiding the very things that make your brand worth paying attention to.
-          </p>
-          <p className={bodyLight}>If reading this makes you feel relieved, we're probably going to get along beautifully.</p>
+      <Split src={GUARANTEE_PROOF[7].src} alt="" fit="contain" photo="right" panel="dark">
+        <h3 className={h3Dark}>5. We turn attention towards your business.</h3>
+        <p className={bodyDark}>A million views can introduce an enormous audience to your brand.</p>
+        <p className={bodyDark}>But attention alone doesn't pay the bills.</p>
+        <p className={bodyDark}>
+          We make sure your social media content clearly communicates who you help, what you offer and how people can work with you.
+        </p>
+        <p className={bodyDark}>Because we want more than a viral moment.</p>
+        <p className={bodyDark}>We want your business to benefit from being seen.</p>
+        <p className="mt-6 max-w-[720px] text-[16px] font-light italic leading-[1.6] text-[#CCCCCE]">
+          The guarantee covers qualifying organic views, not revenue, followers or sales.
+        </p>
+      </Split>
 
-          <h2 className={`${h2Light} mt-16`}>Who the 1 Million Views Guarantee is for</h2>
-          <p className={bodyLight}>
-            This partnership is designed for established entrepreneurs, founders, coaches, consultants and service-based business owners who already have something valuable to sell.
-          </p>
-          <p className={bodyLight}>You're a strong candidate if:</p>
-          <ul className="mt-6 flex max-w-[720px] flex-col gap-4">
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              Your business is established, and clients already love what you offer.
-            </li>
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              You want more people to discover your expertise and personal brand.
-            </li>
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              You're ready to invest in professional social media management.
-            </li>
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              You have a story, perspective or body of work worth sharing.
-            </li>
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              You want a team handling your content instead of building every post yourself.
-            </li>
-            <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
-              You're willing to show up on camera and participate in your own visibility.
-            </li>
-          </ul>
-          <p className={bodyLight}>You don't have to be comfortable on camera yet.</p>
-          <p className={bodyLight}>You don't need an existing viral Reel or a massive following.</p>
-          <p className={bodyLight}>You do need to be ready for more people to know your name.</p>
-        </div>
-      </section>
+      <Split src={GUARANTEE_PROOF[8].src} alt="" fit="contain" photo="left" panel="light">
+        <h2 className={h2Light}>We do the heavy lifting. You have to be willing to be seen.</h2>
+        <p className={bodyLight}>This is a partnership, and we take it seriously.</p>
+        <p className={bodyLight}>To qualify for the 1 Million Views Guarantee, you'll need to:</p>
+        <ul className="mt-6 flex max-w-[720px] flex-col gap-4 text-left">
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            <strong className="font-medium">Give us creative control.</strong> We lead your content strategy, choose what gets published and manage the agreed social media feeds.
+          </li>
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            <strong className="font-medium">Show up for your shoots.</strong> We need you on camera, prepared and willing to participate.
+          </li>
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            <strong className="font-medium">Stay active in your stories.</strong> We manage your feed content, and you continue showing up, building relationships and selling your offers.
+          </li>
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            <strong className="font-medium">Keep the content strategy consistent.</strong> No unapproved contests, collaboration Reels or additional feed posts during the guarantee period.
+          </li>
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            <strong className="font-medium">Be willing to tell your story.</strong> The real one. The parts that make you interesting, credible, memorable and human.
+          </li>
+        </ul>
+        <p className={bodyLight}>We will never ask you to manufacture drama or share something you're uncomfortable disclosing.</p>
+        <p className={bodyLight}>
+          But we will challenge you to stop hiding the very things that make your brand worth paying attention to.
+        </p>
+        <p className={bodyLight}>If reading this makes you feel relieved, we're probably going to get along beautifully.</p>
+      </Split>
+
+      <Split src={GUARANTEE_PROOF[9].src} alt="" fit="contain" photo="right" panel="light">
+        <h2 className={h2Light}>Who the 1 Million Views Guarantee is for</h2>
+        <p className={bodyLight}>
+          This partnership is designed for established entrepreneurs, founders, coaches, consultants and service-based business owners who already have something valuable to sell.
+        </p>
+        <p className={bodyLight}>You're a strong candidate if:</p>
+        <ul className="mt-6 flex max-w-[720px] flex-col gap-4 text-left">
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            Your business is established, and clients already love what you offer.
+          </li>
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            You want more people to discover your expertise and personal brand.
+          </li>
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            You're ready to invest in professional social media management.
+          </li>
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            You have a story, perspective or body of work worth sharing.
+          </li>
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            You want a team handling your content instead of building every post yourself.
+          </li>
+          <li className="text-[18px] font-light leading-[1.6] text-[#141414] md:text-[20px]">
+            You're willing to show up on camera and participate in your own visibility.
+          </li>
+        </ul>
+        <p className={bodyLight}>You don't have to be comfortable on camera yet.</p>
+        <p className={bodyLight}>You don't need an existing viral Reel or a massive following.</p>
+        <p className={bodyLight}>You do need to be ready for more people to know your name.</p>
+      </Split>
 
       <section className="px-5 py-20 sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[980px]">

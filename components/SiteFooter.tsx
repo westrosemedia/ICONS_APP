@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import SocialMediaLinks from "@/components/SocialMediaLinks";
 
 const footerLinks = [
@@ -18,6 +21,10 @@ const footerLinks = [
 ] as const;
 
 export default function SiteFooter() {
+  const pathname = usePathname() || "/";
+  const onGuarantee = pathname === "/guarantee" || pathname.startsWith("/guarantee/");
+  const links = onGuarantee ? footerLinks.filter((item) => item.href !== "/icon") : footerLinks;
+
   return (
     <footer className="border-t border-[var(--accent-orange)] bg-[#4C1114] text-white">
       <div className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14">
@@ -26,7 +33,7 @@ export default function SiteFooter() {
           <img src="/brand/wordmark-white.svg" alt="West Rose Media" className="mt-4 h-5 w-auto" />
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3">
-          {footerLinks.map((item) => (
+          {links.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="text-[11px] uppercase tracking-[0.18em] hover:text-[#F4F4F4]">
                 {item.label}

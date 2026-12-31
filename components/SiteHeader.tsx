@@ -32,6 +32,9 @@ function navClass(pathname: string, href: string) {
 
 export default function SiteHeader() {
   const pathname = usePathname() || "/";
+  const onGuarantee = pathname === "/guarantee" || pathname.startsWith("/guarantee/");
+  const applyHref = onGuarantee ? "/guarantee#application" : "/apply";
+  const applyLabel = onGuarantee ? "Apply for the Guarantee" : "Apply for ICON";
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
@@ -81,9 +84,11 @@ export default function SiteHeader() {
           <Link href="/1-million-club" className={navClass(pathname, "/1-million-club")}>
             1 Million Club
           </Link>
-          <Link href="/icon" className={navClass(pathname, "/icon")}>
-            ICON
-          </Link>
+          {onGuarantee ? null : (
+            <Link href="/icon" className={navClass(pathname, "/icon")}>
+              ICON
+            </Link>
+          )}
           <Link href="/cadence" className={navClass(pathname, "/cadence")}>
             Cadence
           </Link>
@@ -120,10 +125,10 @@ export default function SiteHeader() {
             </Link>
           ))}
           <Link
-            href="/apply"
+            href={applyHref}
             className="inline-flex items-center justify-center border border-transparent bg-[#F4F4F4] px-5 py-3 text-[11px] font-normal uppercase tracking-[0.18em] text-[#020405] hover:border-[var(--accent-orange)]"
           >
-            Apply for ICON
+            {applyLabel}
           </Link>
         </nav>
 
@@ -153,12 +158,14 @@ export default function SiteHeader() {
             >
               1 Million Club
             </Link>
-            <Link
-              href="/icon"
-              className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/icon" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
-            >
-              ICON
-            </Link>
+            {onGuarantee ? null : (
+              <Link
+                href="/icon"
+                className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/icon" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
+              >
+                ICON
+              </Link>
+            )}
             <Link
               href="/cadence"
               className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/cadence" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
@@ -201,10 +208,10 @@ export default function SiteHeader() {
               Contact
             </Link>
             <Link
-              href="/apply"
+              href={applyHref}
               className="mt-8 inline-flex w-fit items-center justify-center border border-transparent bg-[#F4F4F4] px-6 py-4 text-[11px] font-normal uppercase tracking-[0.18em] text-[#020405] hover:border-[var(--accent-orange)]"
             >
-              Apply for ICON
+              {applyLabel}
             </Link>
           </nav>
         </div>
