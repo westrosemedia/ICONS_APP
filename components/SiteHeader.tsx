@@ -78,6 +78,9 @@ export default function SiteHeader() {
           <Link href="/the-work" className={navClass(pathname, "/the-work")}>
             The Work
           </Link>
+          <Link href="/1-million-club" className={navClass(pathname, "/1-million-club")}>
+            1 Million Club
+          </Link>
           <Link href="/icon" className={navClass(pathname, "/icon")}>
             ICON
           </Link>
@@ -143,6 +146,12 @@ export default function SiteHeader() {
               className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/the-work" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
             >
               The Work
+            </Link>
+            <Link
+              href="/1-million-club"
+              className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/1-million-club" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
+            >
+              1 Million Club
             </Link>
             <Link
               href="/icon"

@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/dashboard/', '/checkout/', '/book/'],
+      disallow: ['/api/', '/dashboard/', '/checkout/', '/book/', '/guarantee'],
     },
     sitemap: 'https://westrosemedia.com/sitemap.xml',
   }

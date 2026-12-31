@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { blogPosts } from '@/data/blogPosts'
+import { guaranteeOfferReady } from '@/lib/millionClub'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://westrosemedia.com'
@@ -84,6 +85,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/1-million-club`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    ...(guaranteeOfferReady()
+      ? [
+          {
+            url: `${baseUrl}/guarantee`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
     {
       url: `${baseUrl}/icon`,
       lastModified: new Date(),
