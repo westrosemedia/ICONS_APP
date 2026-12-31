@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { defaultShareImage } from "@/lib/defaultShare";
 import GuaranteeLeadForm from "@/components/million-club/GuaranteeLeadForm";
-import { Bleed, Split } from "@/components/editorial/Frames";
+import { Bleed } from "@/components/editorial/Frames";
 import {
   GUARANTEE_HERO,
   GUARANTEE_PORTRAITS,
@@ -52,6 +53,38 @@ function ApplyForm() {
     <div id="application" className="mt-8 scroll-mt-36">
       <GuaranteeLeadForm />
     </div>
+  );
+}
+
+function ProofSplit({
+  src,
+  width,
+  height,
+  photo = "left",
+  panel = "dark",
+  children,
+}: {
+  src: string;
+  width: number;
+  height: number;
+  photo?: "left" | "right";
+  panel?: "dark" | "light";
+  children: ReactNode;
+}) {
+  const light = panel === "light";
+  return (
+    <section className="grid w-full grid-cols-1 md:grid-cols-2">
+      <div className={`flex items-center bg-[#0b0d10] ${photo === "right" ? "md:order-2" : ""}`}>
+        <img src={src} alt="" width={width} height={height} className="block h-auto w-full" />
+      </div>
+      <div
+        className={`flex items-center px-6 py-16 md:px-16 md:py-20 ${
+          light ? "on-light bg-white text-[#141414]" : "bg-[#020405] text-[#CCCCCE]"
+        }`}
+      >
+        <div className="mx-auto w-full max-w-[680px] text-center">{children}</div>
+      </div>
+    </section>
   );
 }
 
@@ -211,14 +244,14 @@ export default function GuaranteePage() {
         </div>
       </section>
 
-      <Split src={GUARANTEE_PROOF[0].src} alt="" fit="contain" photo="left" panel="light">
+      <ProofSplit src={GUARANTEE_PROOF[0].src} width={GUARANTEE_PROOF[0].width} height={GUARANTEE_PROOF[0].height} photo="left" panel="light">
         <h2 className={h2Light}>An Instagram growth agency willing to put its own work on the line.</h2>
         <p className={bodyLight}>Most social media management agencies promise content.</p>
         <p className={bodyLight}>They'll deliver 12 posts, four Reels and a monthly report telling you what happened.</p>
         <p className={bodyLight}>Whether those posts reach 50 people or 500,000, the invoice looks exactly the same.</p>
-      </Split>
+      </ProofSplit>
 
-      <Split src={GUARANTEE_PROOF[1].src} alt="" fit="contain" photo="right" panel="light">
+      <ProofSplit src={GUARANTEE_PROOF[1].src} width={GUARANTEE_PROOF[1].width} height={GUARANTEE_PROOF[1].height} photo="right" panel="light">
         <p className={bodyLight}>We're doing something different.</p>
         <p className={bodyLight}>We're committing to a measurable visibility goal.</p>
         <p className="mt-8 max-w-[720px] text-[20px] font-medium leading-[1.6] text-[#141414] md:text-[22px]">
@@ -227,9 +260,9 @@ export default function GuaranteePage() {
         <p className={bodyLight}>
           And if we haven't achieved it by then, we continue creating your Reels without additional service fees until the agreed target is met, as long as you continue meeting your obligations.
         </p>
-      </Split>
+      </ProofSplit>
 
-      <Split src={GUARANTEE_PROOF[2].src} alt="" fit="contain" photo="left" panel="light">
+      <ProofSplit src={GUARANTEE_PROOF[2].src} width={GUARANTEE_PROOF[2].width} height={GUARANTEE_PROOF[2].height} photo="left" panel="light">
         <p className={bodyLight}>
           We're willing to put our time behind the promise because we've built an entire process around finding stories, testing hooks, creating content and learning from real audience behaviour.
         </p>
@@ -238,9 +271,9 @@ export default function GuaranteePage() {
           The right clients already have something valuable to sell. They're willing to be seen, willing to participate and ready to let us lead their content.
         </p>
         <p className={bodyLight}>We're looking for businesses with something worth making famous.</p>
-      </Split>
+      </ProofSplit>
 
-      <Split src={GUARANTEE_PROOF[3].src} alt="" fit="contain" photo="right" panel="dark">
+      <ProofSplit src={GUARANTEE_PROOF[3].src} width={GUARANTEE_PROOF[3].width} height={GUARANTEE_PROOF[3].height} photo="right" panel="dark">
         <h2 className={h2Dark}>Your entire social media content strategy, handled.</h2>
         <h3 className={h3Dark}>1. We find the story everyone else missed.</h3>
         <p className={bodyDark}>Before we pick up a camera, we get to know you.</p>
@@ -249,9 +282,9 @@ export default function GuaranteePage() {
         </p>
         <p className={bodyDark}>We ask the questions that bring out the stories people will remember, share and talk about.</p>
         <p className={bodyDark}>Then we turn those stories into a personal branding strategy built to attract the right audience.</p>
-      </Split>
+      </ProofSplit>
 
-      <Split src={GUARANTEE_PROOF[4].src} alt="" fit="contain" photo="left" panel="dark">
+      <ProofSplit src={GUARANTEE_PROOF[4].src} width={GUARANTEE_PROOF[4].width} height={GUARANTEE_PROOF[4].height} photo="left" panel="dark">
         <h3 className={h3Dark}>2. We create the content.</h3>
         <p className={bodyDark}>Professional brand photography and video are part of your partnership.</p>
         <p className={bodyDark}>We'll either film together every other month or plan one full-day content shoot each quarter.</p>
@@ -260,9 +293,9 @@ export default function GuaranteePage() {
         </p>
         <p className={bodyDark}>You walk into your shoot knowing exactly what we're creating.</p>
         <p className={bodyDark}>You leave with professional content ready to become weeks of social media posts.</p>
-      </Split>
+      </ProofSplit>
 
-      <Split src={GUARANTEE_PROOF[5].src} alt="" fit="contain" photo="right" panel="dark">
+      <ProofSplit src={GUARANTEE_PROOF[5].src} width={GUARANTEE_PROOF[5].width} height={GUARANTEE_PROOF[5].height} photo="right" panel="dark">
         <h3 className={h3Dark}>3. We take over your social media.</h3>
         <p className={bodyDark}>Five posts per week, published across Instagram, TikTok and Facebook.</p>
         <p className={bodyDark}>
@@ -271,9 +304,9 @@ export default function GuaranteePage() {
         <p className={bodyDark}>You won't be spending Sunday nights trying to invent another Reel idea.</p>
         <p className={bodyDark}>You won't be editing videos between client meetings.</p>
         <p className={bodyDark}>You get to run your business while we build the audience around it.</p>
-      </Split>
+      </ProofSplit>
 
-      <Split src={GUARANTEE_PROOF[6].src} alt="" fit="contain" photo="left" panel="dark">
+      <ProofSplit src={GUARANTEE_PROOF[6].src} width={GUARANTEE_PROOF[6].width} height={GUARANTEE_PROOF[6].height} photo="left" panel="dark">
         <h3 className={h3Dark}>4. We test, study and improve.</h3>
         <p className={bodyDark}>We track how your content performs.</p>
         <p className={bodyDark}>
@@ -282,9 +315,9 @@ export default function GuaranteePage() {
         <p className={bodyDark}>We use those answers to create your next round of content.</p>
         <p className={bodyDark}>New hooks. Stronger stories. Better angles.</p>
         <p className={bodyDark}>We keep building towards the million-view target.</p>
-      </Split>
+      </ProofSplit>
 
-      <Split src={GUARANTEE_PROOF[7].src} alt="" fit="contain" photo="right" panel="dark">
+      <ProofSplit src={GUARANTEE_PROOF[7].src} width={GUARANTEE_PROOF[7].width} height={GUARANTEE_PROOF[7].height} photo="right" panel="dark">
         <h3 className={h3Dark}>5. We turn attention towards your business.</h3>
         <p className={bodyDark}>A million views can introduce an enormous audience to your brand.</p>
         <p className={bodyDark}>But attention alone doesn't pay the bills.</p>
@@ -296,9 +329,9 @@ export default function GuaranteePage() {
         <p className="mt-6 max-w-[720px] text-[16px] font-light italic leading-[1.6] text-[#CCCCCE]">
           The guarantee covers qualifying organic views, not revenue, followers or sales.
         </p>
-      </Split>
+      </ProofSplit>
 
-      <Split src={GUARANTEE_PROOF[8].src} alt="" fit="contain" photo="left" panel="light">
+      <ProofSplit src={GUARANTEE_PROOF[8].src} width={GUARANTEE_PROOF[8].width} height={GUARANTEE_PROOF[8].height} photo="left" panel="light">
         <h2 className={h2Light}>We do the heavy lifting. You have to be willing to be seen.</h2>
         <p className={bodyLight}>This is a partnership, and we take it seriously.</p>
         <p className={bodyLight}>To qualify for the 1 Million Views Guarantee, you'll need to:</p>
@@ -324,9 +357,9 @@ export default function GuaranteePage() {
           But we will challenge you to stop hiding the very things that make your brand worth paying attention to.
         </p>
         <p className={bodyLight}>If reading this makes you feel relieved, we're probably going to get along beautifully.</p>
-      </Split>
+      </ProofSplit>
 
-      <Split src={GUARANTEE_PROOF[9].src} alt="" fit="contain" photo="right" panel="light">
+      <ProofSplit src={GUARANTEE_PROOF[9].src} width={GUARANTEE_PROOF[9].width} height={GUARANTEE_PROOF[9].height} photo="right" panel="light">
         <h2 className={h2Light}>Who the 1 Million Views Guarantee is for</h2>
         <p className={bodyLight}>
           This partnership is designed for established entrepreneurs, founders, coaches, consultants and service-based business owners who already have something valuable to sell.
@@ -355,7 +388,7 @@ export default function GuaranteePage() {
         <p className={bodyLight}>You don't have to be comfortable on camera yet.</p>
         <p className={bodyLight}>You don't need an existing viral Reel or a massive following.</p>
         <p className={bodyLight}>You do need to be ready for more people to know your name.</p>
-      </Split>
+      </ProofSplit>
 
       <section className="px-5 py-20 sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[980px]">
