@@ -1,7 +1,8 @@
 /**
  * 1 Million Club settings.
- * Fill APPLY_URL and TERMS_URL when those links are ready.
- * Until both are filled, /guarantee stays noindex and every link to it stays hidden.
+ * The Guarantee application is the Sprout Studio form on /guarantee.
+ * APPLY_URL stays blank. Fill TERMS_URL when that link is ready.
+ * Until TERMS_URL is filled, /guarantee stays noindex and every link to it stays hidden.
  */
 
 export const APPLY_URL = "";
@@ -45,9 +46,9 @@ export function filledUrl(url: string): boolean {
   return url.trim().length > 0;
 }
 
-/** The guarantee offer is public only after both URLs are filled. */
+/** The guarantee offer is public only after TERMS_URL is filled. */
 export function guaranteeOfferReady(): boolean {
-  return filledUrl(APPLY_URL) && filledUrl(TERMS_URL);
+  return filledUrl(TERMS_URL);
 }
 
 export function formatClubCount(value: number): string {
