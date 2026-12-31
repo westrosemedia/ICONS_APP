@@ -15,8 +15,8 @@ const BOOK_URL = "https://westrosemedia.sproutstudio.com/book/64f0d4124d2469.529
 const LEAD_URL = "https://westrosemedia.sproutstudio.com/lead/sprout6aa1d6124e8a56.13706570";
 
 const proof = [
-  { number: "2.7M", caption: "views in the last 30 days across the accounts we run" },
-  { number: "86k", caption: "followers across our own Instagram and TikTok" },
+  { number: "4.5M", caption: "views in the last 30 days across the accounts we run" },
+  { number: "101k", caption: "followers across our own Instagram and TikTok" },
   { number: "1,000+", caption: "founders photographed" },
   { number: "10 years", caption: "in business" },
 ];

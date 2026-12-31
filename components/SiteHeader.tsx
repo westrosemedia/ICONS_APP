@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 const programs = [
   { href: "/guarantee", label: "Guarantee" },
+  { href: "/icon", label: "ICON" },
   { href: "/hot-and-rich", label: "Hot & Rich Mastermind" },
   { href: "/cadence", label: "Cadence" },
   { href: "/wwwl", label: "Wildly Wealthy Woman LIVE" },
@@ -13,21 +14,22 @@ const programs = [
   { href: "/programs", label: "All programs" },
 ] as const;
 
-const nav = [
-  { href: "/the-work", label: "The Work" },
-  { href: "/icon", label: "ICON" },
-  { href: "/cadence", label: "Cadence" },
-  { href: "/about", label: "About" },
+const contactLinks = [
   { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About" },
 ] as const;
 
 const linkClass =
   "text-[12px] font-normal uppercase tracking-[0.2em] text-[#CCCCCE] transition-colors hover:text-[var(--accent-orange)]";
+const activeLinkClass =
+  "text-[12px] font-normal uppercase tracking-[0.2em] text-[var(--accent-orange)]";
 
 function navClass(pathname: string, href: string) {
-  return pathname === href
-    ? "text-[12px] font-normal uppercase tracking-[0.2em] text-[var(--accent-orange)]"
-    : linkClass;
+  return pathname === href ? activeLinkClass : linkClass;
+}
+
+function menuClass(active: boolean) {
+  return active ? activeLinkClass : linkClass;
 }
 
 export default function SiteHeader() {
@@ -38,12 +40,19 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const programsRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
   const mobileProgramsRef = useRef<HTMLDivElement>(null);
+  const mobileContactRef = useRef<HTMLDivElement>(null);
+  const visiblePrograms = onGuarantee ? programs.filter((item) => item.href !== "/icon") : programs;
+  const programsActive = visiblePrograms.some((item) => item.href === pathname);
+  const contactActive = contactLinks.some((item) => item.href === pathname);
 
   useEffect(() => {
     setOpen(false);
     setProgramsOpen(false);
+    setContactOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -63,8 +72,16 @@ export default function SiteHeader() {
   useEffect(() => {
     function onPointer(event: MouseEvent) {
       const target = event.target as Node;
-      if (programsRef.current?.contains(target) || mobileProgramsRef.current?.contains(target)) return;
+      if (
+        programsRef.current?.contains(target) ||
+        mobileProgramsRef.current?.contains(target) ||
+        contactRef.current?.contains(target) ||
+        mobileContactRef.current?.contains(target)
+      ) {
+        return;
+      }
       setProgramsOpen(false);
+      setContactOpen(false);
     }
     document.addEventListener("mousedown", onPointer);
     return () => document.removeEventListener("mousedown", onPointer);
@@ -84,21 +101,19 @@ export default function SiteHeader() {
           <Link href="/1-million-club" className={navClass(pathname, "/1-million-club")}>
             1 Million Club
           </Link>
-          {onGuarantee ? null : (
-            <Link href="/icon" className={navClass(pathname, "/icon")}>
-              ICON
-            </Link>
-          )}
           <Link href="/cadence" className={navClass(pathname, "/cadence")}>
             Cadence
           </Link>
           <div className="relative" ref={programsRef}>
             <button
               type="button"
-              className={linkClass}
+              className={menuClass(programsActive)}
               aria-expanded={programsOpen}
               aria-controls="programs-menu"
-              onClick={() => setProgramsOpen((value) => !value)}
+              onClick={() => {
+                setProgramsOpen((value) => !value);
+                setContactOpen(false);
+              }}
             >
               Programs
             </button>
@@ -107,11 +122,13 @@ export default function SiteHeader() {
                 id="programs-menu"
                 className="absolute left-0 top-full z-50 mt-3 w-[280px] border border-[#CCCCCE]/20 bg-[#020405] py-2"
               >
-                {programs.map((item) => (
+                {visiblePrograms.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block px-4 py-3 text-[12px] font-normal uppercase tracking-[0.16em] text-[#CCCCCE] hover:text-[var(--accent-orange)]"
+                    className={`block px-4 py-3 text-[12px] font-normal uppercase tracking-[0.16em] hover:text-[var(--accent-orange)] ${
+                      pathname === item.href ? "text-[var(--accent-orange)]" : "text-[#CCCCCE]"
+                    }`}
                   >
                     {item.label}
                   </Link>
@@ -119,11 +136,38 @@ export default function SiteHeader() {
               </div>
             ) : null}
           </div>
-          {nav.slice(3).map((item) => (
-            <Link key={item.href} href={item.href} className={navClass(pathname, item.href)}>
-              {item.label}
-            </Link>
-          ))}
+          <div className="relative" ref={contactRef}>
+            <button
+              type="button"
+              className={menuClass(contactActive)}
+              aria-expanded={contactOpen}
+              aria-controls="contact-menu"
+              onClick={() => {
+                setContactOpen((value) => !value);
+                setProgramsOpen(false);
+              }}
+            >
+              Contact
+            </button>
+            {contactOpen ? (
+              <div
+                id="contact-menu"
+                className="absolute right-0 top-full z-50 mt-3 w-[200px] border border-[#CCCCCE]/20 bg-[#020405] py-2"
+              >
+                {contactLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`block px-4 py-3 text-[12px] font-normal uppercase tracking-[0.16em] hover:text-[var(--accent-orange)] ${
+                      pathname === item.href ? "text-[var(--accent-orange)]" : "text-[#CCCCCE]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
           <Link
             href={applyHref}
             className="inline-flex items-center justify-center border border-transparent bg-[#F4F4F4] px-5 py-3 text-[11px] font-normal uppercase tracking-[0.18em] text-[#020405] hover:border-[var(--accent-orange)]"
@@ -158,14 +202,6 @@ export default function SiteHeader() {
             >
               1 Million Club
             </Link>
-            {onGuarantee ? null : (
-              <Link
-                href="/icon"
-                className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/icon" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
-              >
-                ICON
-              </Link>
-            )}
             <Link
               href="/cadence"
               className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/cadence" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
@@ -175,19 +211,22 @@ export default function SiteHeader() {
             <div className="border-b border-[var(--accent-orange)]" ref={mobileProgramsRef}>
               <button
                 type="button"
-                className="w-full py-4 text-left font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] text-[#F4F4F4]"
+                className={`w-full py-4 text-left font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${programsActive ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
                 aria-expanded={programsOpen}
-                onClick={() => setProgramsOpen((value) => !value)}
+                onClick={() => {
+                  setProgramsOpen((value) => !value);
+                  setContactOpen(false);
+                }}
               >
                 Programs
               </button>
               {programsOpen ? (
                 <div className="flex flex-col pb-4">
-                  {programs.map((item) => (
+                  {visiblePrograms.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="py-2 pl-1 text-[18px] font-light leading-snug text-[#CCCCCE]"
+                      className={`py-2 pl-1 text-[18px] font-light leading-snug ${pathname === item.href ? "text-[var(--accent-orange)]" : "text-[#CCCCCE]"}`}
                     >
                       {item.label}
                     </Link>
@@ -195,18 +234,32 @@ export default function SiteHeader() {
                 </div>
               ) : null}
             </div>
-            <Link
-              href="/about"
-              className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/about" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
-            >
-              About
-            </Link>
-            <Link
-              href="/contact"
-              className={`border-b border-[var(--accent-orange)] py-4 font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${pathname === "/contact" ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
-            >
-              Contact
-            </Link>
+            <div className="border-b border-[var(--accent-orange)]" ref={mobileContactRef}>
+              <button
+                type="button"
+                className={`w-full py-4 text-left font-[family-name:var(--theme-font-display)] text-4xl font-medium tracking-[-0.03em] ${contactActive ? "text-[var(--accent-orange)]" : "text-[#F4F4F4]"}`}
+                aria-expanded={contactOpen}
+                onClick={() => {
+                  setContactOpen((value) => !value);
+                  setProgramsOpen(false);
+                }}
+              >
+                Contact
+              </button>
+              {contactOpen ? (
+                <div className="flex flex-col pb-4">
+                  {contactLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`py-2 pl-1 text-[18px] font-light leading-snug ${pathname === item.href ? "text-[var(--accent-orange)]" : "text-[#CCCCCE]"}`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
             <Link
               href={applyHref}
               className="mt-8 inline-flex w-fit items-center justify-center border border-transparent bg-[#F4F4F4] px-6 py-4 text-[11px] font-normal uppercase tracking-[0.18em] text-[#020405] hover:border-[var(--accent-orange)]"
