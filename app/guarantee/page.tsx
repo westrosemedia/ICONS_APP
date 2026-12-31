@@ -91,7 +91,7 @@ export default function GuaranteePage() {
                 One million views. Guaranteed.
               </h1>
               <p className="mt-8 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#CCCCCE] md:text-[22px]">
-                Done-for-you social media management for business owners who are ready to be seen.
+                You've spent years becoming exceptional at what you do. Give us six months to make you impossible to ignore.
               </p>
               <p className="mt-8 max-w-[680px] text-[20px] font-medium leading-[1.6] text-[#F4F4F4] md:text-[22px]">
                 One Instagram Reel or TikTok video that reaches 1 million views. Or 1 million combined views across Instagram and TikTok in seven days.
