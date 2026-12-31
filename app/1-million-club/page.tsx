@@ -11,7 +11,6 @@ import {
   CLUB_PROOF,
 } from "@/lib/millionClub";
 import Leaderboard from "@/components/million-club/Leaderboard";
-import MemberCard from "@/components/million-club/MemberCard";
 import ProofPhones from "@/components/ProofPhones";
 
 const title = "1 Million Club | West Rose Media";
@@ -73,7 +72,27 @@ export default function MillionClubPage() {
           <h1 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
             1,000 brands. One million views each.
           </h1>
-          <p className="mt-8 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#CCCCCE] md:text-[22px]">
+        </div>
+      </section>
+
+      <section className="px-5 pb-20 sm:px-8 lg:px-14">
+        <div className="mx-auto w-full max-w-[980px]">
+          <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-h2)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
+            The leaderboard
+          </h2>
+          <Leaderboard
+            members={millionClubMembers}
+            upNext={millionClubUpNext}
+            showUpNext={SHOW_UP_NEXT}
+            count={MEMBER_COUNT}
+            goal={GOAL}
+          />
+        </div>
+      </section>
+
+      <section className="px-5 pb-20 sm:px-8 lg:px-14">
+        <div className="mx-auto w-full max-w-[980px]">
+          <p className="max-w-[680px] text-[20px] font-light leading-[1.6] text-[#CCCCCE] md:text-[22px]">
             The 1 Million Club is our mission to get 1,000 brands seen by a million people.
           </p>
           <p className="mt-12 font-[family-name:var(--theme-font-display)] text-[clamp(3rem,10vw,96px)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
@@ -102,22 +121,6 @@ export default function MillionClubPage() {
 
       <section className="px-5 py-20 sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[980px]">
-          <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-h2)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
-            The leaderboard
-          </h2>
-          <Leaderboard members={millionClubMembers} />
-          {SHOW_UP_NEXT ? (
-            <div className="mt-16">
-              <h3 className="font-[family-name:var(--theme-font-display)] text-[clamp(1.75rem,3.8vw,48px)] font-medium leading-[1.05] tracking-[-0.03em] text-[#F4F4F4]">
-                Up Next
-              </h3>
-              <div className="mt-8 flex flex-col gap-12">
-                {millionClubUpNext.map((person) => (
-                  <MemberCard key={person.name} member={person} label="Up Next" />
-                ))}
-              </div>
-            </div>
-          ) : null}
           <ProofPhones shots={[...CLUB_PROOF]} />
         </div>
       </section>
