@@ -2,12 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { defaultShareImage } from "@/lib/defaultShare";
 import GuaranteeLeadForm from "@/components/million-club/GuaranteeLeadForm";
-import ProofPhones from "@/components/ProofPhones";
 import {
   GUARANTEE_HERO,
   GUARANTEE_PORTRAITS,
   GUARANTEE_PROOF,
 } from "@/lib/millionClub";
+import { pillClass } from "@/lib/theme";
 
 const title = "One million views. Guaranteed. | West Rose Media";
 const description =
@@ -36,29 +36,19 @@ export const metadata: Metadata = {
   },
 };
 
-function Portrait({
-  src,
-  width,
-  height,
-}: {
-  src: string;
-  width: number;
-  height: number;
-}) {
+function ApplyJump() {
   return (
-    <img
-      src={src}
-      alt=""
-      width={width}
-      height={height}
-      className="mx-auto mt-10 block h-auto w-full max-w-[683px]"
-    />
+    <p className="mt-8">
+      <a href="#application" className={pillClass}>
+        Apply for the Guarantee
+      </a>
+    </p>
   );
 }
 
 function ApplyForm() {
   return (
-    <div className="mt-8">
+    <div id="application" className="mt-8 scroll-mt-36">
       <GuaranteeLeadForm />
     </div>
   );
@@ -114,7 +104,7 @@ export default function GuaranteePage() {
               <p className={bodyDark}>Your vision stays alive without you chasing it.</p>
             </div>
           </div>
-          <ApplyForm />
+          <ApplyJump />
           <p className="mt-6 max-w-[720px] text-[16px] font-light italic leading-[1.6] text-[#CCCCCE]">
             Six-month partnership. $5,000 CAD/month plus GST. Full guarantee terms and eligibility requirements apply.
           </p>
@@ -178,14 +168,18 @@ export default function GuaranteePage() {
           <p className="mt-1 text-[16px] font-light leading-[1.6] text-[#141414]">
             Founder and Creative Director, West Rose Media
           </p>
-          {GUARANTEE_PORTRAITS.map((portrait) => (
-            <Portrait
-              key={portrait.src}
-              src={portrait.src}
-              width={portrait.width}
-              height={portrait.height}
-            />
-          ))}
+          <div className="mt-16 grid grid-cols-3 gap-3 md:gap-5">
+            {GUARANTEE_PORTRAITS.map((portrait) => (
+              <img
+                key={portrait.src}
+                src={portrait.src}
+                alt=""
+                width={portrait.width}
+                height={portrait.height}
+                className="block h-auto w-full"
+              />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -205,8 +199,17 @@ export default function GuaranteePage() {
           <p className="mt-6 max-w-[720px] text-[16px] font-light italic leading-[1.6] text-[#CCCCCE]">
             Cammy's result came from 1:1 coaching. Individual results vary.
           </p>
-          <div className="mt-12">
-            <ProofPhones shots={[...GUARANTEE_PROOF]} />
+          <div className="mt-12 grid grid-cols-2 items-start gap-3 md:grid-cols-3 md:gap-5">
+            {GUARANTEE_PROOF.map((shot) => (
+              <img
+                key={shot.src}
+                src={shot.src}
+                alt=""
+                width={shot.width}
+                height={shot.height}
+                className="block h-auto w-full"
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -377,90 +380,137 @@ export default function GuaranteePage() {
             Professional content shoots are included, along with our travel to Calgary, Banff, Vancouver and Toronto.
           </p>
           <p className={bodyDark}>We can also travel to other locations, with travel expenses billed separately.</p>
-          <ApplyForm />
+          <ApplyJump />
         </div>
       </section>
 
       <section className="on-light bg-white px-5 py-20 text-[#141414] sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[980px]">
           <h2 className={h2Light}>Frequently asked questions</h2>
-
-          <h3 className="mt-10 font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] !text-[#141414]">
-            What exactly counts as one million views?
-          </h3>
-          <p className={bodyLight}>
-            You qualify when either one organic Instagram Reel or TikTok video reaches 1 million views, or your eligible Instagram and TikTok content generates 1 million combined views within any consecutive seven-day period.
-          </p>
-          <p className={bodyLight}>We use the view counts shown by the platforms.</p>
-          <p className={bodyLight}>Views from paid advertising or boosted posts do not count.</p>
-
-          <h3 className="mt-10 font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] !text-[#141414]">
-            How long do we have to reach one million views?
-          </h3>
-          <p className={bodyLight}>Six months, beginning on the day your first eligible Reel goes live.</p>
-
-          <h3 className="mt-10 font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] !text-[#141414]">
-            What happens if we hit one million views in month two?
-          </h3>
-          <p className={bodyLight}>We celebrate.</p>
-          <p className={bodyLight}>
-            Your brand earns its place in the 1 Million Club, and we continue working together through the remainder of your six-month agreement.
-          </p>
-          <p className={bodyLight}>
-            Our focus then turns to building on the attention, strengthening your brand and helping more of the right people understand what your business offers.
-          </p>
-
-          <h3 className="mt-10 font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] !text-[#141414]">
-            What happens if we don't reach the target within six months?
-          </h3>
-          <p className={bodyLight}>
-            Provided you've met your obligations under the agreement, we continue creating your eligible Reels at no additional service fee until the agreed million-view target is reached.
-          </p>
-          <p className={bodyLight}>The complete terms explain the continued services, responsibilities and conditions.</p>
-
-          <h3 className="mt-10 font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] !text-[#141414]">
-            Are sales and new followers guaranteed too?
-          </h3>
-          <p className={bodyLight}>No. The guarantee covers qualifying organic video views.</p>
-          <p className={bodyLight}>
-            We build content to attract attention to your business and help people understand what you sell. Revenue also depends on your offer, pricing, sales process and other factors.
-          </p>
-
-          <h3 className="mt-10 font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] !text-[#141414]">
-            What if I'm uncomfortable on camera?
-          </h3>
-          <p className={bodyLight}>That's part of why you hire us.</p>
-          <p className={bodyLight}>
-            We guide you through your shoots, help you find the words and direct your content so you can show up with confidence.
-          </p>
-          <p className={bodyLight}>You don't have to become an influencer. You get to become a recognizable authority in your own industry.</p>
-
-          <h3 className="mt-10 font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] !text-[#141414]">
-            Do you work with businesses outside Calgary?
-          </h3>
-          <p className={bodyLight}>Yes.</p>
-          <p className={bodyLight}>
-            West Rose Media works with clients in Calgary, Banff, Vancouver and Toronto, with travel to those locations included in the partnership.
-          </p>
-          <p className={bodyLight}>We can also travel elsewhere, with additional travel costs.</p>
-
-          <h3 className="mt-10 font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] !text-[#141414]">
-            Can I cancel before six months?
-          </h3>
-          <p className={bodyLight}>This is a six-month agreement.</p>
-          <p className={bodyLight}>
-            If you end your partnership early, the remaining contract balance becomes due and the guarantee ends, subject to the full agreement.
-          </p>
-
-          <h3 className="mt-10 font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] !text-[#141414]">
-            How do I apply?
-          </h3>
-          <p className={bodyLight}>
-            Complete the application and tell us about your business, your current social media presence and what you're working towards.
-          </p>
-          <p className={bodyLight}>
-            We'll review whether your business is a fit for the partnership and explain the next steps.
-          </p>
+          <div className="mt-10 divide-y divide-[#141414]/15 border-y border-[#141414]/15">
+            <details className="group py-5">
+              <summary className="cursor-pointer list-none font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#141414] [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  What exactly counts as one million views?
+                  <span aria-hidden="true" className="text-[#E56B45] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-[#E56B45] group-open:inline">–</span>
+                </span>
+              </summary>
+              <p className={bodyLight}>
+                You qualify when either one organic Instagram Reel or TikTok video reaches 1 million views, or your eligible Instagram and TikTok content generates 1 million combined views within any consecutive seven-day period.
+              </p>
+              <p className={bodyLight}>We use the view counts shown by the platforms.</p>
+              <p className={bodyLight}>Views from paid advertising or boosted posts do not count.</p>
+            </details>
+            <details className="group py-5">
+              <summary className="cursor-pointer list-none font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#141414] [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  How long do we have to reach one million views?
+                  <span aria-hidden="true" className="text-[#E56B45] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-[#E56B45] group-open:inline">–</span>
+                </span>
+              </summary>
+              <p className={bodyLight}>Six months, beginning on the day your first eligible Reel goes live.</p>
+            </details>
+            <details className="group py-5">
+              <summary className="cursor-pointer list-none font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#141414] [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  What happens if we hit one million views in month two?
+                  <span aria-hidden="true" className="text-[#E56B45] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-[#E56B45] group-open:inline">–</span>
+                </span>
+              </summary>
+              <p className={bodyLight}>We celebrate.</p>
+              <p className={bodyLight}>
+                Your brand earns its place in the 1 Million Club, and we continue working together through the remainder of your six-month agreement.
+              </p>
+              <p className={bodyLight}>
+                Our focus then turns to building on the attention, strengthening your brand and helping more of the right people understand what your business offers.
+              </p>
+            </details>
+            <details className="group py-5">
+              <summary className="cursor-pointer list-none font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#141414] [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  What happens if we don't reach the target within six months?
+                  <span aria-hidden="true" className="text-[#E56B45] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-[#E56B45] group-open:inline">–</span>
+                </span>
+              </summary>
+              <p className={bodyLight}>
+                Provided you've met your obligations under the agreement, we continue creating your eligible Reels at no additional service fee until the agreed million-view target is reached.
+              </p>
+              <p className={bodyLight}>The complete terms explain the continued services, responsibilities and conditions.</p>
+            </details>
+            <details className="group py-5">
+              <summary className="cursor-pointer list-none font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#141414] [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  Are sales and new followers guaranteed too?
+                  <span aria-hidden="true" className="text-[#E56B45] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-[#E56B45] group-open:inline">–</span>
+                </span>
+              </summary>
+              <p className={bodyLight}>No. The guarantee covers qualifying organic video views.</p>
+              <p className={bodyLight}>
+                We build content to attract attention to your business and help people understand what you sell. Revenue also depends on your offer, pricing, sales process and other factors.
+              </p>
+            </details>
+            <details className="group py-5">
+              <summary className="cursor-pointer list-none font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#141414] [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  What if I'm uncomfortable on camera?
+                  <span aria-hidden="true" className="text-[#E56B45] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-[#E56B45] group-open:inline">–</span>
+                </span>
+              </summary>
+              <p className={bodyLight}>That's part of why you hire us.</p>
+              <p className={bodyLight}>
+                We guide you through your shoots, help you find the words and direct your content so you can show up with confidence.
+              </p>
+              <p className={bodyLight}>You don't have to become an influencer. You get to become a recognizable authority in your own industry.</p>
+            </details>
+            <details className="group py-5">
+              <summary className="cursor-pointer list-none font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#141414] [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  Do you work with businesses outside Calgary?
+                  <span aria-hidden="true" className="text-[#E56B45] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-[#E56B45] group-open:inline">–</span>
+                </span>
+              </summary>
+              <p className={bodyLight}>Yes.</p>
+              <p className={bodyLight}>
+                West Rose Media works with clients in Calgary, Banff, Vancouver and Toronto, with travel to those locations included in the partnership.
+              </p>
+              <p className={bodyLight}>We can also travel elsewhere, with additional travel costs.</p>
+            </details>
+            <details className="group py-5">
+              <summary className="cursor-pointer list-none font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#141414] [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  Can I cancel before six months?
+                  <span aria-hidden="true" className="text-[#E56B45] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-[#E56B45] group-open:inline">–</span>
+                </span>
+              </summary>
+              <p className={bodyLight}>This is a six-month agreement.</p>
+              <p className={bodyLight}>
+                If you end your partnership early, the remaining contract balance becomes due and the guarantee ends, subject to the full agreement.
+              </p>
+            </details>
+            <details className="group py-5">
+              <summary className="cursor-pointer list-none font-[family-name:var(--theme-font-display)] text-[clamp(1.4rem,3vw,32px)] font-medium leading-[1.15] tracking-[-0.03em] text-[#141414] [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-6">
+                  How do I apply?
+                  <span aria-hidden="true" className="text-[#E56B45] group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-[#E56B45] group-open:inline">–</span>
+                </span>
+              </summary>
+              <p className={bodyLight}>
+                Complete the application and tell us about your business, your current social media presence and what you're working towards.
+              </p>
+              <p className={bodyLight}>
+                We'll review whether your business is a fit for the partnership and explain the next steps.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -477,7 +527,6 @@ export default function GuaranteePage() {
             Your brand should walk into the room before you do.
           </p>
           <p className={bodyDark}>Let's make sure it does.</p>
-          <ApplyForm />
           <p className="mt-8">
             <Link
               href="/guarantee/terms"
@@ -494,6 +543,7 @@ export default function GuaranteePage() {
               Meet the 1 Million Club
             </Link>
           </p>
+          <ApplyForm />
         </div>
       </section>
     </div>
