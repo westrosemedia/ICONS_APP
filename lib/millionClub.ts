@@ -1,12 +1,12 @@
 /**
  * 1 Million Club settings.
  * The Guarantee application is the Sprout Studio form on /guarantee.
- * APPLY_URL stays blank. Fill TERMS_URL when that link is ready.
- * Until TERMS_URL is filled, /guarantee stays noindex and every link to it stays hidden.
+ * APPLY_URL stays blank. TERMS_URL is the terms page.
+ * /guarantee stays noindex.
  */
 
 export const APPLY_URL = "";
-export const TERMS_URL = "";
+export const TERMS_URL = "/guarantee/terms";
 export const MEMBER_COUNT = 2;
 export const GOAL = 1000;
 export const SHOW_UP_NEXT = true;

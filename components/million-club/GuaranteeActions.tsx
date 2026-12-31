@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TERMS_URL, filledUrl } from "@/lib/millionClub";
 import GuaranteeLeadForm from "@/components/million-club/GuaranteeLeadForm";
 
@@ -13,9 +14,9 @@ export default function GuaranteeActions({ tone = "dark" }: { tone?: "dark" | "l
     <div className="mt-8 flex flex-col items-start gap-4">
       <GuaranteeLeadForm />
       {showTerms ? (
-        <a href={TERMS_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+        <Link href={TERMS_URL} className={linkClass}>
           See the terms
-        </a>
+        </Link>
       ) : null}
     </div>
   );

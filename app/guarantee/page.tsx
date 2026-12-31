@@ -7,38 +7,34 @@ import {
   GUARANTEE_HERO,
   GUARANTEE_PORTRAITS,
   GUARANTEE_PROOF,
-  guaranteeOfferReady,
 } from "@/lib/millionClub";
 
 const title = "The 1 Million Club Guarantee | West Rose Media";
 const description =
   "One reel that hits a million, or a million views in one week. You're there in six months, or we keep making your reels for free until you are.";
 
-export function generateMetadata(): Metadata {
-  const indexable = guaranteeOfferReady();
-  return {
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/guarantee" },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
+  openGraph: {
     title,
     description,
-    alternates: { canonical: "/guarantee" },
-    robots: {
-      index: indexable,
-      follow: indexable,
-      googleBot: { index: indexable, follow: indexable },
-    },
-    openGraph: {
-      title,
-      description,
-      url: "https://westrosemedia.com/guarantee",
-      images: [defaultShareImage],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [defaultShareImage.url],
-    },
-  };
-}
+    url: "https://westrosemedia.com/guarantee",
+    images: [defaultShareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [defaultShareImage.url],
+  },
+};
 
 const months = [
   {
