@@ -25,8 +25,8 @@ export const millionClubMembers: MillionClubMember[] = [
     photo: "",
     handle: "",
     reelLink: "",
-    result: "5 million TikTok views in 2026.",
-    program: "",
+    result: "2x reels over 1.2 million views each, and 1.2 million views in 1 week multiple time on instagram and tiktok",
+    program: "Founder",
   },
   {
     number: 2,
@@ -35,7 +35,7 @@ export const millionClubMembers: MillionClubMember[] = [
     handle: "",
     reelLink: "",
     result: "200 views a reel to 1.5 million in two months.",
-    program: "1:1 Coaching",
+    program: "ICON Brand Partnership",
   },
   {
     number: 3,
@@ -63,7 +63,7 @@ export const millionClubUpNext: MillionClubUpNext[] = [
     photo: "",
     handle: "",
     reelLink: "",
-    result: "",
-    program: "",
+    result: "stuck at 6k followers for 4 years, just passed 8k and 360,000 views in the last 24 hours",
+    program: "ICON Brand Partnership",
   },
 ];

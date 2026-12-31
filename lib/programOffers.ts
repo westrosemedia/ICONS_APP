@@ -6,6 +6,7 @@ import { copy } from "@/lib/hotAndViral";
  * Hot & Viral: the monthly line in the closing offer, "$250 CAD/month."
  * Hot & Rich: the pricing section, "$6,000 CAD for four months."
  * Cadence: the sales page line "Plans from $29 USD/month."
+ * Guarantee: the investment line on /guarantee, "$5,000 CAD/month + GST".
  * Wildly Wealthy Woman LIVE has no price on this site.
  */
 const hotAndViralMonthly = copy.close.offer.find((line) =>
@@ -22,6 +23,8 @@ export const HOT_AND_RICH_PRICE = "$6,000 CAD for four months";
 
 export const CADENCE_PRICE = `From $${CADENCE_STARTING_MONTHLY_USD} USD/month`;
 
+export const GUARANTEE_PRICE = "$5,000 CAD/month + GST";
+
 export const WILDLY_WEALTHY_LIVE_URL = "https://www.jackiemcdonald.ca/wildly-wealthy-woman-live";
 
 export type ProgramOffer = {
@@ -34,6 +37,14 @@ export type ProgramOffer = {
 };
 
 export const programOffers: readonly ProgramOffer[] = [
+  {
+    name: "Guarantee",
+    line: "One Instagram Reel or TikTok video that reaches 1 million views. Or 1 million combined views across Instagram and TikTok in seven days.",
+    price: GUARANTEE_PRICE,
+    button: "Apply for the Guarantee",
+    href: "/guarantee",
+    external: false,
+  },
   {
     name: "Hot & Viral",
     line: "Our group program for founders who want their content seen by millions.",
