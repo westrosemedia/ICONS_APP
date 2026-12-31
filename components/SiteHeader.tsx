@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const programs = [
-  { href: "/hot-and-viral", label: "Hot & Viral" },
+  { href: "/guarantee", label: "Guarantee" },
   { href: "/hot-and-rich", label: "Hot & Rich Mastermind" },
   { href: "/cadence", label: "Cadence" },
   { href: "/wwwl", label: "Wildly Wealthy Woman LIVE" },
