@@ -10,6 +10,7 @@ import {
   guaranteeOfferReady,
   CLUB_PROOF,
 } from "@/lib/millionClub";
+import Leaderboard from "@/components/million-club/Leaderboard";
 import MemberCard from "@/components/million-club/MemberCard";
 import ProofPhones from "@/components/ProofPhones";
 
@@ -104,11 +105,7 @@ export default function MillionClubPage() {
           <h2 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-h2)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
             The leaderboard
           </h2>
-          <div className="mt-12 flex flex-col gap-12">
-            {millionClubMembers.map((member) => (
-              <MemberCard key={member.number} member={member} />
-            ))}
-          </div>
+          <Leaderboard members={millionClubMembers} />
           {SHOW_UP_NEXT ? (
             <div className="mt-16">
               <h3 className="font-[family-name:var(--theme-font-display)] text-[clamp(1.75rem,3.8vw,48px)] font-medium leading-[1.05] tracking-[-0.03em] text-[#F4F4F4]">
