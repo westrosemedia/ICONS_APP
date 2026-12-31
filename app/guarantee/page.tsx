@@ -79,18 +79,20 @@ export default function GuaranteePage() {
       <section className="px-5 pb-20 pt-16 sm:px-8 lg:px-14">
         <div className="mx-auto w-full max-w-[1100px]">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-            <img
-              src={GUARANTEE_HERO.src}
-              alt=""
-              width={GUARANTEE_HERO.width}
-              height={GUARANTEE_HERO.height}
-              className="order-1 mx-auto block h-auto w-full max-w-[683px] shrink-0 lg:order-2 lg:mx-0 lg:w-[340px]"
-            />
-            <div className="order-2 min-w-0 flex-1 lg:order-1">
-              <h1 className="font-[family-name:var(--theme-font-display)] text-[length:var(--theme-headline)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4]">
+            <div className="relative mx-auto w-full max-w-[683px] shrink-0 lg:mx-0 lg:w-[420px]">
+              <img
+                src={GUARANTEE_HERO.src}
+                alt=""
+                width={GUARANTEE_HERO.width}
+                height={GUARANTEE_HERO.height}
+                className="block h-auto w-full"
+              />
+              <h1 className="absolute inset-x-4 top-6 font-[family-name:var(--theme-font-display)] text-[clamp(2.4rem,8vw,4.5rem)] font-medium leading-none tracking-[-0.03em] text-[#F4F4F4] [text-shadow:0_2px_18px_rgba(2,4,5,0.85)] sm:inset-x-6 sm:top-8">
                 One million views. Guaranteed.
               </h1>
-              <p className="mt-8 max-w-[680px] text-[20px] font-light leading-[1.6] text-[#CCCCCE] md:text-[22px]">
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="max-w-[680px] text-[20px] font-light leading-[1.6] text-[#CCCCCE] md:text-[22px]">
                 You've spent years becoming exceptional at what you do. Give us six months to make you impossible to ignore.
               </p>
               <p className="mt-8 max-w-[680px] text-[20px] font-medium leading-[1.6] text-[#F4F4F4] md:text-[22px]">
