@@ -6,18 +6,7 @@ import ProofPhones from "@/components/ProofPhones";
 import { Bleed, Split } from "@/components/editorial/Frames";
 import ParallaxBleed from "@/components/editorial/ParallaxBleed";
 import { CADENCE_STARTING_MONTHLY_USD } from "@/lib/cadence";
-import { programOffers } from "@/lib/programOffers";
 import { bodyClass, eyebrowClass, headlineClass, pillClass, statLabelClass, statNumberClass } from "@/lib/theme";
-
-function requireGuaranteeOffer() {
-  const offer = programOffers.find((item) => item.href === "/guarantee");
-  if (!offer) {
-    throw new Error("Guarantee offer is missing from the homepage programs");
-  }
-  return offer;
-}
-
-const guaranteeOffer = requireGuaranteeOffer();
 
 const TICKETS_URL = "https://www.jackiemcdonald.ca/wildly-wealthy-woman-live";
 const EVENT_VIDEO = "/wwwl/hero.mp4";
@@ -153,9 +142,6 @@ export default function HomePageClient() {
             We build you and your brand the social capital that opens doors, with luxury content and strategy.
           </p>
           <div className="mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row">
-            <a href="/guarantee" className={heroPillClass}>
-              Apply for the Guarantee
-            </a>
             <a href="/apply" className={heroPillClass}>
               Apply for ICON
             </a>
@@ -175,28 +161,6 @@ export default function HomePageClient() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="bg-[#020405] px-5 py-16 sm:px-8 lg:px-14">
-        <div className="mx-auto w-full max-w-[720px]">
-          <article className="flex w-full flex-col border border-[#CCCCCE]/20 bg-[#111315] p-8">
-            <h2 className="font-[family-name:var(--font-wrm-display)] text-[2rem] leading-none tracking-[-0.03em] text-[#F4F4F4]">
-              {guaranteeOffer.name}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#CCCCCE]">{guaranteeOffer.line}</p>
-            {guaranteeOffer.price ? (
-              <p className="mt-6 font-[family-name:var(--font-wrm-display)] text-2xl tracking-[-0.03em] text-[#F4F4F4]">
-                {guaranteeOffer.price}
-              </p>
-            ) : null}
-            <a
-              href={guaranteeOffer.href}
-              className="mt-6 inline-flex w-fit items-center justify-center bg-[#F4F4F4] px-5 py-3 text-base text-[#4C1114] hover:bg-[#CCCCCE]"
-            >
-              {guaranteeOffer.button}
-            </a>
-          </article>
-        </div>
       </section>
 
       <Split
@@ -247,19 +211,17 @@ export default function HomePageClient() {
       </Split>
 
       <ParallaxBleed src="/about/icon-chair.webp" alt="Stephanie Rose seated in a black chair" position="32% 70%">
-        <p className={eyebrowClass}>The full agency</p>
-        <h2 className={headlineClass}>ICON Brand Partnership</h2>
+        <p className={eyebrowClass}>Guarantee</p>
+        <h2 className={headlineClass}>One million views. Guaranteed.</h2>
         <div className={`${bodyClass} mt-6 space-y-6 text-[#F4F4F4]`}>
-          <p>You get your time back to build the legacy you want, because our team handles your social media.</p>
+          <p>You&apos;ve spent years becoming exceptional at what you do. Give us six months to make you impossible to ignore.</p>
           <p>
-            With ICON, that whole job leaves your plate. Our strategists, photographers, videographers and social
-            producers plan it, shoot it, write it, edit it and post it. You show up to your shoot day, approve your
-            content, and go back to the work only you can do.
+            One Instagram Reel or TikTok video that reaches 1 million views. Or 1 million combined views across Instagram and TikTok in seven days.
           </p>
-          <p>We make content that goes viral, looks sexy, and matches the woman it&apos;s for.</p>
+          <p>$5,000 CAD/month + GST</p>
         </div>
-        <a href="/apply" className={`${pillClass} mt-8`}>
-          Apply for ICON
+        <a href="/guarantee" className={`${pillClass} mt-8`}>
+          Apply for the Guarantee
         </a>
       </ParallaxBleed>
 
