@@ -25,7 +25,7 @@ export const millionClubMembers: MillionClubMember[] = [
     photo: "",
     handle: "",
     reelLink: "",
-    result: "2x reels over 1.2 million views each, and 1.2 million views in 1 week multiple time on instagram and tiktok",
+    result: "1.2 million views per week average on Instagram and TikTok, and 5.6 million views on tiktok in 2026.",
     program: "Founder",
   },
   {
